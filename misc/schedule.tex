@@ -1,0 +1,575 @@
+%! TeX program = lualatex
+\documentclass[../main.tex]{subfiles}
+
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+
+% Define colors for each month
+\definecolor{Sep}{RGB}{226, 240, 217} % light green
+\definecolor{Oct}{RGB}{222, 235, 247} % light blue
+\definecolor{Nov}{RGB}{255, 242, 204} % light yellow
+\definecolor{Dec}{RGB}{244, 219, 224} % light pink
+
+\definecolor{Jan}{RGB}{226, 240, 217} % light green
+\definecolor{Feb}{RGB}{222, 235, 247} % light blue
+\definecolor{Mar}{RGB}{255, 242, 204} % light yellow
+\definecolor{Apr}{RGB}{244, 219, 224} % light pink
+
+\renewcommand{\arraystretch}{1.1}
+
+% Define column types for right/top
+\newcolumntype{T}{>{\centering\arraybackslash}p{1em}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{2cm}}
+\setlist[enumerate, 2]{label={\arabic*.}}
+
+\newcommand{\classno}[1]{\parbox{2cm}{
+\begin{tikzpicture}
+  \draw[thick, dotted, gray] (0,0) circle[radius=2ex];
+  \node at (0,0) {\color{main} #1};
+\end{tikzpicture}
+}}
+
+\begin{document}
+
+\section*{Key Learning Objectives}
+
+\begin{itemize}
+  \item \textbf{Mean Value Theorem} (for derivatives).
+    \hfill{}
+    \faBookReader{} CLP Calculus 1, PDF page 196.
+
+    Let \(a\) and \(b\) be real numbers with \(a < b\). Let \(f(x)\) be a function so that 
+    \begin{itemize}
+      \item \(f(x)\) is \emph{continuous} on the closed interval \([a,b]\), and
+      \item \(f(x)\) is \emph{differentiable} on the open interval \((a,b)\),
+    \end{itemize}
+    then there exists some constant \(c \in (a,b)\) satisfying
+    \[
+      f'(c) = \frac{f(b) - f(a)}{b - a}.
+    \]
+
+
+  \item \textbf{Mean Value Theorem} (for integrals).
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 229.
+
+    Let \(f(x)\) be a \emph{continuous} function on the closed interval \([a,b]\). Then there exists some constant \(c\) in \((a,b)\) satisfying
+    \[
+      f(c) = \frac{1}{b - a} \int_{a}^{b} f(x) \;dx.
+    \]
+
+
+  \item \textbf{Fundamental Theorem of Calculus}.
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 46.
+
+    Let \(f(x)\) be a continuous function on \([a,b]\).  
+    \begin{enumerate}[label=(\arabic*).]
+      \item The function \(F(x) = \int_{\text{constant}}^{x} f(t) \;dt\) is defined for every \(x \in [a,b]\) and is differentiable on \((a,b)\).  Moreover, 
+        \[
+          F'(x) = f(t).
+        \]
+
+      \item If \(G(x)\) is an antiderivative for \(f(t)\), then 
+        \[
+          \int_{a}^{b} f(x)\;dx = G(b) - G(a).
+        \]
+    \end{enumerate}
+
+    The two equations in FTC can be succinctly expressed 
+    \[
+      \frac{d}{dx} \int_{\text{constant}}^{x} f(t) \;dt = f(x) \quad\text{and}\quad \int_{a}^{b} f(x) \;dx = \left[ \int f(x) \;dx \right]_{a}^{b}.
+    \]
+
+    The notation \([ g(x) ]_{a}^{b}\) is a shorthand for \(g(b) - g(a)\). 
+
+\end{itemize}
+
+
+Integration Techniques.
+\begin{itemize}
+  \item \textbf{Substitution}.
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 63.
+
+    If \(u = g(x)\) is differentiable and \(f(x)\) is continuous on the range of \(g\), then
+    \[
+      \underbrace{\int_{a}^{b} f(g(x)) g'(x) \;dx}_{\text{before sub}} = \underbrace{\int_{u(a)}^{u(b)} f(u) \;du.}_{\text{sub \(u = g(x)\)}}.
+    \]
+
+    For indefinite integrals, simply do nothing for the bounds
+    \[
+      \underbrace{\int f(g(x)) g'(x) \;dx}_{\text{before sub}} = \underbrace{\int f(u) \;du.}_{\text{sub \(u = g(x)\)}}.
+    \]
+    Remember to rewrite everything in terms of \(x\) at the very end.
+
+
+  \item \textbf{Integration by Parts}
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 101
+
+    Suppose \(u(x)\) and \(v(x)\) are differentiable with continuous derivatives.  Then
+    \[
+      \int u(x) v'(x) \;dx = u(x) v(x) - \int v(x) u'(x)\;dx.
+    \]
+
+    Using shorthands \(du = u'(x) \;dx\) and \(dv = v'(x) \;dx\), IBP can be succinctly expressed as
+    \[
+      \int u \;dv = uv - \int v \;du
+      \quad\text{and}\quad
+      \int_{a}^{b} u \;dv = uv - \int_{a}^{b} v \;du.
+    \]
+    Remember that the bounds DO NOT change for definite integrals.
+
+
+  \item \textbf{Trigonometric Substitution}.  
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 129.
+
+    This technique is simply the (usual) substitution but applied in ''reverse.''
+    \[
+\underbrace{\int f(x) \;dx}_{\text{before sub}} = 
+      \underbrace{\int f(g(\theta)) g'(\theta) \;d\theta}_{\text{sub \(x = g(\theta)\)}}.
+    \]
+
+    Familiar trigonometric identities guide us to choose the substitution \(x = g(\theta)\).
+    \begin{center}
+      \begin{tabular}{l|c|c}
+        \textbf{Familiar Identity} & \textbf{Expression in integral} & \textbf{Substitution} \\\midrule\midrule
+        \(\cos(\theta) = \sqrt{1 - \sin^{2}(\theta)}\) & \(\sqrt{a^{2} - x^{2}}\) & \(x = a \sin(\theta)\) \\[1ex]\midrule
+        \(\sec(\theta) = \sqrt{1 + \tan^{2}(\theta)}\) & \(\sqrt{a^{2} + x^{2}}\) & \(x = a \tan(\theta)\) \\[1ex]\midrule
+        \(\tan(\theta) = \sqrt{\tan^{2}(\theta) - 1}\) & \(\sqrt{x^{2} - a^{2}}\) & \(x = a \sec(\theta)\)
+      \end{tabular}
+    \end{center}
+
+  \item \textbf{Partial Fraction Decomposition}.
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 139.
+
+    \begin{enumerate}
+      \item \emph{Linear factors with no multiplicity}.  If \(D(x) = c(x - a_{1}) (x - a_{2}) \cdots (x - a_{n})\) is a product of \(n\) \emph{distinct} linear factors and each linear factor appears \emph{exactly once}, then we can find constants \(A_{1}, A_{2}, \ldots, A_{n}\) by solving an appropriate system of linear equations such that 
+        \[
+          \frac{N(x)}{D(x)} = \frac{A_{1}}{x - a_{1}}  + \frac{A_{2}}{x - a_{2}} + \cdots + \frac{A_{n}}{x - a_{n}}, \quad\text{if } \deg\left(N(x)\right) < \deg\left(D(x)\right).
+        \]
+
+      \item \emph{Linear factors with multiplicity}.  If \(D(x) = c(x - a_{1})^{m_{1}} (x - a_{2})^{m_{2}} \cdots (x - a_{n})^{m_{n}}\), then 
+        \[
+          \frac{N(x)}{D(x)} = \sum_{i=1}^{n}\sum_{j=1}^{m_{i}} \frac{A_{i,j}}{(x-a_{i})^{j}}.
+        \]
+
+      \item \emph{Linear and quadratic (irreducible) factors with no multiplicity}. 
+        If \(D(x) = c(x - a_{1}) \cdots (x - a_{n}) (x^{2} + b_{1}x + c_{1}) \cdots (x^{2} + b_{m}x + c_{m})\), then 
+        \[
+          \frac{N(x)}{D(x)} = \frac{A_{1}}{x - a_{1}} + \cdots + \frac{A_{n}}{x - a_{n}} + \frac{B_{1}x + C_{1}}{x^{2} + b_{1}x + c_{1}} + \cdots + \frac{B_{m} x + C_{m}}{x^{2} + b_{m}x + c_{m}}.
+        \]
+    \end{enumerate}
+\end{itemize}
+
+Improper Integrals
+
+\begin{itemize}
+  \item \textbf{Definition} (of improper integral with one-sided infinite domain). Define
+    \[
+      \int_{a}^{\infty} f(x) \;dx = \lim_{t \to \infty} \int_{a}^{t} f(x) \;dx
+      \quad\text{and}\quad
+      \int_{-\infty}^{b} f(x) \;dx = \lim_{t \to -\infty} \int_{t}^{b} f(x) \;dx.
+    \]
+    If the limit on the right-hand sides of the two definitions exist, then its corresponding integral is said to be \emph{convergent}; otherwise, it is \emph{divergent}.
+
+  \item \textbf{Definition} (of improper integral with two-sided infinite domain). If \(\int_{-\infty}^{r} f(x) \;dx\) and \(\int_{r}^{\infty} f(x)\;dx\) are \emph{both} convergent \emph{for every} real number \(r\), then we define
+    \[
+      \int_{-\infty}^{\infty} f(x) \;dx = \int_{-\infty}^{c} f(x) \;dx + \int_{c}^{\infty} f(x)\;dx,
+    \]
+    where \(c\) can be any real number. In such a case, \(\int_{-\infty}^{\infty} f(x)\) is convergent.
+
+    If \(\int_{-\infty}^{r} f(x) \;dx\) \uline{or} \(\int_{r}^{\infty} f(x)\;dx\) is \emph{divergent}, then the symbol \(\int_{-\infty}^{\infty} f(x)\;dx\) divergent \uline{within the context} of \thiscourse{}.  The Cauchy Principle Value of \(\int_{-\infty}^{\infty} f(x)\;dx\) is \uline{not} considered in \thiscourse{}.
+
+  \item \textbf{Definition} (of improper integral with unbounded integrand). Suppose \(f(x)\) is continuous over the open interval \((a,b)\).  
+
+    If \(\lim_{x \to a^{+}} f(x) = \pm \infty\) (vertical symptom at \(a\)) but \(\lim_{x \to b^{-}} f(x) = f(b)\) (right-continuous at \(b\)), then define
+    \[
+      \int_{a}^{b} f(x) \;dx = \lim_{t \to a^{+}} \int_{t}^{b} f(x)\;dx.
+    \]
+
+    If \(\lim_{x \to a^{+}} f(x) = f(a)\) (left-continuous at \(a\)) but \(\lim_{x \to b^{-}} f(x) = \pm \infty\) (vertical asymptote at \(b\)), then define
+    \[
+      \int_{a}^{b} f(x) \;dx = \lim_{t \to b^{-}} \int_{t}^{b} f(x)\;dx.
+    \]
+
+    If \(\int_{a}^{c} f(x) \;dx\) and \(\int_{c}^{b} f(x)\;dx\) are both convergent \uline{for any} \(c \in (a,b)\), then define
+    \[
+      \int_{a}^{b} f(x) \;dx = \int_{a}^{c} f(x) \;dx + \int_{c}^{b} f(x) \;dx.
+    \]
+    If \(\int_{a}^{c} f(x) \;dx\) \uline{or} \(\int_{c}^{b} f(x)\;dx\) is divergent, then \(\int_{a}^{b} f(x) \;dx\) is divergent.
+
+  \item \textbf{Well-known Examples}. 
+
+    \begin{enumerate}
+      \item \(\int_{1}^{\infty} \frac{1}{x} \;dx\) is divergent.
+      \item \(\int_{1}^{\infty} \frac{1}{x^{p}} \;dx\) is convergent if \(p > 1\) but divergent if \(p \le 1\).
+      \item \(\int_{0}^{1} \frac{1}{x} \;dx\) is divergent.
+      \item \(\int_{0}^{1} \frac{1}{x^{p}} \;dx\) is convergent if \(0 < p < 1\) but divergent if \(p \ge 1\)
+      \item \(\int_{-1}^{1} \frac{1}{x} \;dx\) is undefined.
+    \end{enumerate}
+
+  \item Determine convergence by comparison test (for improper integrals over infinite domains).
+
+    \begin{enumerate}
+      \item If \(0 \le f(x) \le g(x)\) for all \(x \ge a\) and \(\int_{a}^{\infty} g(x)\) is converges, then \(\int_{a}^{\infty} f(x) \;dx\) also converges.
+
+      \item If \(f(x) \ge g(x)\) for all \(x \ge a\) and \(\int_{a}^{\infty} g(x) \;dx\) diverges, then \(\int_{a}^{\infty} f(x) \;dx\) also diverges.
+    \end{enumerate}
+
+  \item Divergence test (for improper integrals over infinite domain).
+
+    If \(\lim_{x \to \infty} f(x) > 0\), then \(\int_{a}^{\infty} f(x) \;dx\) diverges.
+\end{itemize}
+
+Gamma function.
+
+\begin{itemize}
+  \item \textbf{Definition}.
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 205.
+    \[
+      \Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt.
+    \]
+\end{itemize}
+
+Sequence.
+
+\begin{itemize}
+  \item \textbf{Definition} (of a sequence).
+
+    An sequence is a ordered list of infinitely many numbers.  Sequences are denoted by 
+    \[
+      \{ a_{i} \}_{i=1}^{\infty} = (a_{1}, a_{2}, a_{3}, \ldots).
+    \]
+
+  \item \textbf{Definition} (limit, convergence and divergence).
+
+    The limit of a sequence \(\{ a_{n} \}_{n=1}^{\infty}\) is defined by
+    \[
+      \lim_{n \to \infty} a_{n}.
+    \]
+
+    If the limit exists, then the sequence \(\{ a_{n} \}_{n=1}^{\infty}\) converges; otherwise, it diverges.
+
+
+  \item \textbf{Definition} (series).
+
+    A series is a mathematical object denoted by \(\sum_{n=1}^{\infty} a_{n}\) or equivalently \(\sum_{n \ge 1} a_{n}\). Each number \(a_{n}\) in the sequence \(\{ a_{n} \}\) is called a term of the series.
+
+    The \(n\)-th partial sum of a series \(\sum_{n \ge 1} a_{n}\) is defined by
+    \[
+      \underbrace{S_{n}}_{\text{notation}} = \underbrace{\sum_{i=1}^{n} a_{i}}_{\text{value of \(S_{n}\)}}.
+    \]
+
+    The value of the series \(\sum_{n \ge 1} a_{n}\) is defined by 
+    \[
+      \underbrace{\sum_{n = 1}^{\infty} a_{n}}_{\text{notation for a series}} = \underbrace{\lim_{n \to \infty} S_{n}}_{\text{value of the series if exists}}.
+    \]
+    If the limit in the right-hand side exists, then the series is said to be convergent; otherwise, divergent.
+    
+  \item \textbf{Well-known Examples}.
+
+    \begin{enumerate}
+      \item The harmonic series is 
+        \[
+          \sum_{n=1}^{\infty} \frac{1}{n}.
+        \]
+
+      \item The \(p\)-series is
+        \[
+          \sum_{n=1}^{\infty} \frac{1}{n^{p}}.
+        \]
+        It is convergent if \(p > 1\) but divergent if \(p \le 1\).
+
+
+      \item The geometric series is
+        \[
+          \sum_{n=0}^{\infty} a r^{n}
+        \]
+        where \(a,r\) are constants with \(a \ne 0\).
+        The \(n\)-th partial sum of a geometric series has a closed-form expression \(\frac{a\left(1 - r^{n+1}\right)}{1 - r}\) if \(r \ne 1\).
+    \end{enumerate}
+
+  \item Properties of series. 
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 284.
+
+    \begin{enumerate}
+      \item \(\left(\sum_{n=1}^{\infty} a_{n}\right) + \left(\sum_{n=1}^{\infty} b_{n}\right) = \sum_{n = 1}^{\infty} a_{n} + b_{n}\)
+      \item \(\left(\sum_{n=1}^{\infty} a_{n}\right) - \left(\sum_{n=1}^{\infty} b_{n}\right) = \sum_{n = 1}^{\infty} a_{n} - b_{n}\)
+      \item \(\sum_{n=1}^{\infty} (\text{constant}) \, a_{n} = (\text{constant}) \sum_{n = 1}^{\infty} a_{n}\)
+    \end{enumerate}
+    \faExclamationTriangle{} Notice that the lower bounds of series must match in the above operations.
+
+  \item \textbf{Divergent Test} (also known as the tail test).
+
+    If \(\lim_{n \to \infty} a_{n} \ne 0\), then the series \(\sum_{n \to \infty} a_{n}\) diverges.
+
+    \faExclamationTriangle{} Notice \(\lim_{n \to \infty} a_{n} = 0\) \uline{does not tell us} that the \(\sum_{n = 1}^{\infty} a_{n}\) converges.  The harmonic series is a counterexample.
+
+  \item \textbf{The Monotone Convergence Theorem}.
+
+    If the terms of a series \(\sum_{n = 1}^{\infty} a_{n}\) are monotonically increasing and bounded, i.e., \(a_{1} \le a_{2} \le a_{3} \le \cdots \le (\text{constant})\), then the series converges.
+
+  \item \textbf{The Integral Test}.
+
+    If \(f(x)\) is a continuous function and the terms of the series \(\sum_{n = 1}^{\infty} a_{n}\) satisfy
+    \begin{enumerate}
+      \item \(f \ge 0\) is a non-negative and decreasing function, and
+      \item \(a_{n} \le f(n)\) for all \(n \ge 1\),
+    \end{enumerate}
+    then the convergence of \(\sum_{n = 1}^{\infty} a_{n}\) is tied to the convergence of \(\int_{1}^{\infty} f(x) \;dx\), i.e.,
+    \(\sum_{n = 1}^{\infty} a_{n}\) converges \uline{if and only if} \(\int_{1}^{\infty} f(x) \;dx\) converges.
+
+
+  \item \textbf{The Comparison Test}. 
+
+    \begin{enumerate}
+      \item If \(a_{n} \le b_{n}\) for all \(n\) at least some constant and \(\sum_{n = 1}^{\infty} b_{n}\) converges, then \(\sum_{n = 1}^{\infty} a_{n}\) converges.
+      \item If \(a_{n} \ge b_{n}\) for all \(n\) at least some constant and \(\sum_{n = 1}^{\infty} b_{n}\) diverges, then \(\sum_{n = 1}^{\infty} a_{n}\) diverges.
+    \end{enumerate}
+
+
+  \item \textbf{The Ratio Test}.
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 306.
+
+    Given a series \(\sum_{n = 1}^{\infty} a_{n}\), calculate \(L = \lim_{n \to \infty} \left| \frac{a_{n+1}}{a_{n}} \right|\).
+    
+    \begin{enumerate}
+      \item If \(L < 1\), then the series converges.
+      \item If \(L > 1\) or \(L = \infty\), then the series diverges.
+      \item If \(L = 1\), then the test is inconclusive.
+    \end{enumerate}
+
+  \item \textbf{The Root Test}. 
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 318.
+
+    Given a series \(\sum_{n = 1}^{\infty} a_{n}\), calculate \(L = \lim_{n \to \infty} \left| \sqrt[n]{|a_{n}|} \right|\).
+
+    \begin{enumerate}
+      \item If \(L < 1\), then the series converges.
+      \item If \(L > 1\) or \(L = \infty\), then the series diverges.
+      \item If \(L = 1\), then the test is inconclusive.
+    \end{enumerate}
+
+  \item \textbf{The Alternating Series Test}.
+    \hfill{}
+    \faBookReader{} CLP Calculus 2, PDF page 318.
+
+    Suppose a series has the form \(\sum_{n = 1}^{\infty} (-1)^{n} b_{n}\) where \(b_{n} > 0\). That means the terms of the series have alternating signs. If \(b_{1} \ge b_{2} \ge b_{3} \ge \cdots \ge 0\) and \(\lim_{n \to \infty} b_{n} = 0\), then the series must converge.
+
+    Moreover, the value of the approximation \(\sum_{n=1}^{N} (-1)^{n} b_{n}\) differs from \(\sum_{n = 1}^{\infty} (-1)^{n} b_{n}\) by at most \(\pm b_{N}\).
+
+    Without symbols: If the terms of an alternating series monotonically decreases to \(0\), then the series must converge; moreover, the error arising from dropping everything after then \(n\)-th (non-zero) term is at most the absolute value of the first dropped term.
+
+  \item \textbf{Definition} (absolute and conditional convergence).
+
+    \begin{enumerate}
+      \item A series \(\sum_{n = 1}^{\infty} a_{n}\) is said to \emph{converges absolutely} if \(\sum_{n = 1}^{\infty} |a_{n}|\) converges.
+      \item A series \(\sum_{n = 1}^{\infty} a_{n}\) is said to \emph{converges conditionally} if \(\sum_{n = 1}^{\infty} |a_{n}|\) diverges but \(\sum_{n = 1}^{\infty} a_{n}\) converges.
+    \end{enumerate}
+\end{itemize}
+
+Power Series
+\begin{itemize}
+  \item \textbf{Definition}. 
+
+    Let \(x\) be a variable.  A power series is a function defined by a series
+    \[
+      f(x) = \sum_{n=0}^{\infty} a_{n} (x-c)^{n}.
+    \]
+    The numbers \(a_{n}\) are constants called the coefficients of the power series \(f(x)\). The number \(c\) is also a constant called the centre of the power series \(f(x)\).
+
+    Fact: The domain of a power series \(f(x)\) always form an interval centred at \(c\).  However, the convergence at the endpoints of the interval depends on the power series.
+
+    \begin{enumerate}
+      \item The \emph{interval of convergence} (domain) is the set of all numbers \(x\) at which \(f(x)\) is convergent.   Based on the above fact, this set is always an interval.
+      \item The \emph{radius of convergence} is half of the width of the interval of convergence.  If the interval is finite with endpoints \(a \le b\), then the radius of convergence is \(\frac{|b - a|}{2}\); otherwise the radius of convergence is infinite.  Notice the definition allows the radius of convergence to be \(0\).
+    \end{enumerate}
+
+  \item \textbf{Well-known Series}.
+
+    \begin{center}
+      \begin{tabular}{c|c|c|c}
+         \textbf{Name} & \textbf{Power Series} & \textbf{Radius} & \textbf{Interval of Convergence} (domain) \\\midrule\midrule
+        \(\frac{1}{1 - x}\) & \(\sum_{n = 0}^{\infty} x^{n}\) & \(1\) & \((-1,1)\) \\[2ex]\midrule
+        \(\ln(1 + x)\) & \(\sum_{n = 1}^{\infty} (-1)^{n+1} \frac{x^{n}}{n}\) & \(1\) & \((-1,1)\) \\[2ex]\midrule
+        \(e^{x}\) & \(\sum_{n = 0}^{\infty} \frac{x^{n}}{n!}\) & \(\infty\) & \((-\infty,\infty)\) \\[2ex]\midrule
+        \(\sin(x)\) & \(\sum_{n = 0}^{\infty} (-1)^{n} \frac{x^{2n+1}}{(2n+1)!}\) & \(\infty\) & \((-\infty,\infty)\) \\[2ex]\midrule
+        \(\cos(x)\) & \(\sum_{n = 0}^{\infty} (-1)^{n} \frac{x^{2n}}{(2n)!}\) & \(\infty\) & \((-\infty,\infty)\) \\[2ex]\midrule
+      \end{tabular}
+    \end{center}
+
+  \item \textbf{Manipulation of power series}.
+
+    Suppose \(f(x) = \sum_{n = 0}^{\infty} a_{n} x^{n}\) is a power series with radius of convergence \(R\).
+
+    \begin{itemize}
+      \item We can differentiate a series term by term.  The radius of convergence does not change. The convergence at endpoints could change.
+      \item We can integrate a series term by term.  The radius of convergence does not change.  The convergence at endpoints could change.
+    \end{itemize}
+
+    \faStar{} Manipulation is used to find power series representation by manipulating a new series to a known series.
+\end{itemize}
+
+\clearpage
+\section*{Class schedules}
+
+\begin{multicols}{2}
+  \begin{enumerate}[wide, label={\textbf{Week \arabic*}.}]
+    \item MVT with proofs.
+      \begin{enumerate}
+        \item Course introduction and a short review.
+        \item MVT with proof.
+        \item Application of MVT.
+        \item MVT for integrals. FTC.
+      \end{enumerate}
+
+    \item Integrals, revisited.
+      \begin{enumerate}[resume]
+        \item Substitution.
+        \item \hlmain{Special topic 1. \(\ln(x)\)}
+        \item 
+        \item Integration by parts.
+      \end{enumerate}
+
+    \item Integration techniques.
+      \begin{enumerate}[resume]
+        \item Integration by parts.
+        \item Trig integrals.
+        \item Trig integrals.
+        \item Trig substitution.
+      \end{enumerate}
+
+    \item Integration techniques.
+      \begin{enumerate}[resume]
+        \item Trig substitution.
+        \item Partial fraction decomposition.
+        \item Partial fraction, linear factors.
+        \item Partial fraction, quadratic irreducible factors.
+      \end{enumerate}
+
+    \item Integration techniques.
+      \begin{enumerate}[resume]
+        \item Improper integrals on infinite intervals.
+        \item Improper integrals with discontinuities.
+        \item Improper integrals and convergence tests.
+        \item 
+      \end{enumerate}
+
+    \item Integration techniques. 
+      \begin{enumerate}[resume]
+        \item \hlmain{Special topic 2. Gamma function.}
+        \item 
+        \item \hlmain{Special topic 3. Induction and Newton's Method.}
+        \item Sequences and series.
+      \end{enumerate}
+
+    \item Reading week
+
+    \item Series.
+      \begin{enumerate}[resume]
+        \item Divergence test.  Integral test.
+        \item Comparison tests.
+        \item 
+        \item[\faStar{}] Midterm on Thursday, February 26.
+      \end{enumerate}
+
+    \item Series.
+      \begin{enumerate}[resume]
+        \item Comparison tests.
+        \item Ratio test.
+        \item Root test.
+        \item AST and error bounds.
+      \end{enumerate}
+
+    \item Series.
+      \begin{enumerate}[resume]
+        \item Absolute and conditional convergence.
+        \item Power series and radius of convergence.
+        \item Examples of power series.
+        \item Manipulation, differentiation and integration.
+      \end{enumerate}
+
+    \item Series.
+      \begin{enumerate}[resume]
+        \item 
+        \item Taylor series (formal expansion).
+        \item Taylor bounds.
+        \item 
+      \end{enumerate}
+
+    \item ODE.
+      \begin{enumerate}[resume]
+        \item Introduction to ODE and classification.
+        \item Direction field. Separable Equations.
+        \item Linear, first-order ODE.
+        \item 
+      \end{enumerate}
+
+    \item Parametric and polar curves.
+      \begin{enumerate}[resume]
+        \item Parametric curves.
+        \item Arc length.
+        \item 
+        \item 
+      \end{enumerate}
+
+    \item Reviews.
+  \end{enumerate}
+\end{multicols}
+\clearpage
+
+\begin{longtable}[t]{|T|R|R|R|R|R|R|R|}
+\multicolumn{8}{c}{\textbf{2026 Winter}, \thiscourse, section 002, Mo/Tu/We/Fr 12:30 pm to 1:20 pm} \\
+\toprule
+W    & Sun    & \textbf{Mon}             & \textbf{Tue}            & \textbf{Wed}          & Thu                 & \textbf{Fri}            & Sat    \\
+\midrule
+\endfirsthead
+\toprule
+W    & Sun    & \textbf{Mon}             & \textbf{Tue}            & \textbf{Wed}          & Thu                 & \textbf{Fri}            & Sat    \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{1 } & Jan 4  & \cellcolor{Jan}5        & \cellcolor{Jan}6       & \cellcolor{Jan}7      & 8                   & \cellcolor{Jan}9        & 10     \\
+            &        & \cellcolor{Jan}\classno{1} & \cellcolor{Jan}\classno{2} & \cellcolor{Jan}\classno{3} &           & \cellcolor{Jan}\classno{4} &        \\\midrule
+\textbf{2 } & 11     & \cellcolor{Jan}12       & \cellcolor{Jan}13      & \cellcolor{Jan}14     & 15                  & \cellcolor{Jan}16       & 17     \\
+            &        & \cellcolor{Jan}\classno{5} & \cellcolor{Jan}\classno{6} & \cellcolor{Jan}\classno{7} &           & \cellcolor{Jan}\classno{8} &        \\\midrule
+\textbf{3 } & 18     & \cellcolor{Jan}19       & \cellcolor{Jan}20      & \cellcolor{Jan}21     & 22                  & \cellcolor{Jan}23       & 24     \\
+            &        & \cellcolor{Jan}\classno{9} & \cellcolor{Jan}\classno{10} & \cellcolor{Jan}\classno{11} &         & \cellcolor{Jan}\classno{12} &        \\\midrule
+\textbf{4 } & 25     & \cellcolor{Jan}26       & \cellcolor{Jan}27      & \cellcolor{Jan}28     & 29                  & \cellcolor{Jan}30       & 31     \\
+            &        & \cellcolor{Jan}\classno{13} & \cellcolor{Jan}\classno{14} & \cellcolor{Jan}\classno{15} &        & \cellcolor{Jan}\classno{16} &        \\\midrule
+\textbf{5 } & Feb 1  & \cellcolor{Feb}2        & \cellcolor{Feb}3       & \cellcolor{Feb}4      & 5                   & \cellcolor{Feb}6        & 7      \\
+            &        & \cellcolor{Feb}\classno{17} & \cellcolor{Feb}\classno{18} & \cellcolor{Feb}\classno{19} &        & \cellcolor{Feb}\classno{20} &        \\\midrule
+\textbf{6 } & 8      & \cellcolor{Feb}9        & \cellcolor{Feb}10      & \cellcolor{Feb}11     & 12                  & \cellcolor{Feb}13       & 14     \\
+            &        & \cellcolor{Feb}\classno{21} & \cellcolor{Feb}\classno{22} & \cellcolor{Feb}\classno{23} &        & \cellcolor{Feb}\classno{24} &        \\\midrule
+\textbf{7 } & 15     & 16                      & 17                     & 18                    & 19                  & 20                      & 21     \\
+            &        & \multicolumn{5}{c|}{Reading Week} &                                                                                               \\\midrule
+\textbf{8 } & 22     & \cellcolor{Feb}23       & \cellcolor{Feb}24      & \cellcolor{Feb}25     & 26                  & 27       & 28     \\
+            &        & \cellcolor{Feb}\classno{25} & \cellcolor{Feb}\classno{26} & \cellcolor{Feb} &  \parbox{2cm}{Midterm\faStar} &  &        \\\midrule
+\textbf{9 } & Mar 1  & \cellcolor{Mar}2        & \cellcolor{Mar}3       & \cellcolor{Mar}4      & 5                   & \cellcolor{Mar}6        & 7      \\
+            &        & \cellcolor{Mar}\classno{28} & \cellcolor{Mar}\classno{29} & \cellcolor{Mar}\classno{30} &        & \cellcolor{Mar}\classno{31} &        \\\midrule
+\textbf{10} & 8      & \cellcolor{Mar}9        & \cellcolor{Mar}10      & \cellcolor{Mar}11     & 12                  & \cellcolor{Mar}13       & 14     \\
+            &        & \cellcolor{Mar}\classno{32} & \cellcolor{Mar}\classno{33} & \cellcolor{Mar}\classno{34} &        & \cellcolor{Mar}\classno{35} &        \\\midrule
+\textbf{11} & 15     & \cellcolor{Mar}16       & \cellcolor{Mar}17      & \cellcolor{Mar}18     & 19                  & \cellcolor{Mar}20       & 21     \\
+            &        & \cellcolor{Mar}\classno{36} & \cellcolor{Mar}\classno{37} & \cellcolor{Mar}\classno{38} &        & \cellcolor{Mar}\classno{39} &        \\\midrule
+\textbf{12} & 22     & \cellcolor{Mar}23       & \cellcolor{Mar}24      & \cellcolor{Mar}25     & 26                  & \cellcolor{Mar}27       & 28     \\
+            &        & \cellcolor{Mar}\classno{40} & \cellcolor{Mar}\classno{41} & \cellcolor{Mar}\classno{42} &        & \cellcolor{Mar}\classno{43} &        \\\midrule
+\textbf{13} & 29     & \cellcolor{Mar}30       & \cellcolor{Mar}31      & \cellcolor{Apr}1      & 2                   & 3                   & 4      \\
+            &        & \cellcolor{Mar}\classno{44} & \cellcolor{Mar}\classno{45} & \cellcolor{Apr}\classno{46} &        &      &        \\\midrule
+\textbf{14} & 5      & \cellcolor{Apr}6        & \cellcolor{Apr}7       & \cellcolor{Apr}8      & 9                   & 10       & 11     \\
+            &        & \cellcolor{Apr}\classno{47} & \cellcolor{Apr}\classno{48} & \cellcolor{Apr}\classno{49} &        &  &        \\
+\end{longtable}
+
+\end{document}
+

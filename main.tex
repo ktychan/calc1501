@@ -1,0 +1,100 @@
+%! TeX program = lualatex
+\documentclass{./guidednotes/guidednotes}
+
+\setauthor{Kelvin Chan}{University of Western Ontario}
+\setcourse{Calculus}{Calc}{1501B}{Calculus II for Mathematical Sciences}
+\setterm{K. Chan, Winter}{2026}{2026-02-16}
+
+\standaloneconfig{mode=image}
+\input{./typography.tex.preamble}
+\input{./tikz.tex.preamble}
+
+\begin{document}
+
+\begin{week}{January 5 to 9}
+  placeholder
+\end{week}
+
+\begin{week}{January 12 to 16}
+  placeholder
+\end{week}
+
+\begin{week}{January 19 to 23}
+  placeholder
+\end{week}
+
+\begin{week}{January 26 to 30}
+  placeholder
+\end{week}
+
+\begin{week}{February 2 to 6}
+  placeholder
+\end{week}
+
+\begin{week}{February 9 to 13}
+  placeholder
+\end{week}
+
+\begin{week}{February 16 to 20, reading week}
+  Reading week.
+\end{week}
+
+\begin{week}{February 23 to 27}
+  placeholder
+\end{week}
+
+\begin{week}{March 2 to 6}
+  placeholder
+\end{week}
+
+\begin{week}{March 9 to 13}
+  placeholder
+\end{week}
+
+\begin{week}{March 16 to 20}
+  placeholder
+\end{week}
+
+\begin{week}{March 23 to 27}
+  placeholder
+\end{week}
+
+\begin{week}{March 30 to April 3}
+  placeholder
+\end{week}
+
+\begin{week}{April 6 to 9}
+  placeholder
+\end{week}
+%--------------------
+% 
+% BACK MATTER
+% 
+% --------------------
+\backmatter{}
+
+%--------------------
+% 
+% generate files in the publish direjctory
+% 
+% --------------------
+\begin{luacode}
+  local offset = titlepage + frontmatter
+  local prev = offset + 1
+  for i, pagenum in pairs(weeks) do
+  local f = io.open(string.format("./publish/week%d.tex", i), "w")
+  local a = prev
+  local b = pagenum + offset - 1
+  local s = string.format("\\includepdf[pages=%d-%d]{../main.pdf}", a, b)
+
+  f:write("\\documentclass{article}")
+  f:write("\\usepackage{pdfpages}")
+  f:write("\\begin{document}")
+  f:write(s)
+  f:write("\\end{document}")
+  f:close()
+
+  prev = b + 1
+  end
+\end{luacode}
+\end{document}
