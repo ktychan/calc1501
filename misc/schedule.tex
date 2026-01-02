@@ -29,6 +29,8 @@
 \end{tikzpicture}
 }}
 
+\newcommand{\assessment}[1]{\parbox{1in}{\footnotesize\color{warn} #1}}
+
 \begin{document}
 
 \section*{Key Learning Objectives}
@@ -426,33 +428,33 @@ Power Series
     \item MVT with proofs.
       \begin{enumerate}
         \item Course introduction and a short review.
-        \item MVT with proof.
-        \item Application of MVT.
-        \item MVT for integrals. FTC.
+        \item MVT and applications.
+        \item MVT and applications continued.
+        \item MVT for integrals. Proof of FTC.
       \end{enumerate}
 
     \item Integrals, revisited.
       \begin{enumerate}[resume]
+        \item \hlmain{Special topic 1. \(\ln(x)\).}
         \item Substitution.
-        \item \hlmain{Special topic 1. \(\ln(x)\)}
+        \item Integration by parts.
         \item 
-        \item Integration by parts.
       \end{enumerate}
 
     \item Integration techniques.
       \begin{enumerate}[resume]
-        \item Integration by parts.
-        \item Trig integrals.
+        \item Integration by parts continued.
         \item Trig integrals.
         \item Trig substitution.
+        \item 
       \end{enumerate}
 
     \item Integration techniques.
       \begin{enumerate}[resume]
-        \item Trig substitution.
-        \item Partial fraction decomposition.
-        \item Partial fraction, linear factors.
-        \item Partial fraction, quadratic irreducible factors.
+        \item Polynomial division and partial fractions.
+        \item Partial fraction, remaining cases.
+        \item 
+        \item[\faStar{}] \hlmain{In-class test.}
       \end{enumerate}
 
     \item Integration techniques.
@@ -484,9 +486,9 @@ Power Series
     \item Series.
       \begin{enumerate}[resume]
         \item Comparison tests.
-        \item Ratio test.
-        \item Root test.
+        \item Ratio and root tests.
         \item AST and error bounds.
+        \item 
       \end{enumerate}
 
     \item Series.
@@ -527,49 +529,63 @@ Power Series
 \clearpage
 
 \begin{longtable}[t]{|T|R|R|R|R|R|R|R|}
-\multicolumn{8}{c}{\textbf{2026 Winter}, \thiscourse, section 002, Mo/Tu/We/Fr 12:30 pm to 1:20 pm} \\
-\toprule
-W    & Sun    & \textbf{Mon}             & \textbf{Tue}            & \textbf{Wed}          & Thu                 & \textbf{Fri}            & Sat    \\
-\midrule
-\endfirsthead
-\toprule
-W    & Sun    & \textbf{Mon}             & \textbf{Tue}            & \textbf{Wed}          & Thu                 & \textbf{Fri}            & Sat    \\
-\midrule
-\endhead
-\midrule
-\endfoot
-\bottomrule
-\endlastfoot
+  \multicolumn{8}{c}{\textbf{2026 Winter}, \thiscourse, section 002, Mo/Tu/We/Th 12:30 pm to 1:20 pm}\\
+  \toprule
+  W           & Sun                     & \textbf{Mon}                & \textbf{Tue}                & \textbf{Wed}                & Thu                                           & \textbf{Fri}          & Sat \\
+  \midrule
+  \endfirsthead
+  \toprule
+  W           & Sun                     & \textbf{Mon}                & \textbf{Tue}                & \textbf{Wed}                & Thu                                           & \textbf{Fri}          & Sat \\
+  \midrule
+  \endhead
+  \midrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
 
-\textbf{1 } & Jan 4  & \cellcolor{Jan}5        & \cellcolor{Jan}6       & \cellcolor{Jan}7      & 8                   & \cellcolor{Jan}9        & 10     \\
-            &        & \cellcolor{Jan}\classno{1} & \cellcolor{Jan}\classno{2} & \cellcolor{Jan}\classno{3} &           & \cellcolor{Jan}\classno{4} &        \\\midrule
-\textbf{2 } & 11     & \cellcolor{Jan}12       & \cellcolor{Jan}13      & \cellcolor{Jan}14     & 15                  & \cellcolor{Jan}16       & 17     \\
-            &        & \cellcolor{Jan}\classno{5} & \cellcolor{Jan}\classno{6} & \cellcolor{Jan}\classno{7} &           & \cellcolor{Jan}\classno{8} &        \\\midrule
-\textbf{3 } & 18     & \cellcolor{Jan}19       & \cellcolor{Jan}20      & \cellcolor{Jan}21     & 22                  & \cellcolor{Jan}23       & 24     \\
-            &        & \cellcolor{Jan}\classno{9} & \cellcolor{Jan}\classno{10} & \cellcolor{Jan}\classno{11} &         & \cellcolor{Jan}\classno{12} &        \\\midrule
-\textbf{4 } & 25     & \cellcolor{Jan}26       & \cellcolor{Jan}27      & \cellcolor{Jan}28     & 29                  & \cellcolor{Jan}30       & 31     \\
-            &        & \cellcolor{Jan}\classno{13} & \cellcolor{Jan}\classno{14} & \cellcolor{Jan}\classno{15} &        & \cellcolor{Jan}\classno{16} &        \\\midrule
-\textbf{5 } & Feb 1  & \cellcolor{Feb}2        & \cellcolor{Feb}3       & \cellcolor{Feb}4      & 5                   & \cellcolor{Feb}6        & 7      \\
-            &        & \cellcolor{Feb}\classno{17} & \cellcolor{Feb}\classno{18} & \cellcolor{Feb}\classno{19} &        & \cellcolor{Feb}\classno{20} &        \\\midrule
-\textbf{6 } & 8      & \cellcolor{Feb}9        & \cellcolor{Feb}10      & \cellcolor{Feb}11     & 12                  & \cellcolor{Feb}13       & 14     \\
-            &        & \cellcolor{Feb}\classno{21} & \cellcolor{Feb}\classno{22} & \cellcolor{Feb}\classno{23} &        & \cellcolor{Feb}\classno{24} &        \\\midrule
-\textbf{7 } & 15     & 16                      & 17                     & 18                    & 19                  & 20                      & 21     \\
-            &        & \multicolumn{5}{c|}{Reading Week} &                                                                                               \\\midrule
-\textbf{8 } & 22     & \cellcolor{Feb}23       & \cellcolor{Feb}24      & \cellcolor{Feb}25     & 26                  & 27       & 28     \\
-            &        & \cellcolor{Feb}\classno{25} & \cellcolor{Feb}\classno{26} & \cellcolor{Feb} &  \parbox{2cm}{Midterm\faStar} &  &        \\\midrule
-\textbf{9 } & Mar 1  & \cellcolor{Mar}2        & \cellcolor{Mar}3       & \cellcolor{Mar}4      & 5                   & \cellcolor{Mar}6        & 7      \\
-            &        & \cellcolor{Mar}\classno{28} & \cellcolor{Mar}\classno{29} & \cellcolor{Mar}\classno{30} &        & \cellcolor{Mar}\classno{31} &        \\\midrule
-\textbf{10} & 8      & \cellcolor{Mar}9        & \cellcolor{Mar}10      & \cellcolor{Mar}11     & 12                  & \cellcolor{Mar}13       & 14     \\
-            &        & \cellcolor{Mar}\classno{32} & \cellcolor{Mar}\classno{33} & \cellcolor{Mar}\classno{34} &        & \cellcolor{Mar}\classno{35} &        \\\midrule
-\textbf{11} & 15     & \cellcolor{Mar}16       & \cellcolor{Mar}17      & \cellcolor{Mar}18     & 19                  & \cellcolor{Mar}20       & 21     \\
-            &        & \cellcolor{Mar}\classno{36} & \cellcolor{Mar}\classno{37} & \cellcolor{Mar}\classno{38} &        & \cellcolor{Mar}\classno{39} &        \\\midrule
-\textbf{12} & 22     & \cellcolor{Mar}23       & \cellcolor{Mar}24      & \cellcolor{Mar}25     & 26                  & \cellcolor{Mar}27       & 28     \\
-            &        & \cellcolor{Mar}\classno{40} & \cellcolor{Mar}\classno{41} & \cellcolor{Mar}\classno{42} &        & \cellcolor{Mar}\classno{43} &        \\\midrule
-\textbf{13} & 29     & \cellcolor{Mar}30       & \cellcolor{Mar}31      & \cellcolor{Apr}1      & 2                   & 3                   & 4      \\
-            &        & \cellcolor{Mar}\classno{44} & \cellcolor{Mar}\classno{45} & \cellcolor{Apr}\classno{46} &        &      &        \\\midrule
-\textbf{14} & 5      & \cellcolor{Apr}6        & \cellcolor{Apr}7       & \cellcolor{Apr}8      & 9                   & 10       & 11     \\
-            &        & \cellcolor{Apr}\classno{47} & \cellcolor{Apr}\classno{48} & \cellcolor{Apr}\classno{49} &        &  &        \\
+  \textbf{1}  & Jan 4                   & \cellcolor{Jan}5            & \cellcolor{Jan}6            & \cellcolor{Jan}7            & \cellcolor{Jan}8                              & 9                     & 10 \\
+              &                         & \cellcolor{Jan}\classno{1}  & \cellcolor{Jan}\classno{2}  & \cellcolor{Jan}\classno{3}  & \cellcolor{Jan}\classno{4}                    &                       &    \\
+  \midrule
+  \textbf{2}  & 11                      & \cellcolor{Jan}12           & \cellcolor{Jan}13           & \cellcolor{Jan}14           & \cellcolor{Jan}15                             & 16                    & 17 \\
+              &                         & \cellcolor{Jan}\classno{5}  & \cellcolor{Jan}\classno{6}  & \cellcolor{Jan}\classno{7}  & \cellcolor{Jan}\classno{8}                    &                       &    \\
+  \midrule
+  \textbf{3}  & 18                      & \cellcolor{Jan}19           & \cellcolor{Jan}20           & \cellcolor{Jan}21           & \cellcolor{Jan}22                             & 23                    & 24 \\
+              & \assessment{Quiz 1 due} & \cellcolor{Jan}\classno{9}  & \cellcolor{Jan}\classno{10} & \cellcolor{Jan}\classno{11} & \cellcolor{Jan}\classno{12}                   &                       &    \\
+  \midrule
+  \textbf{4}  & 25                      & \cellcolor{Jan}26           & \cellcolor{Jan}27           & \cellcolor{Jan}28           & \cellcolor{Jan}29                             & 30                    & 31 \\
+              & \assessment{Quiz 2 due} & \cellcolor{Jan}\classno{13} & \cellcolor{Jan}\classno{14} & \cellcolor{Jan}\classno{15} & \cellcolor{Jan}\assessment{Mock test}     &                       &    \\
+  \midrule
+  \textbf{5}  & Feb 1                   & \cellcolor{Feb}2            & \cellcolor{Feb}3            & \cellcolor{Feb}4            & \cellcolor{Feb}5                              & 6                     & 7 \\
+              & \assessment{Quiz 3 due} & \cellcolor{Feb}\classno{16} & \cellcolor{Feb}\classno{17} & \cellcolor{Feb}\classno{18} & \cellcolor{Feb}\classno{19}                   & \assessment{WA 1 due} &    \\
+  \midrule
+  \textbf{6}  & 8                       & \cellcolor{Feb}9            & \cellcolor{Feb}10           & \cellcolor{Feb}11           & \cellcolor{Feb}12                             & 13                    & 14 \\
+              &                         & \cellcolor{Feb}\classno{20} & \cellcolor{Feb}\classno{21} & \cellcolor{Feb}\classno{22} & \cellcolor{Feb}\classno{23}                   &                       &    \\
+  \midrule
+  \textbf{7}  & 15                      & 16                          & 17                          & 18                          & 19                                            & 20                    & 21 \\
+              &                         & \multicolumn{5}{c|}{Reading Week}                                                                &    \\
+  \midrule
+  \textbf{8}  & Feb 22                  & \cellcolor{Feb}23           & \cellcolor{Feb}24           & \cellcolor{Feb}25           & \cellcolor{Feb}26                             & 27                    & 28 \\
+              & \assessment{Quiz 4 due} & \cellcolor{Feb}\classno{24} & \cellcolor{Feb}\classno{25} & \cellcolor{Feb}\classno{26} & \cellcolor{Feb}\assessment{\faStar{} Midterm} &                       &    \\
+  \midrule
+  \textbf{9}  & Mar 1                   & \cellcolor{Mar}2            & \cellcolor{Mar}3            & \cellcolor{Mar}4            & \cellcolor{Mar}5                              & 6                     & 7 \\
+              &                         & \cellcolor{Mar}\classno{27} & \cellcolor{Mar}\classno{28} & \cellcolor{Mar}\classno{29} & \cellcolor{Mar}\classno{30}                   & \assessment{WA 2 due} &    \\
+  \midrule
+  \textbf{10} & Mar 8                   & \cellcolor{Mar}9            & \cellcolor{Mar}10           & \cellcolor{Mar}11           & \cellcolor{Mar}12                             & 13                    & 14 \\
+              & \assessment{Quiz 5 due} & \cellcolor{Mar}\classno{31} & \cellcolor{Mar}\classno{32} & \cellcolor{Mar}\classno{33} & \cellcolor{Mar}\classno{34}                   &                       &    \\
+  \midrule
+  \textbf{11} & Mar 15                  & \cellcolor{Mar}16           & \cellcolor{Mar}17           & \cellcolor{Mar}18           & \cellcolor{Mar}19                             & 20                    & 21 \\
+              & \assessment{Quiz 6 due} & \cellcolor{Mar}\classno{35} & \cellcolor{Mar}\classno{36} & \cellcolor{Mar}\classno{37} & \cellcolor{Mar}\classno{38}                   &                       &    \\
+  \midrule
+  \textbf{12} & Mar 22                  & \cellcolor{Mar}23           & \cellcolor{Mar}24           & \cellcolor{Mar}25           & \cellcolor{Mar}26                             & 27                    & 28 \\
+              & \assessment{Quiz 7 due} & \cellcolor{Mar}\classno{39} & \cellcolor{Mar}\classno{40} & \cellcolor{Mar}\classno{41} & \cellcolor{Mar}\classno{42}                   & \assessment{WA 3 due} &    \\
+  \midrule
+  \textbf{13} & Mar 29                  & \cellcolor{Mar}30           & \cellcolor{Mar}31           & \cellcolor{Apr}1            & 2                                             & 3                     & 4 \\
+              &                         & \cellcolor{Mar}\classno{43} & \cellcolor{Mar}\classno{44} & \cellcolor{Apr}\classno{45} &                                               &                       &    \\
+  \midrule
+  \textbf{14} & 5                       & \cellcolor{Apr}6            & \cellcolor{Apr}7            & \cellcolor{Apr}8            & 9                                             & 10                    & 11 \\
+              & \assessment{Quiz 8 due} & \cellcolor{Apr}\classno{46} & \cellcolor{Apr}\classno{47} & \cellcolor{Apr}\classno{48} &                                               &                       &    \\
 \end{longtable}
+\clearpage
 
 \end{document}
 
