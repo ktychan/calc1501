@@ -1,0 +1,83 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    % \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) + 1 };
+    \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) + 1 };
+    \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    % \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) + 1 };
+    \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) + x/2 };
+    \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) };
+    \draw[fill=black] (axis cs:1,0) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,0) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    abstract curve, 
+    xtick={1,4}, 
+    xticklabels={\(a\),\(b\)}, 
+    xmin=1, xmax=4, 
+    enlargelimits, 
+    ymin=0, 
+    ymax=3.5,
+    ]
+    \addplot[very thick, smooth, domain=1:2] { 1/2 };
+    \addplot[very thick, smooth, domain=2:4] { 2 };
+    \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,1/2) circle[radius=0.05];
+    \draw[fill=white] (axis cs:2,2) circle[radius=0.05];
+    \draw[fill=white] (axis cs:2,2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    abstract curve, 
+    xtick={1,4}, 
+    xticklabels={\(a\),\(b\)}, 
+    xmin=1, xmax=4, 
+    enlargelimits, 
+    ymin=0, 
+    ymax=3.5,
+    ]
+    \addplot[very thick] coordinates { (1,1/2) (2,3) };
+    \addplot[very thick] coordinates { (2,3) (4,2) };
+    \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+\end{document}

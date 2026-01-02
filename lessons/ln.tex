@@ -1,0 +1,138 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Functions defined by integrals --- the example of \texorpdfstring{\(\ln(x)\)}{ln(x)}}
+
+Recall if \(f(x)\) is continuous over \([a,b]\) and \(c\) is a constant in \([a,b]\), then we can define a function 
+\[
+  F(x) = \int_{c}^{x} f(t) \;dt, \text{ whose domain is } [a,b].
+\]
+
+\faStar{} We demonstrate \emph{how} to work with definite integrals, \hlmain{without ever finding an antiderivative}, using only concepts from Calculus 1000A/1500A.  This \hlmain{change of perspective} is required for investigating sophisticated functions like \(\Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt\) in about 3 weeks.
+
+We do so by retracing familiar properties of \(\ln(x)\), specifically using an integral as a starting point.
+
+\begin{definition}
+  The \hlmain{natural logarithm} \(\ln(x)\) is defined by the integral 
+  \[
+    \ln(x) = \int_{1}^{x} \frac{1}{t} \;dt, \quad\text{ for } x > 0.
+  \]
+\end{definition}
+
+\begin{example}
+  Approximate \(\ln(2)\) using left-endpoint approximation using \(3\) rectangles.
+
+  \blanklines{10}
+\end{example}
+
+\begin{example}
+  Approximate \(\ln(2)\) using right-endpoint approximation using \(3\) rectangles.
+
+  \blanklines{10}
+\end{example}
+
+\begin{example}
+  Show that \(4/3 \le \ln(2) \le 5/3\).
+
+  \blanklines{10}
+\end{example}
+
+\begin{example}
+  Show that 
+  \begin{enumerate}
+    \item \(\ln(1) = 0\), 
+    \item \(\ln(x) > 0\) for \(x > 1\), and 
+    \item \(\ln(x) < 0\) for \(0 < x < 1\).
+  \end{enumerate}
+
+  \blanklines{25}
+\end{example}
+
+\begin{example}
+  Show that \(\ln(x)\) is continuous and differentiable for \(x > 0\), and find its derivative.
+
+  \blanklines{20}
+\end{example}
+\clearpage
+
+\begin{example}
+  Show that \(\ln(x)\) is strictly increasing on its entire domain. 
+
+  \blanklines{10}
+\end{example}
+
+\begin{example}
+  Show that \(\ln(x)\) must has an inverse.
+
+  \blanklines{15}
+\end{example}
+
+Here is familiar property of \(e^{x}\) but from an unfamiliar starting point.
+\begin{example}
+  Let \(g(x)\) be the inverse of \(\ln(x)\).  From this definition, deduce \(\frac{d}{dx} g(x) = g(x)\).
+  
+  \blanklines{20}
+\end{example}
+\clearpage
+
+The next example opens up a new perspective to show that two differentiable functions are equal.
+\begin{example}
+  Show that \(\ln(ax) = \ln(a) + \ln(x)\) for any \(a > 0\) and any \(x > 0\), once again, using its integral definition as a starting point.
+
+  \blanklines{50}
+\end{example}
+\clearpage
+
+The exercises emphasize the change of perspective: \hlmain{Work with integrals without ever finding an antiderivative}. You only need knowledge from Calc~1000A or 1501A to complete them. Be clear with what you have to show and continue to work on your algebra skills.
+
+\begin{exercise}
+  Deduce properties of \(F(x) = \int_{0}^{2x} \sqrt{4 - t^{4}} \;dt\) without ever finding an antiderivative.
+
+  \begin{enumerate}[wide]
+
+    \item Evaluate \(F(0) = \underline{\hspace{2in}}\).
+
+    \item Find the domain of \(F(x)\).  \hfill {\footnotesize Hint: The domain of \(\int_{0}^{x} \sqrt{4 - t^{4}} \;dt\) is wherever the integrand is continuous.}
+
+      \blanklines{10}
+
+    \item Show that \(F'(x)\) exists and find \(F'(x)\).
+
+      \blanklines{5}
+
+    \item Find intervals over which \(F(x)\) is increasing or decreasing.
+
+      \blanklines{5}
+
+    \item Show that \(F(x)\) is an odd function.  \hfill{\footnotesize Hint: The integrand is an even function.}
+
+      \blanklines{15}
+  \end{enumerate}
+\end{exercise}
+\clearpage
+
+Exercises on this page helps you learn abstraction.
+\begin{exercise}
+  Show that if \(f(t)\) is continuous and even, then \(F(x) = \int_{0}^{x} f(t) \;dt\) is an odd function.
+
+  {\footnotesize Hint: What did you do on a similar exercise on the previous page? Compare the two solutions to see the abstraction.}
+
+  \blanklines{10}
+\end{exercise}
+
+A variation on the theme.
+\begin{exercise}
+  Show that \(F(x) = \int_{0}^{x} \frac{t}{\sqrt{1 - t^{4}}} \;dt\) is an even function.  Don't worry about the domain.
+  
+  \blanklines{15}
+\end{exercise}
+
+Abstract from the previous exercise.
+\begin{exercise}
+  Show that if \(f(t)\) is continuous and odd, then \(F(x) = \int_{0}^{x} f(t) \;dt\) is an even function.
+  
+  \blanklines{15}
+\end{exercise}
+\end{document}
+

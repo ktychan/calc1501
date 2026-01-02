@@ -1,0 +1,55 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Algebra tricks for integration}
+
+In this short section, we look at some algebra tricks for integration.
+
+If there is no obvious substitution, try manipulating the integrand to something familiar.   This requires you to recognize a bunch integrals that can be evaluated immediately. The more you can recognize familiar integrals, the better you will be at applying this trick.
+
+\begin{example}
+  Evaluate \(\int \frac{x^{2}}{x^{2} + 1} \;dx\).
+
+  \blanklines{20}
+\end{example}
+
+Substituting the entire denominator away is \emph{potentially} helpful, especially if you can easily isolate \(x\) in terms of \(u\).
+\begin{example}
+  Evaluate \(\int \frac{x^{2} + 2x + 2}{x + 1} \;dx\).
+
+  \blanklines{20}
+\end{example}
+\clearpage
+
+Not a huge fan of tricks? Polynomial division offers a systematic approach.
+\begin{example}
+  Evaluate \(\int \frac{x^{2}}{x^{2} + 1} \;dx\) using polynomial division.
+
+  \blanklines{20}
+\end{example}
+
+\begin{example}
+  Evaluate \(\int \frac{x^{2} + 2x + 2}{x + 1} \;dx\) using polynomial division.
+
+  \blanklines{25}
+\end{example}
+
+\clearpage
+\faStar{} Sometimes, it is faster to perform substitution by differentiating with respect to \(u\).  After all, a part of the substitution is to replace \(dx\) by \(u'(x) du\).
+
+\begin{example}
+  Evaluate \(\int \frac{1}{1 + \sqrt{x}} \;dx\).
+
+  \blanklines{25}
+\end{example}
+\clearpage
+
+The next exercise requires a combination of the above tricks. Notice substituting \(u = x + \sqrt{x}\) doesn't work well because we cannot easily isolate for \(x\). Try substituting \(u = \sqrt{x}\).
+\begin{exercise}
+  Evaluate \(\int \frac{x}{x + \sqrt{x}} \;dx\).
+
+  \blanklines{40}
+\end{exercise}
+\end{document}
+
