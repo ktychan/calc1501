@@ -63,6 +63,15 @@ We do so by retracing familiar properties of \(\ln(x)\), specifically using an i
 \end{example}
 
 \begin{example}
+  Show that \(\ln(ax) = \ln(a) + \ln(x)\) for any \(a > 0\) and any \(x > 0\), once again, using its integral definition as a starting point.
+
+  {\footnotesize Hint: Apply Theorem~\ref{cor:mvt} and calculate the resulting constant.}
+
+  \blanklines{40}
+\end{example}
+\clearpage
+
+\begin{example}
   Show that \(\ln(x)\) must has an inverse.
 
   \blanklines{15}
@@ -72,16 +81,9 @@ Here is familiar property of \(e^{x}\) but from an unfamiliar starting point.
 \begin{example}
   Let \(g(x)\) be the inverse of \(\ln(x)\).  From this definition, deduce \(\frac{d}{dx} g(x) = g(x)\).
   
-  \blanklines{20}
+  \blanklines{35}
 \end{example}
 \clearpage
-
-The next example opens up a new perspective to show that two differentiable functions are equal.
-\begin{example}
-  Show that \(\ln(ax) = \ln(a) + \ln(x)\) for any \(a > 0\) and any \(x > 0\), once again, using its integral definition as a starting point.
-
-  \blanklines{50}
-\end{example}
 \clearpage
 
 The exercises emphasize the change of perspective: \hlmain{Work with integrals without ever finding an antiderivative}. You only need knowledge from Calc~1000A or 1501A to complete them. Be clear with what you have to show and continue to work on your algebra skills.
@@ -112,27 +114,48 @@ The exercises emphasize the change of perspective: \hlmain{Work with integrals w
 \end{exercise}
 \clearpage
 
-Exercises on this page helps you learn abstraction.
+Exercises on this page help you learn abstraction.
+\begin{exercise}
+  Show that \(F(x) = \int_{0}^{x} \frac{t}{\sqrt{1 - t^{4}}} \;dt\) is an even function.  
+
+  {\footnotesize Notice that the integrand is an odd function.}
+  
+  \blanklines{15}
+\end{exercise}
+
+Now we abstract from the previous concrete example.
 \begin{exercise}
   Show that if \(f(t)\) is continuous and even, then \(F(x) = \int_{0}^{x} f(t) \;dt\) is an odd function.
 
-  {\footnotesize Hint: What did you do on a similar exercise on the previous page? Compare the two solutions to see the abstraction.}
+  {\footnotesize If you find this challenging, replace \(f(t)\) by a concrete odd function. Solve the simpler and more concrete version without integrating. Then try the abstract version again.}
 
-  \blanklines{10}
+  \blanklines{12}
 \end{exercise}
 
-A variation on the theme.
-\begin{exercise}
-  Show that \(F(x) = \int_{0}^{x} \frac{t}{\sqrt{1 - t^{4}}} \;dt\) is an even function.  Don't worry about the domain.
-  
-  \blanklines{15}
-\end{exercise}
-
-Abstract from the previous exercise.
 \begin{exercise}
   Show that if \(f(t)\) is continuous and odd, then \(F(x) = \int_{0}^{x} f(t) \;dt\) is an even function.
   
-  \blanklines{15}
+  \blanklines{12}
 \end{exercise}
+\clearpage
+
+\begin{exercise}
+  Let \(f(x)\) be continuous, and \(g(x), h(x)\) be differentiable everywhere. Find the derivatives for the following functions.
+  \begin{enumerate}[wide]
+    \item \(F(x) = \int_{a}^{g(x)} f(t) \;dt\).
+
+      \blanklines{10}
+    \item \(F(x) = \int_{h(x)}^{g(x)} f(t) \;dt\).
+
+      \blanklines{10}
+    \item \(F(x) = \int_{a}^{2g(x)} f(t) \;dt\).
+
+      \blanklines{10}
+    \item \(F(x) = \int_{a}^{3x} f(2t) \;dt\).
+
+      \blanklines{10}
+  \end{enumerate}
+\end{exercise}
+\clearpage
 \end{document}
 

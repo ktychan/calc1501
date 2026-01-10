@@ -4,52 +4,26 @@
 
 \section{Algebra tricks for integration}
 
-In this short section, we look at some algebra tricks for integration.
-
-If there is no obvious substitution, try manipulating the integrand to something familiar.   This requires you to recognize a bunch integrals that can be evaluated immediately. The more you can recognize familiar integrals, the better you will be at applying this trick.
+In this short section, we upgrade the good'ol substitution.
 
 \begin{example}
-  Evaluate \(\int \frac{x^{2}}{x^{2} + 1} \;dx\).
+  Evaluate \(\int \frac{1}{1 - \sqrt{x}} \;dx\) by substituting \(x = u^{2}\).
 
-  \blanklines{20}
-\end{example}
-
-Substituting the entire denominator away is \emph{potentially} helpful, especially if you can easily isolate \(x\) in terms of \(u\).
-\begin{example}
-  Evaluate \(\int \frac{x^{2} + 2x + 2}{x + 1} \;dx\).
-
-  \blanklines{20}
+  \blanklines{50}
 \end{example}
 \clearpage
 
-Not a huge fan of tricks? Polynomial division offers a systematic approach.
 \begin{example}
-  Evaluate \(\int \frac{x^{2}}{x^{2} + 1} \;dx\) using polynomial division.
-
-  \blanklines{20}
-\end{example}
-
-\begin{example}
-  Evaluate \(\int \frac{x^{2} + 2x + 2}{x + 1} \;dx\) using polynomial division.
+  Suppose \(g(x)\) is a differentiable function whose derivative \(g'(x)\) is continuous.  Suppose \(g(0) = 9\) and \(g(1) = 3\).  Evaluate \( \int_{0}^{1} \frac{g'(x)}{\left( g(x) \right)^{2} + 1} \;dx \).
 
   \blanklines{25}
 \end{example}
 
-\clearpage
-\faStar{} Sometimes, it is faster to perform substitution by differentiating with respect to \(u\).  After all, a part of the substitution is to replace \(dx\) by \(u'(x) du\).
+\begin{exercise}[concept check]
+  Suppose \(h(x)\) is a differentiable function whose derivative \(h'(x)\) is continuous.  Suppose \(h(0) = 4\) and \(h(1) = 9\).  Evaluate \( \int_{0}^{1} \frac{2h'(x)}{\sqrt{ h(x) } + 1} \;dx \).
 
-\begin{example}
-  Evaluate \(\int \frac{1}{1 + \sqrt{x}} \;dx\).
-
-  \blanklines{25}
-\end{example}
-\clearpage
-
-The next exercise requires a combination of the above tricks. Notice substituting \(u = x + \sqrt{x}\) doesn't work well because we cannot easily isolate for \(x\). Try substituting \(u = \sqrt{x}\).
-\begin{exercise}
-  Evaluate \(\int \frac{x}{x + \sqrt{x}} \;dx\).
-
-  \blanklines{40}
+  \blanklines{20}
 \end{exercise}
+\clearpage
 \end{document}
 

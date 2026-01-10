@@ -3,104 +3,177 @@
 \begin{document}
 \section{Integration by Parts}
 
-We start with the function \(f(x) = x \ln(x) - x\).  Consider the following sequence of calculations.
-\[
-  f'(x) = {\color{main} \underbrace{\left( \frac{d}{dx} x \right) \ln(x) + x \left( \frac{d}{dx} \ln(x) \right)}_{\text{the chain rule}} - \frac{d}{dx} x} = \ln(x).
-\]
-The above calculation says that \(f(x) = x \ln(x) - x\) is \emph{an antiderivative} for \(\ln(x)\). By the Fundamental Theorem of Calculus, we have a beautiful result
-\begin{align*}
-  \int \ln(x) \;dx = x \ln(x) - x + C.
-\end{align*}
-
-A general strategy can be extracted from the middle step where the chain rule is used. 
-
-\begin{enumerate}
-  \item What is the role of the chain rule in the above steps?
-  \item Use your answer to extract a general strategy.  Some trial and error is helpful.
-  \item Apply your strategy to evaluate \(\int x e^{x} \;dx\).
-\end{enumerate}
-
-
-\begin{mdframed}[style=withref]
+% We start with the function \(f(x) = x \ln(x) - x\).  Consider the following sequence of calculations.
+% \[
+%   f'(x) = {\color{main} \underbrace{\left( \frac{d}{dx} x \right) \ln(x) + x \left( \frac{d}{dx} \ln(x) \right)}_{\text{the chain rule}} - \frac{d}{dx} x} = \ln(x).
+% \]
+%
+% The above calculation says that \(f(x) = x \ln(x) - x\) is \emph{an antiderivative} for \(\ln(x)\). By the Fundamental Theorem of Calculus, we have a beautiful result
+% \begin{align*}
+%   \int \ln(x) \;dx = x \ln(x) - x + C.
+% \end{align*}
+%
+% A general strategy can be extracted from the middle step where the chain rule is used. 
+%
+% \begin{enumerate}
+%   \item What is the role of the chain rule in the above steps?
+%   \item Use your answer to extract a general strategy.  Some trial and error is helpful.
+%   \item Apply your strategy to evaluate \(\int x e^{x} \;dx\).
+% \end{enumerate}
+%
+%
+We learn a new integration technique, called Integration by Parts (IBP).
+\begin{thm}
+  Let \(f(x)\) and \(g(x)\) be continuously differentiable.  Then
   \begin{equation} \label{eq:ibp-indefinite}
-    \int f(x) g'(x) \;dx = f(x) g(x) - \int g(x) f'(x) \;dx
-    \quad\text{or}\quad
+    \int f(x) g'(x) \;dx = f(x) g(x) - \int g(x) f'(x) \;dx.
+  \end{equation}
+  Don't forget \emph{the minus sign}. Moreover, the short form of IBP is
+  \begin{equation} \label{eq:ibp-uv}
     \int u \;dv = uv - \int v \;du.
   \end{equation}
-  
-  % \textbook{\stewart{486}{\fbox{1} \textcolor{black}{and} \fbox{2}}}
-\end{mdframed}
-% when to use IBP? when you have a product.
-% to use IBP, you need to choose a u and a dv then calculate du and v.
-To apply IBP, we need to 
-\begin{enumerate}
-  \item \underline{\hspace{1in}} part of the integral to be
-    \( u \)
-    and part to be \( dv \), \hfill{} \makebox[2in][l]{\footnotesize \color{cyan} (seek out useful information)}
-  \item apply Equation~\eqref{eq:ibp-indefinite} to transform the given integral, \hfill{} \makebox[2in][l]{\footnotesize \color{cyan} (use a mathematical tool)}
 
-    \medskip
-    \begin{itemize}
-      \item Calculate \( du \) by \underline{\hspace{1.5in}} and \( v \) by \underline{\hspace{2in}}
-    \end{itemize}
-  \item evaluate \( \int v \;du \) as a sub task. \hfill{} \makebox[2in][l]{\footnotesize \color{cyan} (solve a simpler problem)}
-\end{enumerate}
-\vspace{1cm}
+  \textbook{CLP 2, Theorem 1.7.2 on page 103}
+\end{thm}
 
-\begin{example}
-  Evaluate \( \int x e^{x} \;dx \) using IBP by choosing \( u = x \) and \( dv = e^{x} \; dx \). 
-  % What happens if we evaluate $\int x e^{x} \;dx$ using IBP by choosing $u = e^{x}$ and $dv = x \;dx$?
+The IBP formula comes from ``undoing'' the product rule.
+
+\blanklines{10}
+
+To apply IBP, choose a part of the integrand to be \(u\). The rest automatically becomes \(dv\). Then apply Equation~\eqref{eq:ibp-uv}.  We have to calculate \(du\) by differentiation and \(v\) by integration.
+\begin{example} \label{eg:ibp-intro}
+  Evaluate \( \int x e^{x} \;dx \).
+
+  \blanklines{20}
 \end{example}
 \clearpage
 
-Typically, we want to choose \( u \) so that \( u'(x) \) is ``closer'' to something we can already integrate.
+To evaluate a definite integral using IBP, evaluate its indefinite version and apply FTC.
+\begin{thm}
+  \begin{equation} \label{eq:ibp-uv-definite}
+    \int_{a}^{b} u \;dv {\color{gray!50}\; = \left[ \int u \;dv \right]_{a}^{b} } = \bigg[uv\bigg]_{a}^{b} - \int_{a}^{b} v \;du.
+  \end{equation}
+  
+  \textbook{CLP 2, Theorem 1.7.2 on page 103}
+\end{thm}
+
+\begin{example}
+  Evaluate \( \int_{1}^{\ln(2)} x e^{x} \;dx \).
+
+  \blanklines{20}
+\end{example}
+\clearpage
+
+Applying the IBP formula
+\[
+  \int u\;dv = uv - \int v \;du.
+\]
+boils down to making an \emph{effective} choice for \(u\). Once a \(u\) is chosen, then the rest is simply a (slightly long) procedure.  Typically, we want to choose \(u\) so that \(\int v \;du\) is a more \emph{desirable} integral.  It does take some trial-and-error to get it right. Here is a reminder of the IBP formula.
+
 \begin{example}
   Evaluate \( \int \ln(x) \;dx \) .
-  % \begin{itemize}
-  % \item Then $du = \frac{1}{x} \;dx$ and $v = x$.
-  % \item Then $du = \frac{1}{\ln(x)} \;dx$ and $v = 1$.
-  % \end{itemize}
-  %
-  % After choosing $u = \ln(x), dv = dx$, we apply IBP with $du = \frac{1}{x} \;dx, v = x$ to get
-  % \begin{itemize}
-  % \item $\int \ln(x) \;dx = \frac{1}{x} \cdot x - \int x \ln(x) \;dx$.
-  % \item $\int \ln(x) \;dx = x \cdot \ln(x) - \int \;dx$.
-  % \end{itemize}
-  %
-  % Finally, we evaluate the resulting integral to get
-  % \begin{itemize}
-  % \item $\int \ln(x) \;dx = x \cdot \ln(x) - \int \;dx = x \ln(x) - x + C$.
-  % \item $\int \ln(x) \;dx = x \cdot \ln(x) - \int \;dx = x \ln(x) - C$.
-  % \end{itemize}
-\end{example}
-\vfill{}
 
-\begin{example}
-  Evaluate \( \int e^{x}\sin(x) \;dx \) by applying IBP twice. 
-
-  {\footnotesize It seems we go nowhere with IBP. But a little bit of creativity and observation helps.}
-\end{example}
-\vfill{}
-\clearpage
-
-To evaluate a definite integral using IBP, evaluate its indefinite version and apply FTC:
-\[
-  \int_{a}^{b} f(x) \;dx = \left[ \int f(x) \;dx \right]_{a}^{b}
-\]
-
-\begin{example}
-  Evaluate \( \int_{0}^{1} \arctan(x) \;dx \) .
+  \blanklines{40}
 \end{example}
 \clearpage
 
-\begin{example}
+\begin{exercise}[minor variation]
   Evaluate \( \int x \ln(x) \;dx \) .
-\end{example}
-\vfill{}
+
+  {\footnotesize You will get the more out of this exercise by trying to apply IBP in two different ways. What happens if you apply IBP by choosing \(u = x\)? What happens if you apply IBP by choosing \(u = \ln(x)\)? Which way results in a simpler integral?}
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+Notice how IBP \hlmain{transforms} the following integrals into more manageable integrals.
+\begin{exercise}[concept check]
+  Evaluate \(\int \arctan(x) \;dx\).
+
+  \blanklines{25}
+\end{exercise}
+
+\begin{exercise}[minor variation]
+  Evaluate \(\int x \arctan(x) \;dx\).
+
+  \blanklines{25}
+\end{exercise}
+\clearpage
+
+
+\faStar{} Ultimate, IBP is a technique that \hlwarn{transform one integral to another}. Some words of wisdom:
+\begin{enumerate}
+  \item The IBP formula \(\int u \;dv = uv - \int v \;du\) is an \hlmain{equation}. 
+  \item Equations let us \hlmain{solve for unknowns}. 
+  \item To evaluate an integral is to solve for an unknown. 
+\end{enumerate}
 
 \begin{example}
-  Evaluate \( \int x^{2} \sin(x) \;dx \) .
+  Evaluate \( \int e^{x}\sin(x) \;dx \).
+
+  \blanklines{40}
 \end{example}
 \vfill{}
+\clearpage
+
+\begin{exercise}[concept check]
+  Evaluate \(\int \sin(2x) e^{3x} \;dx\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\begin{example}
+  Suppose that \(f(x)\) is a differentiable function on \([0,2]\) and \(f(0) = 3\), \(f(2) = -1\) and \(\int_{0}^{2} f(x) \;dx = 1\).  Evaluate
+  \[
+    \int_{0}^{2} x f'(x)\;dx.
+  \]
+
+  \blanklines{30}
+\end{example}
+
+% \begin{example}
+%   Suppose that \(f(x)\) is a differentiable function on the interval \([0,2]\) and that \(f(2) = 37\).  Evaluate 
+%   \[
+%     \int_{0}^{2} \left( f(x) + x f'(x) \right) \;dx.
+%   \]
+%
+%   \blanklines{30}
+% \end{example}
+\clearpage
+
+%
+% The sequence of exercises on this page help you learn abstraction. 
+% \begin{exercise}
+%   Integrate \(\sin(x)\) and differentiate \(\sin(x)\).
+%
+%   \blanklines{5}
+% \end{exercise}
+%
+% \begin{exercise}
+%   Apply IBP \( \int \sin^{2}(x) \;dx \) exactly once and stop.
+%
+%   \blanklines{5}
+% \end{exercise}
+%
+% \begin{exercise}
+%   Apply IBP to \( \int \sin^{3}(x) \;dx \) exactly once and stop.
+%
+%   \blanklines{5}
+% \end{exercise}
+%
+% \begin{exercise}
+%   Apply IBP to \( \int \sin^{4}(x) \;dx \) exactly once and stop.
+%
+%   \blanklines{5}
+% \end{exercise}
+%
+% \begin{exercise}
+%   Apply IBP to \( \int \sin^{n}(x) \;dx \) exactly once and stop.
+%
+%   \blanklines{5}
+% \end{exercise}
+% \clearpage
+
 \clearpage
 \end{document}
