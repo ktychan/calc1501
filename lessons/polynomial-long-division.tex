@@ -1,0 +1,62 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Algebra foundations for polynomials}
+
+We briefly review polynomial long division starting with some terminologies.
+
+\begin{itemize}
+  \item The \hlmain{degree} of a polynomial is the highest power whose coefficient is not zero.  If \(P(x)\) is a polynomial, then its degree is denoted by \(\deg(P)\).
+  \item Rational functions are quotients of polynomials \(N(x)/D(x)\) where \(D \ne 0\).  If \(\deg(N) < \deg(D)\), then \(N/D\) is called a \hlmain{proper} rational function; otherwise, \hlmain{improper}.
+\end{itemize}
+
+\begin{thm} \label{thm:improper-polynomial}
+  Polynomial division rewrites rational functions \(\frac{N(x)}{D(x)}\) in the form
+  \[
+    \frac{N(x)}{D(x)} = \underbrace{(\text{polynomial})}_{\text{could be zero}} + \underbrace{\frac{R(x)}{D(x)}}_{\text{proper rational function}}, \text{ where \(\deg(R) < \deg(D)\)}.
+  \]
+\end{thm}
+
+We review polynomial division through an example.
+\begin{example}
+  Perform polynomial division for \(\frac{3x^{3} - 8x^{2} + 4x - 1}{x^{2} - 3x + 2}\).
+
+  \blanklines{30}
+\end{example}
+\clearpage
+
+Polynomial long division is also tool for factoring polynomials with integer coefficients. The following fact together with polynomial help us factor out linear polynomial from any polynomial.
+
+\begin{thm} \label{thm:polynomial-constant-term}
+  Suppose \(p(x)\) is a polynomial \hlmain{with integer coefficients}. If \(r\) or \(-r\) is an \hlsupp{integer root} for \(p(x)\), then \(r\) must be an integer multiple of \(p(0)\) the constant term of \(p\).
+
+  \textbook{CLP 2, Trick A.15.1 on page 402, rephrased}
+\end{thm}
+
+\begin{example}
+  Factor \(2x^{3} + 5x^{2} + 6x + 3\).
+
+  \blanklines{40}
+\end{example}
+
+\clearpage
+We end this week with a good-to-know magical fact lays the theoretical foundation for partial fraction decomposition. There is no need to memorize this theorem or know how to use it in \thiscourse{}.
+
+\begin{thm} \label{thm:polynomial-factorization}
+  Every polynomial factors into a product of \hlmain{linear} (one or more) and \hlmain{irreducible quadratic} factors (one or more).
+\end{thm}
+
+\emph{Optional read}. Theorem~\ref{thm:polynomial-factorization} comes from the magic of complex numbers which are built from \cancel{letting} inventing the symbol \(i\) by \emph{forcing} \(i^{2} = -1\).  Complex numbers are defined as \(a + bi\) where \(a,b\) are just real numbers. Complex numbers come in pairs, called, complex conjugates \(z = a + bi\) and \(\bar{z} = a - bi\).  The Fundamental Theorem of Algebra says that every polynomial can be factored into a product of \emph{linear} polynomials with \emph{complex} number in the constant terms.  It one can go through a slightly tedious but rather basic calculation to see that if a complex number \(z = a + bi\) is a root for a polynomial \(p(x)\), then its complex conjugate \(\bar{z} = a - bi\) is also a root for \(p(x)\). 
+
+Therefore, the quadratic polynomial \(f(x) = (x - z)(x - \bar{z})\) must be a factor of \(p(x)\).  Good'ol FOIL shows that 
+\[
+  f(x) = x^{2} - (z + \bar{z})x + z \bar{z} = x^{2} + \left(\underbrace{-2a}_{\text{real number}}\right)x + \left(\underbrace{a^{2} + b^{2}}_{\text{real number}}\right).
+\]
+In the land of polynomial with real number coefficients, the \hlmain{factor \(f(x)\) is an irreducible quadratic} because its discriminant is
+\[
+  \Delta = b^{2} - 4ac = (-2a)^{2} - 4(a^{2} + b^{2}) = {-4b^{2}},
+\]
+which is negative. This concludes a brief explanation of Theorem~\ref{thm:polynomial-factorization}.
+
+{\emojifont{😎}} If you find the above interesting, you may enjoy taking some courses such as Math 1700 (Linear Algebra I for the mathematical sciences) an Math 3020 (Introduction to abstract algebra).
+
+\end{document}

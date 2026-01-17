@@ -1,0 +1,68 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Trigonometric Substitution}
+
+In this section, we discuss applications of the following substitutions.
+\begin{table}[H]
+  \centering
+
+  \begin{tabular}{c|l|l|l}
+    \textbf{Expression} & \textbf{Trig Identity} & \textbf{Trig Sub} & \textbf{Typical Domain} \\\midrule
+    \(\sqrt{{\color{supp}a}^{2} - {\color{main}x}^{2}}\) & \({\color{supp}1}^{2} - {\color{main}\sin}^{2}(\theta) = \cos^{2}(\theta)\) & \(x = {\color{supp}a} {\color{main}\sin}(x)\) & on \([-\pi/2, \pi/2]\) \\[2ex]
+    \(\sqrt{{\color{supp}a}^{2} + {\color{main}x}^{2}}\) & \({\color{supp}1}^{2} + {\color{main}\tan}^{2}(\theta) = \sec^{2}(\theta)\) & \(x = {\color{supp}a} {\color{main}\tan}(x)\) & on \((-\pi/2, \pi/2)\) \\[2ex]
+    \(\sqrt{{\color{main}x}^{2} - {\color{supp}a}^{2}}\) & \({\color{main}\sec}^{2}(\theta) - {\color{supp}1} = \tan^{2}(\theta)\) & \(x = {\color{supp}a} {\color{main}\sec}(x)\) & on \((0, \pi/2) \cup (\pi, 3\pi/2)\) \\[2ex]
+  \end{tabular}
+
+  \caption{Trigonometric substations}
+\end{table}
+\faStar{} Notice the colour-coded pattern. The form of the square root expressions matches the form of the left-hand side of the associated trig identity which in turn tells us how to choose the substitution. The domain of the substitution are the range of the inverse of the substitution.
+
+We see the effect of the substitution first. Once again, we would like to emphasize that integration techniques transform one integral to another. The new knowledge in this section is the transformation using above substitutions.
+\begin{example}
+  Eliminate the square root in \(\int \frac{1}{(1 + x^{2})^{3/2}} \;dx\) by a substitution.
+
+  \blanklines{10}
+\end{example}
+
+\begin{example}
+  Evaluate \(\int \frac{1}{(1 + x^{2})^{3/2}} \;dx\).
+
+  \blanklines{15}
+\end{example}
+\clearpage
+
+Examples~\ref{eg:trig-sub-1}, \ref{eg:trig-sub-2} and \ref{eg:trig-sub-3} break up Example~1.9.2 in CLP 2, page 131 into three smaller tasks. The takeaway is that all trig sub problems have these three parts but vary in complexity in the last two parts.
+
+\begin{example} \label{eg:trig-sub-1}
+  Eliminate the square root in \(\int \frac{4x^{2}}{\sqrt{1 - x^{2}}} \;dx\) by a substitution.
+
+  \blanklines{15}
+\end{example}
+
+\begin{example}\label{eg:trig-sub-2}
+  Evaluate \(\int \frac{4x^{2}}{\sqrt{1 - x^{2}}} \;dx\).
+
+  \blanklines{30}
+\end{example}
+\clearpage
+
+\begin{example}\label{eg:trig-sub-3}
+  Fully simplify the result of Example~\ref{eg:trig-sub-3}.
+
+  \blanklines{50}
+\end{example}
+\clearpage
+
+
+\faStar{} If an integrand has a quadratic polynomial \emph{with a non-zero linear term} under a square root, then complete the square to identify the trig sub. We also see a complicated trig sub example with a definite integral.
+
+\begin{example}[{Example~1.9.7 in CLP 2 on page 138}]
+  Eliminate the square root in \(\int_{3}^{5} \frac{\sqrt{x^{2} - 2x - 3}}{x - 1} \;dx\) by a substitution. 
+
+  \blanklines{45}
+\end{example}
+
+\begin{exercise}
+  Read the entire solution of Example~1.9.7 in CLP 2 on page 138.
+\end{exercise}
+\end{document}

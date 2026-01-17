@@ -12,6 +12,9 @@ clean:
 standalones: 
 	${LATEXMK} standalones/*.tex
 
+slides:
+	${LATEXMK} -jobname="${COURSE}_%A" slides.tex polls.tex
+
 main: standalones
 	rm -rf publish/*.tex
 	mkdir -p publish

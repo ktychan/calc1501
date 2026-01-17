@@ -1,0 +1,60 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Weierstrass Substitution}
+
+Techniques for evaluating trigonometric integrals break up into a lot of cases. In this section, we learn a \hlmain{systematic technique} called the Weierstrass substitution.
+
+\begin{thm}[Weierstrass substitution, aka, the half-angle sub] \label{thm:weierstrass-sub}
+  To \emph{transform} integrals of rational expressions in trig functions (in \(x\)), substitute 
+  \[
+    \underbrace{u = \tan(x/2)}_{\text{how people talk about it}}, \quad\text{ or equivalently},\quad \underbrace{x = 2\arctan(u)}_{\text{how we actually use it}}.
+  \]  
+  Under this substitution, we always end up replacing
+  \[
+    \sin(x) = \frac{2u}{1 + u^{2}}, \quad
+    \cos(x) = \frac{1-u^{2}}{1 + u^{2}} \quad\text{and}\quad dx = \frac{2}{1 + u^{2}} du.
+  \]
+
+  {\footnotesize The only new knowledge is the substitution \(x = 2\arctan(u)\). The rest (of the formulas) are calculated using double-angle formulas, the review question in Quiz 1 and implicit differentiation.}
+
+  \textbook{Examples 1.8.21 and 1.8.23 on pages 125 and 128}
+\end{thm}
+
+
+\begin{example}
+  Transform \(\int \sec(x) \;dx\) using the Weierstrass substitution.  
+
+  \blanklines{10}
+\end{example}
+
+\begin{exercise}
+  Fully evaluate \(\int \sec(x) \;dx\) using the identity \(\frac{2}{1-u^{2}} = \frac{1}{1 - u} + \frac{1}{1 + u}\).
+
+  {\footnotesize We will learn \emph{partial fractions} next week, a technique to calculate identities like this.}
+
+  \blanklines{15}
+\end{exercise}
+\clearpage
+
+The next exercise shows you the downside of Weierstrass substitution. Notice that the resulting rational function does not look easy. The partial fraction decomposition (to be taught in next week) required for this rational function involves a lot of computations. Example~1.8.22 on page 127 of CLP 2 evaluate the same integral using integration by parts. It is certainly a shorter solution. Is it an easier solution? Debatable.
+
+\begin{exercise}[concept check]
+  Use Weierstrass substitution to transform \(\int \sec^{3}(x) \;dx\) into an integral of rational functions.
+
+  \blanklines{45}
+\end{exercise}
+\clearpage
+
+\begin{exercise}[a mix of techniques]
+  Evaluate \(\int \frac{1}{x \sqrt{1 - x^{2}}} \;dx\) by following the following steps.
+  \begin{enumerate}[wide]
+    \item Eliminate the square root using a substitution \(u = \cdots\).
+
+    \item Use Weierstrass substitution to transform the resulting integral \(\int \frac{1}{\sin(u)} \;du\) into a rational function. Pick a new letter for substitution.
+
+    \item Evaluate the resulting integral. Don't forget to put the \(x\) back.
+  \end{enumerate}
+
+  \blanklines{20}
+\end{exercise}
+\end{document}

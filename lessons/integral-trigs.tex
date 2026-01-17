@@ -1,0 +1,125 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Integrals of trigonometric functions}
+
+Evaluating trigonometric integrals usually involve a combination of substitution and trig identities.
+The following identities \hlmain{in these specific forms} are useful in \emph{a systematic way}.
+\begin{align*}
+  \sin^{2}(x) + \cos^{2}(x) &= 1 & \cos^{2}(x) &= \frac{1 + \cos(2x)}{2} \\
+  \tan^{2}(x) + 1 &= \sec^{2}(x) & \sin^{2}(x) &= \frac{1 - \cos(2x)}{2}
+\end{align*}
+
+\faExclamationTriangle{} Substituting \(x = \arcsin(u)\) or \(x = \arccos(u)\) sometimes makes the integral more complicated. The problem is the square root in the resulting \(dx\). The systematic way to transform any trig integrals into rational functions is called Weierstrass substitution which has its own limitations.
+
+\subsection{Integrals of the form \texorpdfstring{\(\int \sin^{m}(x) \cos^{n}(x) \;dx\), no quotients}{Integrals of powers of sin(x) and cos(x), no quotients}}
+
+There are only two possibilities.
+\begin{enumerate}
+  \item \emph{At least one} of the powers is odd. Rely on your intuition to substitute. This ain't new.
+  \item \emph{Both} powers are even. \emph{Repeatedly} use the double-angle formula. One-trick tedious pony.
+\end{enumerate}
+
+\begin{example}[at least one odd power]
+  Evaluate \(\int \sin^{3}(x) \cos^{4}(x) \;dx\).
+
+  \blanklines{30}
+\end{example}
+\clearpage
+
+\begin{example}[both powers are even]
+  Evaluate \(\int \cos^{4}(x)\;dx\).
+  
+  \blanklines{50}
+\end{example}
+\clearpage
+
+\begin{exercise}[slight variation]
+  Evaluate \(\int \cos^{4}(x)\sin^{2}(x)\;dx\).
+  
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\begin{exercise}[concept check]
+  Evaluate \(\int \sin^{2}(x) \cos^{3}(x) \;dx\).
+
+  \blanklines{25}
+\end{exercise}
+
+\begin{exercise}[concept check]
+  Evaluate \(\int \sin^{3}(x) \cos^{3}(x) \;dx\).
+
+  \blanklines{25}
+\end{exercise}
+\clearpage
+
+\begin{exercise}[concept check]
+  Evaluate \(\int \sin^{4}(x)\;dx\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\subsection{\texorpdfstring{Interlude, integrals of the form \(\int \tan^{\text{odd}}(x) \sec^{n}(x) \;dx\)}{Interlude, integrals of odd powers of tan(x)}}
+
+We actually have an easy case of \(\sin(x)\) and \(\cos(x)\) because
+\( \tan^{\text{odd}}(x)\sec^{\text{n}}(x) = 
+  \frac{\sin^{\text{odd}}(x)}{\cos^{\text{m}}(x)}.
+\)
+
+\begin{exercise}
+  Use the same substitution to evaluate both integrals. Evaluate them side-by-side and compare the solutions.
+  \[
+    \int \frac{\sin^{3}(x)}{\cos^{2}(x)} \;dx \quad\text{and}\quad \int \frac{\sin^{3}(x)}{\cos^{3}(x)} \;dx.
+  \]
+  
+  \blanklines{45}
+\end{exercise}
+\clearpage
+
+\subsection{\texorpdfstring{Integrals of the form \(\int \tan^{\text{even}}(x) \sec^{n}(x) \;dx\)}{Integrals of even powers of tan(x)}}
+
+Even powers of \(\tan(x)\) has three sub-cases. 
+\begin{enumerate}
+  \item \(\int \tan^{\text{even}}(x)\sec^{\text{even and } \ge 2} \;dx\). Sub \(u = \tan(x)\). This is also old news.
+
+  \item \(\int \tan^{\text{even}}(x) \;dx\). Apply \(\tan^{2}(x) = \sec^{2}(x) - 1\) once to a \emph{single} \(\tan^{2}(x)\), then sub \(u = \tan(x)\).
+
+  \item Even power of \(\tan(x)\) and odd power of \(\sec(x)\). Apply ad-hoc trickery. The systematic method is called Weierstrass substitution (see the last section of the week) but is not fast.
+\end{enumerate}
+
+\begin{example}[{even and even \(\ge 2\)}]
+  Evaluate \(\int \tan^{6}(x) \sec^{4}(x) \;dx\).
+
+  \blanklines{40}
+\end{example}
+\clearpage
+
+\begin{example}[{even powers of \(\tan(x)\) only}]
+  Evaluate \(\int \tan^{6}(x) \;dx\).
+
+  \blanklines{50}
+\end{example}
+\clearpage
+
+\faStar{} The goal of this section is to expand problem-solving and integration skills by learning some \emph{systematic} way to throw trig identities into the toolbox. Learning to skillfully apply identities improves your problem-solving skills. If you had to memorize something, recommends the following strategy to reduce your mental load in preparation for the midterm test.
+\begin{enumerate}
+  \item Do practice problems to evaluate trig integrals as you normally would. 
+  \item Using a stack of index cards, keep track of the integrals you evaluated and the strategy you used.  On one side, write down the integral. On the other side, write only the major steps such as ``\emph{substitute \(u = \cdots\)}'' or ``\emph{use trig identities}'' or ``\emph{tricks}.'' During the reading week, revisit the index cards. 
+  \item Shuffle the cards and keep the integral side up.  Go through them and only think about the relevant technique. If you get it wrong or can't see it, set the card aside. 
+  \item The cards you set aside reveal your weakness. Selectively memorize these cases.
+\end{enumerate}
+
+\faComment{} Why don't we talk about quotients of \(\tan(x)\) and \(\sec(x)\)?
+
+\blanklines{35}
+\clearpage
+
+\begin{exercise}[concept check]
+  Evaluate \(\int \tan^{4}(x) \;dx\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\end{document}
