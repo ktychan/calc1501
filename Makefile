@@ -7,6 +7,7 @@ all: publish
 
 clean:
 	rm -rf **/.aux
+	rm -rf **/*.synctex.gf
 	rm -rf publish
 
 standalones: 
