@@ -1,0 +1,35 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Partial fraction decomposition, the linear case}
+
+We integrate rational functions whose denominator can be completely factored into linear factors.  
+
+\begin{example}[linear factors with no multiplicity]
+  Integrate \(\int \frac{x-1}{2x^{2} + 3x - 2} \;dx\)
+  
+  \blanklines{50}
+\end{example}
+\clearpage
+
+Time-saving tip: A cubic can be factored into three linear factors or one linear and one irreducible quadratic.  To save some time, use the constant term to guess-and-check for roots as much as you can. We might just get lucky.
+\begin{example}[linear factors with multiplicity]
+  Integrate \(\int \frac{x^{3}}{x^{3} + 4x^{2} + 5x + 2} \;dx\)
+
+  \blanklines{50}
+\end{example}
+\clearpage
+
+We don't always have two distinct linear factors.  However, always remember to do polynomial division if the rational function is not proper.
+\begin{exercise}
+  Integrate \(\int \frac{x^{4} + 2x + 1}{x^{3} + 3x^{2} - 3x + 1} \;dx\).
+
+  \blanklines{50}
+\end{exercise}
+
+Recall a few weeks back, we used substitutions to transform algebraic functions to rational functions.
+\begin{exercise}
+  Integrate \(\int \frac{\sqrt{x + 4}}{x} \;dx\).
+
+  \blanklines{50}
+\end{exercise}
+\end{document}

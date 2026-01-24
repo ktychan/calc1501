@@ -1,0 +1,50 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Partial fraction decomposition, the integration step}
+The preceding two subsections discussed how to decompose any rational function into a sum of \emph{simpler functions}. We ended up with two possibilities
+\[
+  \frac{A}{(x - a)^{n}} \qquad\text{and}\qquad \frac{Ax+B}{(x^{2} + bx + c)^{n}}.
+\]
+
+The linear case requires only a quick substitution \(u = x - a\). We always get 
+\[
+  \int \frac{A}{x - a} \;dx = A\ln|x - a| + C \qquad\text{and}\qquad \int \frac{A}{(x-a)^{n}} \;dx = A \frac{\left( x - a \right)^{n+1}}{n+1} + C \text{ for } n \ge 2.
+\]
+
+For the quadratic case with multiplicity is not so easy and excluded from assessments. 
+
+The quadratic case with no multiplicity \(\int \frac{Ax + B}{x^{2} + bx + c} \;dx\) is quite doable.  We start by asking:
+\[
+  \text{Does } \frac{d}{dx} \left(x^{2} + bx + c \right) = Ax + B?
+\]
+\begin{enumerate}
+  \item If they are equal, then substitute \(u = x^{2} + bx + c\).
+  \item Otherwise, \hlmain{complete the square} and \hlmain{make a substitution to transform the denominator into \(u^{2} + 1\)}. In fact, you did the simple version of the substitution in Question 1 of Quiz 2.
+\end{enumerate}
+
+
+\begin{example}
+  Finish the integration of \(\int \frac{4x^{2} - 3x + 4}{x^{3} - x^{2} - x - 2} \;dx\).  
+
+  \blanklines{30}
+\end{example}
+\clearpage
+
+\begin{example}
+  Finish the integration \(\int \frac{3x^{3} - 11x^{2} - 17x - 9}{x^{4} - 2x^{2} - 3x - 2} \;dx\).
+
+  \blanklines{50}
+\end{example}
+\clearpage
+
+One long exercise to wrap up partial fraction decomposition. 
+\begin{exercise}
+  Integrate \(\int \frac{3x^{3} + 2x^{2} + 5x + 1}{(x^{2}+1)(x^{2} + x + 1)}\;dx\).
+
+  \blanklines{50}
+  \clearpage
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Partial fraction decomposition, introduction}
+
+In this section, we integrate rational functions using a technique called partial fraction decomposition. We need a bit of terminology. If a factor appears only once in the denominator, then we say the factor appears with \hlmain{no multiplicity}. If a factor appears more than once in the denominator, then we say the linear factor appears \hlmain{with multiplicity}. 
+
+Partial fraction decomposition refers to using elementary algebra to rewrite a rational functions as a sum of simpler rational functions. Simpler means simpler to integration and is one of these:
+\[
+  \underbrace{\frac{A}{x - a}}_{\text{no multiplicity}}, 
+  \qquad
+  \underbrace{\frac{A}{(x - a)^{\ge 2}}}_{\text{has multiplicity}},
+  \qquad
+  \underbrace{\frac{Ax + B}{x^{2} + bx + c}}_{\text{no multiplicity}}, 
+  \qquad
+  \underbrace{\frac{Ax + B}{(x^{2} + bx + c)^{\ge 2}}}_{\text{has multiplicity}},
+\]
+where \(A,B,a,b,c\) are all constants. The constants in the denominator come from factorization. 
+To perform a partial fraction decomposition is to \hlmain{determine the constants in the numerator}.
+
+\faStar{} All but the quadratic with multiplicity case are examinable. The general strategy is on page \ref{page:pf-strategy}. 
+
+\begin{example}
+  Integrate \(\int \frac{2}{(x-1)(x+1)} \;du\).
+
+  \blanklines{35}
+\end{example}
+\clearpage
+
+\label{page:pf-strategy}
+\faStar{} \textbf{General strategy for partial fraction decomposition}. Forms:
+\[
+  \begin{array}{ccl}
+    \frac{\text{polynomial}}{{\color{main} (x + a)^{n}} (\cdots \text{other factors} \cdots)} 
+    &=&
+    {\color{main} \frac{A_{1}}{x + a} + \frac{A_{2}}{(x+a)^{2}} + \cdots + \frac{A_{n}}{(x+a)^{n}}} +  (\cdots \text{ other decompositions } \cdots) \\[3ex]
+    \frac{\text{polynomial}}{(\cdots \text{other factors} \cdots){\color{main} (x^{2} + bx + c)}} 
+    &=& (\cdots \text{ other decompositions } \cdots) + 
+    {\color{main} \frac{Bx + C}{x^{2} + bx + c}}
+  \end{array}
+\]
+
+We will discuss each form in the upcoming sections.  The idea is the same for all of them.
+\begin{enumerate}
+  \item Use polynomial division to get a proper rational function. Factor the denominator.
+  \item Set up the partial fraction decomposition using the correct form.
+
+    \textbf{Example}. \( \frac{2}{(x-1)(x+1)} = \frac{A}{x - 1} + \frac{B}{x + 1}\).
+
+  \item Cross multiply the right-hand side to get an equality so that the denominators on both sides are identical. The numerators give us \hlmain{an useful equality}. 
+
+    \textbf{Example}. Cross-multiply the right-hand side \( \frac{2}{(x-1)(x+1)} = \frac{A(x+1) + B(x-1)}{(x-1)(x+1)} \).
+
+    \hlmain{This equation is the heart of partial fraction decomposition.}
+    \begin{equation} \label{eq:pf-intro}
+      2 = A(x + 1) + B(x-1).
+    \end{equation}
+  \item Find the unknowns using the equality from the previous step. There are two methods.
+    \begin{enumerate}
+      \item Pick values for \(x\) to eliminate all but one unknown at a time. This is fast when the number of the unknowns is small. CLP 2 calls this the \emph{sneaky method}.
+
+        \textbf{Example}. 
+        \[
+          \begin{array}{lcrcccccl}
+            \text{Pick \({\color{main} x = 1}\)} &\longrightarrow& 2 &=& A({\color{main} 1} + 1) &+& \underbrace{B({\color{main} 1} - 1)}_{\text{purposefully eliminated}} &\longrightarrow& A = 1. \\[4ex]
+            \text{Pick \({\color{supp} x = -1}\)} &\longrightarrow& 2 &=& \underbrace{A({\color{supp} -1} + 1)}_{\text{purposefully eliminated}} &+& B({\color{supp} -1} - 1) &\longrightarrow& B = -1.
+          \end{array}
+        \]
+
+      \item Solve a linear system by comparing coefficients for \(x\). This is good for a large number of unknowns thanks to Gaussian eliminating (systematic but slow\footnote{The time complexity of Gaussian elimination is \(O(n^{3})\) --- if there are \(n\) unknowns, then the number of (row) operations required is in the order of \(n^{3}\), e.g., \(1,000\) unknowns requires roughly \(1,000,000,000\) operations.} ) from linear algebra. 
+
+        \textbf{Example}. Collect terms in the right-hand side of Equation~\eqref{eq:pf-intro} to get \(2 = (A + B)x + (A - B)\). Then
+        \[
+          \left\{
+          \begin{array}{rclcl}
+            A &+& B &=& 0 \\
+            A &-& B &=& 2
+          \end{array}
+          \right.
+          \longrightarrow
+          \left\{
+          \begin{array}{lcl}
+            A &=& 1 \\
+            B &=& -1
+          \end{array}
+          \right.
+        \]
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{Conclude} the partial fraction decomposition and integrate each term in the right-hand side individually.
+\[
+  \int \frac{2}{(x-1)(x+1)} \;dx = \int \frac{1}{x-1} \;dx + \int \frac{-1}{x + 1} \;dx = \ln|x-1| - \ln|x + 1| + C.
+\]
+\clearpage
+
+We list some commonly seen forms here. Note that lower case letters represent constants coming from factorization, and capital letters represent unknowns.  \hlmain{\faStar{} The form of the decomposition is the only thing that matters.} You don't have to use subscripts. You can name your unknowns however you like as long as they do not confuse \emph{you}. Try \(A,B,C,D,\ldots, Z\) if you don't like subscripts.
+
+
+\begin{enumerate}
+  \item All factors are linear with no multiplicity. That means all of the \(a_{1}, \ldots, a_{n}\) below are distinct.
+    \[
+      \begin{array}{ccl}
+        \frac{\text{polynomial}}{(x - a_{1})(x - a_{2})} 
+      &=& \frac{A_{1}}{x - a_{1}} + \frac{A_{2}}{x - a_{2}} \\[3ex]
+      \frac{\text{polynomial}}{(x - a_{1})(x - a_{2})(x - a_{3})} 
+      &=& \frac{A_{1}}{x - a_{1}} + \frac{A_{2}}{x - a_{2}} + \frac{A_{3}}{x - a_{3}} \\[3ex]
+      % & \vdots & \\
+      % \frac{\text{polynomial}}{(x - a_{1})(x - a_{2}) \cdots (x - a_{n})} 
+      % &=& \frac{A_{1}}{x - a_{1}} + \frac{A_{2}}{x - a_{2}} + \cdots +  \frac{A_{n}}{x - a_{n}} \\[3ex]
+    \end{array}
+  \]
+
+\item All factors are linear but some has with multiplicity. That means all of the \(a_{1}, \ldots, a_{n}\) below are distinct.
+  \[
+    \begin{array}{ccl}
+      \frac{\text{polynomial}}{(x + a_{1})(x + a_{2})^{2}} 
+      &=& \frac{A_{1}}{x + a_{1}} + \frac{A_{2,1}}{x + a_{2}} + \frac{A_{2,2}}{(x + a_{2})^{2}} \\[3ex]
+      \frac{\text{polynomial}}{(x + a_{1})(x + a_{2})^{3}} 
+      &=& \frac{A_{1}}{x + a_{1}} + \frac{A_{2,1}}{x + a_{2}} + \frac{A_{2,2}}{(x + a_{2})^{2}} + \frac{A_{2,3}}{(x + a_{2})^{3}} \\[3ex]
+      \frac{\text{polynomial}}{(x + a_{1})(x + a_{2})^{4}} 
+      &=& \frac{A_{1}}{x + a_{1}} + \frac{A_{2,1}}{x + a_{2}} + \frac{A_{2,2}}{(x + a_{2})^{2}} + \frac{A_{2,3}}{(x + a_{2})^{3}} + \frac{A_{2,4}}{(x + a_{2})^{4}} \\[3ex]
+      % & \vdots & \\
+      %   \frac{\text{polynomial}}{(x + a_{1})(x + a_{2})^{k}} 
+      % &=& \frac{A_{1}}{x + a_{1}} + \frac{A_{2,1}}{x + a_{2}} + \frac{A_{2,2}}{(x + a_{2})^{2}} + \frac{A_{2,3}}{(x + a_{2})^{3}} + \cdots \frac{A_{2,k}}{(x + a_{2})^{k}} \\[3ex]
+    \end{array}
+  \]
+\item Some factors are irreducible quadratic but none has multiplicity.  That means all quadratic factors are distinct with no exponents.
+  \[
+    \begin{array}{ccl}
+      \frac{\text{polynomial}}{(x + a)(x^{2} + bx + c)} 
+        &=& 
+        \frac{A}{x + a} + \frac{Bx + C}{x^{2} + bx + c} \\[3ex]
+        \frac{\text{polynomial}}{(x + a_{1})(x + a_{2})(x^{2} + bx + c)} 
+        &=& 
+        \frac{A_{1}}{x + a_{1}} + \frac{A_{2}}{x + a_{2}}+ \frac{Bx + C}{x^{2} + bx + c} \\[3ex]
+        \frac{\text{polynomial}}{(x + a_{1})(x + a_{2})^{2}(x^{2} + bx + c)} 
+        &=& 
+        \frac{A_{1}}{x + a_{1}} + \frac{A_{2,1}}{x + a_{2}} + \frac{A_{2,1}}{(x + a_{2})^{2}} + \frac{Bx + C}{x^{2} + bx + c} \\[3ex]
+        \frac{\text{polynomial}}{(x + a_{1})(x^{2} + b_{1}x + c_{1})(x^{2} + b_{2}x + c_{2})} 
+        &=& 
+        \frac{A_{1}}{x + a_{1}} + \frac{B_{1}x + C_{1}}{x^{2} + b_{1}x + c_{1}} + \frac{B_{2}x + C_{2}}{x^{2} + b_{2}x + c_{2}}\\[3ex]
+    \end{array}
+  \]
+\end{enumerate}
+\clearpage
+
+\end{document}
