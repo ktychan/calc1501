@@ -1,0 +1,67 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none,
+    ymin=-5, ymax=5,
+    restrict y to domain=-100:100,
+    xmin=-2.5, xmax=3.5,
+    xtick={\empty}, ytick={\empty},
+    ]
+    \addplot[name path=A, domain=-2:0, ultra thick] {1/(x - 1)};
+    \addplot[name path=B, domain= 0:3, ultra thick] {1/(x - 1)};
+    \addplot[name path=C, domain=-2:0, draw=none] {0};
+    \addplot[name path=D, domain= 0:3, draw=none] {0};
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=A and C];
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=B and D];
+    \addplot[dotted] coordinates { (1,-10) (1,10) };
+    \node[above] at (axis cs:-2,0) {\footnotesize \(a\)};
+    \node[below] at (axis cs: 3,0) {\footnotesize \(b\)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none,
+    ymin=-5, ymax=5,
+    restrict y to domain=-100:100,
+    xmin=-2.5, xmax=3.5,
+    xtick={\empty}, ytick={\empty},
+    ]
+    \addplot[domain=-2:0, ultra thick] {1/(x - 1)};
+    \addplot[domain= 0:3, ultra thick] {1/(x - 1)};
+    \addplot[name path=A, domain=-2: 0.3, draw=none] {1/(x-1)};
+    \addplot[name path=C, domain=-2: 0.3, draw=none] {0};
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=A and C];
+    \addplot[dotted] coordinates { (1,-10) (1,10) };
+    \node[above] at (axis cs:  -2,0) {\footnotesize \(a\)};
+    \node[above] at (axis cs: 0.5,0) {\footnotesize \({\color{warn}t \rightarrow}\)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none,
+    ymin=-5, ymax=5,
+    restrict y to domain=-100:100,
+    xmin=-2.5, xmax=3.5,
+    xtick={\empty}, ytick={\empty},
+    ]
+    \addplot[domain=-2:0, ultra thick] {1/(x - 1)};
+    \addplot[domain= 0:3, ultra thick] {1/(x - 1)};
+    \addplot[name path=A, domain=1.7:3, draw=none] {1/(x-1)};
+    \addplot[name path=C, domain=1.7:3, draw=none] {0};
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=A and C];
+    \addplot[dotted] coordinates { (1,-10) (1,10) };
+    \node[below] at (axis cs: 1.5,0) {\footnotesize \({\color{warn}\leftarrow t}\)};
+    \node[below] at (axis cs:   3,0) {\footnotesize \(b\)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

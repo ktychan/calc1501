@@ -1,0 +1,55 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none,
+    ymin=-0.3, ymax=1.2, 
+    xtick={\empty}, ytick={\empty},
+    ]
+    \addplot[name path=A, domain=-3:3, ultra thick] {gaussian(x)};
+    \addplot[name path=B, domain=-3:3, draw=none] {0};
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=A and B];
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none,
+    ymin=-0.3, ymax=1.2, 
+    xtick={\empty}, ytick={\empty},
+    xticklabels={\(\leftarrow t\)},
+    ]
+    \addplot[domain=-3:3, ultra thick] {gaussian(x)};
+    \addplot[domain=-3:3, draw=none] {0};
+    \addplot[name path=A, domain=-1:0, draw=none] {gaussian(x)};
+    \addplot[name path=B, domain=-1:0, draw=none] {0};
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=A and B];
+    \node[below] at (axis cs:-1.1,0) {\footnotesize \({\color{warn}\leftarrow t}\)};
+    \node[below] at (axis cs: 0,0) {\footnotesize \(c\)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none,
+    ymin=-0.3, ymax=1.2, 
+    xtick={\empty}, ytick={\empty},
+    xticklabels={\(t \rightarrow\)},
+    ]
+    \addplot[domain=-3:3, ultra thick] {gaussian(x)};
+    \addplot[domain=-3:3, draw=none] {0};
+    \addplot[name path=A, domain=0:1, draw=none] {gaussian(x)};
+    \addplot[name path=B, domain=0:1, draw=none] {0};
+    \addplot[fill=main, draw=none, opacity=0.5] fill between [of=A and B];
+    \node[below] at (axis cs: 1.1,0) {\footnotesize \({\color{warn}t \rightarrow}\)};
+    \node[below] at (axis cs: 0,0) {\footnotesize \(c\)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -48,3 +48,9 @@
     samples=200,
   }
 }
+
+\tikzset{
+  declare function={
+    gaussian(\x) = exp(-\x*\x/2);
+  }
+}

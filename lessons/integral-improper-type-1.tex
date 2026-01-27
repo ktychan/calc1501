@@ -1,0 +1,71 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Improper integrals, unbounded interval}
+
+\begin{center}
+  \includestandalone[page=3]{../standalones/plot-gaussian}
+  \includestandalone[page=2]{../standalones/plot-gaussian}
+
+  \includestandalone[page=1]{../standalones/plot-gaussian}
+\end{center}
+
+\begin{definition} \label{def:improper-type-1}
+  Improper integrals over unbounded interval.
+
+  \begin{enumerate}[label=(\alph*)]
+    \item If the integral \(\int_{a}^{{\color{warn}t}} f(x) \;dx\) exists \hlmain{for all \({\color{warn}t} > a\)}, then we define
+      \[
+        \int_{a}^{{\color{supp} \infty}} f(x) \;dx = \lim_{{\color{warn}t} \to {\color{supp}\infty}} \int_{a}^{{\color{warn}t}} f(x) \;dx,
+      \]
+      if the limit exists (and is finite).
+
+    \item If the integral \(\int_{{\color{warn}t}}^{b} f(x) \;dx\) exists \hlmain{for all \({\color{warn}t} < b\)}, then we define
+      \[
+        \int_{{\color{supp}-\infty}}^{b} f(x) \;dx = \lim_{{\color{warn}t} \to {\color{supp}-\infty}} \int_{{\color{warn}t}}^{b} f(x) \;dx,
+      \]
+      if the limit exists (and is finite).
+
+    \item If integral \(\int_{a}^{b} f(x) \;dx\) exists for all \(a < b\), then we define
+      \[
+        \int_{-\infty}^{\infty} f(x) \;dx = \int_{-\infty}^{c} f(x) \;dx + \int_{c}^{\infty} f(x) \;dx.
+      \]
+      when both improper integrals on the right-hand side converge. The cut \(c\) can be made anywhere.
+  \end{enumerate}
+
+  When the limit(s) exist, the integral is said to be \hlmain{convergent}; other, \hlsupp{divergent}.
+
+  \textbook{Definition 1.12.4, CLP 2, page 197}
+\end{definition}
+
+A typical calculation using the definition.
+\[
+  \int_{0}^{\infty} \frac{1}{1 + x^{2}} \;dx = \lim_{t \to \infty} \int_{0}^{t} \frac{1}{1 + x^{2}} \;dx = \lim_{t \to \infty} \bigg( \arctan(t) - \arctan(0)\bigg) = \pi/2.
+\]
+The integral converges to \(\pi/2\) because the limit exist and is \(\pi/2\).
+\clearpage
+
+\begin{exercise}
+  Evaluate \(\int_{-\infty}^{\infty} \frac{1}{1 + x^{2}} \;dx\).
+
+  \blanklines{20}
+\end{exercise}
+
+\begin{example}
+  Evaluate \(\int_{-\infty}^{\infty} e^{-x} \;dx\).
+  \hfill{}
+  {\footnotesize Learn how to show such an integral diverges.}
+
+  \blanklines{30}
+\end{example}
+\clearpage
+
+``\emph{Find all \ldots{} for which \ldots{}}'' is a typical question in exams and, believe it or not, in real-life application of math.
+\begin{example}
+  Find values of \(p\) for which \(\int_{1}^{\infty} \frac{1}{x^{p}} \;dx\) is convergent.
+
+  {\footnotesize The calculation takes a top-down approach, not a guess-and-check. Learn where exactly to apply the case analysis.}
+
+  \blanklines{50}
+\end{example}
+\end{document}
+

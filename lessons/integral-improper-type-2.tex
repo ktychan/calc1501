@@ -1,0 +1,65 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Improper Integrals, unbounded integrand}
+
+\begin{center}
+  \includestandalone[page=2]{../standalones/plot-improper-1-over-x}
+  \quad
+  \includestandalone[page=3]{../standalones/plot-improper-1-over-x}
+  \quad
+  \includestandalone[page=1]{../standalones/plot-improper-1-over-x}
+\end{center}
+
+\begin{definition} \label{def:improper-type-2}
+  Improper integrals with unbounded integrand.
+
+  \begin{enumerate}[label=(\alph*)]
+    \item If \(f(x)\) is continuous over \((a,b]\) but has a \hlsupp{vertical asymptote at \(a\)}, define
+      \[
+        \int_{{\color{supp}a}}^{b} f(x) \;dx = \lim_{{\color{warn}t} \to a^{+}} \int_{a}^{b} f(x) \;dx
+      \]
+      when the limit exists.
+    \item If \(f(x)\) is continuous over \([a,b)\) but has a \hlsupp{vertical asymptote at \(b\)}, define
+      \[
+        \int_{a}^{{\color{supp}b}} f(x) \;dx = \lim_{{\color{warn}t} \to b^{-}} \int_{a}^{{\color{warn}t}} f(x) \;dx
+      \]
+      when the limit exists.
+    \item If \(f(x)\) is continuous over \([a,c)\) and \((c,b]\) but has a \hlsupp{vertical asymptote at \(c\)}, define
+      \[
+        \int_{a}^{b} f(x) \;dx = \int_{a}^{{\color{supp}c}} f(x) \;dx + \int_{{\color{supp}c}}^{b} f(x) \;dx.
+      \]
+
+  \end{enumerate}
+
+  When the limit(s) exist, the integral is said to be \hlmain{convergent}; other, \hlsupp{divergent}.
+
+  \textbook{Definition 1.12.6 slightly rephrased, CLP 2, page 198}
+\end{definition}
+The continuity requirement can be relaxed to allow jump and removable discontinuities because we can always cut an integral at a jump or a removable discontinuity.
+
+A typical calculation using the definition. 
+\[
+  \int_{0}^{1} \frac{1}{x} \;dx = \lim_{t \to 0^{+}} \int_{t}^{1} \frac{1}{x} \;dx = \lim_{t \to 0^{+}} \bigg( \ln(1) - \ln(t) \bigg) = -\infty.
+\]
+The integral diverges because the limit does not exist.
+\clearpage
+
+\begin{example}
+  Evaluate \(\int_{-1}^{2} \frac{1}{\sqrt{|x - 1|}} \;dx\).
+
+  \blanklines{25}
+\end{example}
+
+\begin{exercise}
+  Find values \(p\) for which \(\int_{0}^{1} \frac{1}{x^{p}} \;dx\) is convergent.
+
+  \blanklines{25}
+\end{exercise}
+
+\clearpage
+An improper integral can be a mix of the two types.
+\begin{example}
+  Evaluate \(\int_{-5}^{\infty} \frac{1}{x^{2}(x-1)}\;dx\).
+\end{example}
+\end{document}
+
