@@ -36,27 +36,48 @@
 
   \textbook{Definition 1.12.4, CLP 2, page 197}
 \end{definition}
+\begin{exercise}
+  Evaluate \(\int_{1}^{{\color{warn}\infty}} \frac{1}{x} \;dx\).
 
-A typical calculation using the definition.
-\[
-  \int_{0}^{\infty} \frac{1}{1 + x^{2}} \;dx = \lim_{t \to \infty} \int_{0}^{t} \frac{1}{1 + x^{2}} \;dx = \lim_{t \to \infty} \bigg( \arctan(t) - \arctan(0)\bigg) = \pi/2.
-\]
-The integral converges to \(\pi/2\) because the limit exist and is \(\pi/2\).
+  \blanklines{5} 
+\end{exercise}
 \clearpage
 
 \begin{exercise}
-  Evaluate \(\int_{-\infty}^{\infty} \frac{1}{1 + x^{2}} \;dx\).
+  Evaluate \(\int_{0}^{\infty} e^{-x} \;dx\) and \(\int_{-\infty}^{0} e^{-x} \;dx\).
 
   \blanklines{20}
 \end{exercise}
 
-\begin{example}
-  Evaluate \(\int_{-\infty}^{\infty} e^{-x} \;dx\).
-  \hfill{}
-  {\footnotesize Learn how to show such an integral diverges.}
+\begin{exercise}
+  Evaluate \(\int_{2}^{\infty} \frac{1}{x (\ln(x))^{2}} \;dx\).
 
   \blanklines{30}
-\end{example}
+\end{exercise}
+\clearpage
+
+On this page, we show you why the definition for \(\int_{-\infty}^{\infty} f(x) \;dx\) is written in that specific way. What could go wrong if we were to define
+\begin{equation} \label{eq:cauchy-PV}
+  \int_{-\infty}^{\infty} f(x) \;dx = \lim_{t \to \infty} \int_{-t}^{t} f(x)\;dx?
+\end{equation}
+
+\begin{exercise}
+  Use Equation~\eqref{eq:cauchy-PV} to evaluate \(\int_{-\infty}^{\infty} \tan^{-1}(x) \;dx\).
+
+  \blanklines{10}
+\end{exercise}
+
+\begin{exercise}
+  Use area under the curve interpretation to evaluate \(\int_{-\infty}^{\infty} \tan^{-1}(x - 1) \;dx\).
+
+  \blanklines{10}
+\end{exercise}
+
+\begin{exercise}
+  Use Equation~\eqref{eq:cauchy-PV} to evaluate \(\int_{-\infty}^{\infty} \tan^{-1}(x - 1) \;dx\).
+
+  \blanklines{15}
+\end{exercise}
 \clearpage
 
 ``\emph{Find all \ldots{} for which \ldots{}}'' is a typical question in exams and, believe it or not, in real-life application of math.

@@ -1,5 +1,86 @@
 \documentclass[../main.tex]{subfiles}
 
-\begin{document} \section{Improper Integrals, Comparison Test}
+\begin{document} \section{Improper Integrals, convergence tests}
 
+In the previous two sections, we saw that the complexity of determining the convergence of an improper integration by definition really depends on the integral. Sometimes, we simply want to know if an improper integral is convergent or not without actually determining its value.  We rely on convergence tests to achieve this goal.
+
+\begin{thm}[(Direct) Comparison test]
+  Let \(a\) be a real number. Let \(f\) and \(g\) be functions that are defined and continuous for all \(x \ge a\), and assume \(g(x) \ge 0\) for all \(x \ge a\).
+
+  \begin{enumerate}
+    \item If \(|f(x)| \le g(x)\) for all \(x \ge a\) and \(\int_{a}^{\infty} f(x) \;dx\) converges, then \(\int_{a}^{\infty} f(x)\;dx\) also converges.
+    \item If \(f(x) \ge g(x)\) for all \(x \ge a\) and \(\int_{a}^{\infty} g(x) \;dx\) diverges, then \(\int_{a}^{\infty} f(x)\;dx\) also diverges.
+  \end{enumerate}
+
+  \textbook{Theorem~1.12.17, CLP 2, page 206}
+\end{thm}
+
+Convergence tests for improper integrals come from the comparison tests for definite integrals.
+
+\blanklines{30}
+\clearpage
+
+We start with a classic example of using the comparison test. Note that \(\int e^{-x^{2}} \;dx\) does not evaluate to any elementary function. Yet, we can determine it is convergence over \([0,\infty)\).
+
+\begin{example}
+  Show that \(\int_{0}^{\infty} e^{-x^{2}} \;dx\) is convergent.
+  
+  \blanklines{45}
+\end{example}
+\clearpage
+
+\begin{exercise}[concept check]
+  Show that \(\int_{-\infty}^{0} e^{-x^{2}} \;dx\) is convergent.  
+
+  {\footnotesize The purpose of this exercise is to help you gain familiarity with the comparison test. Don't take shortcuts.}
+
+  \blanklines{35}
+\end{exercise}
+
+\begin{exercise}
+  Argue that \(\int_{-\infty}^{\infty} e^{-x^{2}} \;dx\) converges.
+
+  \blanklines{10}
+\end{exercise}
+
+We do some exercises specifically targeted at developing skills for using the comparison test.
+
+\begin{exercise}
+  Does \(\int_{0}^{\infty} \frac{x}{x^{3} + 1} \;dx\) converge?
+
+  \blanklines{20}
+\end{exercise}
+
+The comparison test was stated for improper integrals with unbounded intervals. An analogous version applies for improper integrals with unbounded integrands.
+\begin{exercise}
+  Does \(\int_{0}^{\pi} \frac{\sin^{2}(x)}{x} \;dx\) converge?
+
+  \blanklines{20}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Does \(\int_{1}^{\infty} \frac{x + 1}{\sqrt{x} - 1} \;dx\) converge?
+
+  \blanklines{20}
+\end{exercise}
+
+\begin{exercise}
+  Does \(\int_{0}^{\infty} \frac{\arctan(x)}{2 + e^{x}} \;dx\) converge?
+
+  \blanklines{20}
+\end{exercise}
+\clearpage
+
+Lastly, we start our discussion for the Gamma function.
+
+\begin{definition}[Gamma function] 
+  \begin{equation} \label{eq:gamma}
+    \Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt.
+  \end{equation}
+\end{definition}
+
+The Gamma function is well-defined for \(x \ge 0\), i.e., its defining integral is convergent for all \(x > 0\).
+
+\blanklines{45}
 \end{document}
