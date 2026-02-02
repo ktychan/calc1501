@@ -38,20 +38,20 @@ We start with a classic example of using the comparison test. Note that \(\int e
 \end{exercise}
 
 \begin{exercise}
-  Argue that \(\int_{-\infty}^{\infty} e^{-x^{2}} \;dx\) converges.
+  Show that \(\int_{-\infty}^{\infty} e^{-x^{2}} \;dx\) converges.
 
   \blanklines{10}
 \end{exercise}
+\clearpage
 
 We do some exercises specifically targeted at developing skills for using the comparison test.
 
 \begin{exercise}
   Does \(\int_{0}^{\infty} \frac{x}{x^{3} + 1} \;dx\) converge?
 
-  \blanklines{20}
+  \blanklines{25}
 \end{exercise}
 
-The comparison test was stated for improper integrals with unbounded intervals. An analogous version applies for improper integrals with unbounded integrands.
 \begin{exercise}
   Does \(\int_{0}^{\pi} \frac{\sin^{2}(x)}{x} \;dx\) converge?
 
@@ -68,8 +68,38 @@ The comparison test was stated for improper integrals with unbounded intervals. 
 \begin{exercise}
   Does \(\int_{0}^{\infty} \frac{\arctan(x)}{2 + e^{x}} \;dx\) converge?
 
-  \blanklines{20}
+  \blanklines{25}
 \end{exercise}
+\clearpage
+
+\begin{exercise}
+  Does \(\int_{1}^{\infty} \frac{x^{3}}{e^{x}} \;dx\) converge?
+
+  \blanklines{25}
+\end{exercise}
+
+\begin{exercise}
+  Does \(\int_{50}^{\infty} \frac{x^{4}}{x^{3} + e^{5x}} \;dx\) converge?
+
+  \blanklines{25}
+\end{exercise}
+\clearpage
+
+\begin{thm}[Limit comparison test] \label{thm:improper-integral-limit-comparison}
+  Let \(f,g\) be be functions defined on \([a,\infty)\). 
+  \begin{enumerate}
+    \item If \(\lim_{x \to \infty} \frac{f(x)}{g(x)}\) exists and \(\int_{a}^{\infty} g(x)\;dx\) converges, then \(\int_{a}^{\infty} f(x) \;dx\) also converges.
+    \item If \(\lim_{x \to \infty} \frac{f(x)}{g(x)}\) exists and \hlwarn{is non-zero}, and \(\int_{a}^{\infty} g(x)\;dx\) diverges, then \(\int_{a}^{\infty} f(x) \;dx\) also diverges.
+  \end{enumerate}
+
+  \textbook{Theorem 1.12.22 (slightly rephrased), CLP 2, page 212}
+\end{thm}
+
+Apply the limit comparison test to the previous exercises and see which one is easier with the limit comparison test. 
+
+\blanklines{40}
+
+
 \clearpage
 
 Lastly, we start our discussion for the Gamma function.
