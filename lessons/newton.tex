@@ -1,0 +1,105 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+\section{Newton's Method and Sequences}
+
+In the previous section, we saw how recursive thinking leads to computational tools. In this section, we see what else we can do if we are willing to tackle problems just one step at a time. 
+
+Newton's method is a recursive method to find roots of differentiable functions.  Its general version is called gradient descend and is one of the fundamental tools in non-linear optimization and machine learning.
+
+\includestandalone[page=1]{../standalones/plot-newton}
+
+\begin{thm}[Newton's Method]
+  Suppose \(f(x)\) is a differentiable function.  Given an initial approximation \(x_{0}\), define 
+  \[
+    x_{n+1} = x_{n} - \frac{f(x_{n})}{f'(x_{n})} \text{ for } n \ge 1, \text{ as long as } f'(x_{n}) \ne 0.
+  \]
+\end{thm}
+
+\begin{example}
+  Use Newton's method to approximate \(\sqrt{5}\).
+
+  \blanklines{10}
+\end{example}
+\clearpage
+
+\begin{example}
+  Apply Newton's method to \(f(x) = x^{2}\) starting at \(x_{0} = 1\).
+\end{example}
+
+\begin{example}
+  What can go wrong if our starting position is ill-chosen?
+
+  Apply Newton's method to \(f(x) = x^{3} - 2x + 2\) starting at \(x = 0\).
+\end{example}
+
+\begin{example}
+  What happens if we apply Newton's method to look for a root that does not exist?
+
+  Apply Newton's method to \(e^{x}\) starting at \(x_{0} = 1\).
+\end{example}
+\clearpage
+
+Previous examples raise quite a few questions.  Here are some examples.
+\begin{itemize}
+  \item Can we control the errors of approximation?
+  \item How quickly does Newton's method find ``good enough'' approximation? 
+  \item What is a good starting approximation?
+  \item Can we do better than Newton's method?
+\end{itemize}
+
+The \emph{theoretical framework} to answer these questions is the notion of convergence for a sequence of numbers.
+
+A sequence is an ordered list of numbers, typically infinite, because a finite list of numbers is typically called tuples or simply just a finite list. We denote sequences by 
+\[
+  \{ a_{n} \} \text{ to mean } a_{0}, a_{1}, a_{2}, \ldots
+\]
+or
+\[
+  \{a_{n}\}_{N}^{\infty} \text{ to mean } a_{N}, a_{N+1}, a_{N+2}, \ldots.
+\]
+
+A sequence \(\{a_{n}\}\) is said to \hlmain{converge} to a finite number \(A\) if \(a_{n}\) approaches \(A\) as \(n\) tends to infinity. If so, we write
+\[
+  \lim_{n \to \infty} a_{n} = A.
+\]
+This is Definition~3.1.3 on page 271 of CLP 2. However, please note that it only provides intuition and is not a rigorous definition. The rigorous definition is not part of \thiscourse{} but goes like this. Suppose \(A \in \mathbb{R}\). If for every \(\epsilon > 0\), there exists an integer \(N\) such that \(|a_{n} - A| < \epsilon\) for all \(n \ge N\), then we say \(\{a_{n}\}\) converges to \(A\).
+
+\begin{example}
+  The sequence \(a_{n} = 2^{-n}\) converges to \(0\).
+
+  \blanklines{5}
+\end{example}
+
+\begin{example}
+  The sequences \(a_{n} = (-1)^{n}\) and \(b_{n} = n\) diverge.
+
+  \blanklines{5}
+\end{example}
+
+\faStar{} We can calculate limits of sequences using limit laws for functions.
+\begin{example}
+  The sequence \(a_{n} = \frac{1 - r^{n+1}}{1 - r}\) converges if \(|r| < 1\).
+
+  \blanklines{10}
+\end{example}
+\clearpage
+
+We have a theoretically important theorem for sequences.
+
+\begin{thm}[Monotone Convergence Theorem]
+  If \(\{a_{n}\}\) is a \emph{bounded} sequence and is \emph{eventually} either monotonically increasing or decreasing, then \(\{a_{n}\}\) converges.
+\end{thm}
+
+Monotone means always increasing or always decreasing. In symbols, a sequence is monotonically increasing if \(a_{n + 1} \ge a_{n}\) for all \(n\), a monotonically decreasing if \(a_{n+1} \le a_{n}\) for all \(n\).
+
+\blanklines{15}
+\clearpage
+
+\begin{example}
+  Show that Newton's approximation for \(\sqrt{2}\) with the initial approximation \(x_{0} = 100\) converges.
+
+  \blanklines{20}
+\end{example}
+\end{document}
+

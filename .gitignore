@@ -5,6 +5,7 @@ untracked
 standalones/grid_*.tex
 publish
 misc
+luatex.*/
 
 # student data
 .confidential

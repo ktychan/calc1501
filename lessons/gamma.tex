@@ -1,0 +1,58 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+\section{The Gamma Function}
+
+\begin{definition}
+  The Gamma function is defined by
+  \[
+    \Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt.
+  \]
+\end{definition}
+
+Certain numbers exhibit a nice pattern
+\[
+  1, 2, 6, 24, 120, 720, \ldots.
+\]
+
+These numbers are called factorials
+\[
+  0! = 1
+  \quad\text{and}\quad
+  n! = n \cdot (n - 1) \cdot (n - 2) \cdots 2 \cdot 1.
+\]
+
+We show the following properties of the Gamma function.
+
+\begin{enumerate}
+  \item \(\Gamma(x)\) is well-defined for \(x > 0\).
+  \item \(\Gamma(x)\) has a vertical asymptote at \(0\).
+  \item \(\Gamma(x)\) generalizes the recursive relation of the factorials, that
+    \[
+      \Gamma(1) = 1 
+      \quad\text{and}\quad
+      \Gamma(x+1) = x \Gamma(x) \text{ wherever } \Gamma(x) \text{ is well-defined}.
+    \]
+  \item \(\Gamma(x)\) is well-defined for every number except at \(0\) and at every negative integer. 
+\end{enumerate}
+
+Before we prove anything, let's see what we can do with the relation \(\Gamma(x+1) = x \Gamma(x)\).  For now, take for granted that \(\Gamma(1/2) = \sqrt{\pi}\).
+
+\begin{example}
+  Calculate \(\Gamma(3/2)\) and \(\Gamma(-5/2)\).
+
+  \blanklines{10}
+\end{example}
+\clearpage
+
+\begin{example}
+  \(\Gamma(1) = 1\) and \(\Gamma(x + 1) = x \Gamma(x)\).
+
+  \blanklines{50}
+  \clearpage
+  \blanklines{50}
+  \clearpage
+\end{example}
+
+\clearpage
+\end{document}
