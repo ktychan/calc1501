@@ -2,57 +2,97 @@
 
 \begin{document}
 \section{The Gamma Function}
-
-\begin{definition}
-  The Gamma function is defined by
-  \[
-    \Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt.
-  \]
-\end{definition}
-
-Certain numbers exhibit a nice pattern
-\[
-  1, 2, 6, 24, 120, 720, \ldots.
-\]
-
-These numbers are called factorials
+Some \emph{integers} exhibit a nice pattern \(1, 2, 6, 24, 120, 720, 5040, \ldots\). They are called \hlmain{factorials} which are defined as
 \[
   0! = 1
   \quad\text{and}\quad
   n! = n \cdot (n - 1) \cdot (n - 2) \cdots 2 \cdot 1.
 \]
 
-We show the following properties of the Gamma function.
+\blanklines{5}
+
+Factorials are important in mathematics in a variety of ways. We will run into them when we discuss Taylor series. For now, we use integration techniques to connect the points \((n,n!)\) using a ``smooth'' function.
+
+\begin{definition}
+  The Gamma function is 
+  \[
+    \Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt.
+  \]
+\end{definition}
+
+The Gamma function has these properties\footnote{The Gamma function has more mathematically desirable properties. We only look at these ones in \thiscourse{}.}.
 
 \begin{enumerate}
-  \item \(\Gamma(x)\) is well-defined for \(x > 0\).
+  \item \(\Gamma(x)\) is well-defined for \(x > 0\). We did this on page~\pageref{page:gamma-convergence}.
   \item \(\Gamma(x)\) has a vertical asymptote at \(0\).
-  \item \(\Gamma(x)\) generalizes the recursive relation of the factorials, that
-    \[
+  \item \(\Gamma(x)\) carries a recursive structure similar to that of the factorials.
+    \begin{equation} \label{eq:gamma-recursion}
       \Gamma(1) = 1 
       \quad\text{and}\quad
-      \Gamma(x+1) = x \Gamma(x) \text{ wherever } \Gamma(x) \text{ is well-defined}.
-    \]
-  \item \(\Gamma(x)\) is well-defined for every number except at \(0\) and at every negative integer. 
+      \Gamma(x+1) = x \Gamma(x).
+    \end{equation}
+    
+  \item Consequently, \(\Gamma(x)\) is well-defined at every real number except at \(0\) and negative integers.
+  \item \(\Gamma(1/2) = \sqrt{\pi}\). You will calculate this in Written Assignment 2.
 \end{enumerate}
 
-Before we prove anything, let's see what we can do with the relation \(\Gamma(x+1) = x \Gamma(x)\).  For now, take for granted that \(\Gamma(1/2) = \sqrt{\pi}\).
+We start by getting a feel for Equation~\eqref{eq:gamma-recursion}.
 
 \begin{example}
-  Calculate \(\Gamma(3/2)\) and \(\Gamma(-5/2)\).
+  Calculate \(\Gamma(3)\), \(\Gamma(6)\), \(\Gamma(-3/2)\) and \(\Gamma(-5/2)\).
 
-  \blanklines{10}
+  \blanklines{15}
 \end{example}
 \clearpage
 
+\begin{example}[Property 2] \label{eg:gamma-at-0}
+  Show that \(\Gamma(x)\) has a vertical asymptote at \(0\), and why we shouldn't force a value on \(\Gamma(0)\). Take Equation~\eqref{eq:gamma-recursion} for granted for now.
+
+  \blanklines{15}
+\end{example}
+
+\begin{exercise}[{Property 3, value at \(1\)}]
+  Show that \(\Gamma(1) = 1\).  \hfill{}{\textcolor{white}{This is Exercise~\ref{ex:gamma-at-1}.}}
+
+  \blanklines{10}
+\end{exercise}
+
 \begin{example}
-  \(\Gamma(1) = 1\) and \(\Gamma(x + 1) = x \Gamma(x)\).
+  Tinkering and observing the results helps make sense of unfamiliar objects.
+  We try to calculate \(\Gamma(2)\) and see what happens. 
+
+  \blanklines{24}
+\end{example}
+\clearpage
+
+\begin{example}[{Property 3, recursion}]
+  Show that \(\Gamma(x + 1) = x \Gamma(x)\).
+
+  {\footnotesize Example~1.12.15 on page 205 of CLP 2 shows you this relation but only at positive integers inputs.}
 
   \blanklines{50}
-  \clearpage
-  \blanklines{50}
-  \clearpage
 \end{example}
+\clearpage
+
+The purpose of the last exercise for Gamma function is to show you how to use the recursive structure to deduce properties of the Gamma function.
+\begin{exercise}[{Property 4}]
+  Show \(\Gamma(x)\) does not exist at \(0\) and at every negative integer.
+
+  Remember we showed in Example~\ref{eg:gamma-at-0} that forcing \(\Gamma(0)\) to have a value would mean losing the recursive structure (Equation~\eqref{eq:gamma-recursion}) of the Gamma function.
+
+  We guide you through the thought process. Apply Equation~\eqref{eq:gamma-recursion} to calculate these values and conclude for yourself that \(\Gamma(x)\) is not and cannot be defined at negative integers.
+
+  \begin{align*}
+    (-1) \Gamma(-1) &= \Gamma(-1 + 1) = \underline{\hspace{1.5in}} \\[3ex]
+    (-2) \Gamma(-2) &= \underline{\phantom{\Gamma(-1 + 1) = \underline{\hspace{1.5in}}}} \\[3ex]
+    (-3) \Gamma(-3) &= \underline{\phantom{\Gamma(-1 + 1) = \underline{\hspace{1.5in}}}} \\[3ex]
+    (-4) \Gamma(-4) &= \underline{\phantom{\Gamma(-1 + 1) = \underline{\hspace{1.5in}}}} \\[3ex]
+                    &\vdots
+  \end{align*}
+
+  What is not obvious from this exercise is that \(\Gamma(x)\) actually has vertical asymptotes at \(0\) and at every negative integer.
+\end{exercise}
+\vfill{}
 
 \clearpage
 \end{document}

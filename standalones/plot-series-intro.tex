@@ -1,0 +1,42 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\tikzset{
+  declare function={
+    f(\x) = 1/(\x*\x);
+  },
+}
+
+\pgfplotsset{
+  approximation/.style={
+    axis lines = middle, % boxed, middle
+    xlabel={\(x\)}, 
+    ylabel={\(y\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xtick distance={1},
+    % ytick distance={1},
+    grid=both, grid style={gray!20},
+    no markers, 
+    samples=200,
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    approximation,
+    axis equal image = false,
+    xmin=1, xmax=6, 
+    ymin=0, ymax=1,
+    enlargelimits, 
+    height=2.5in, width=6in,
+    ]
+    \addplot[ultra thick, domain=1:10] {f(x)};
+    \node[above] at (axis cs:6,{f(6)}) {\(\frac{1}{x^{2}}\)};
+  \end{axis}
+\end{tikzpicture}
+
+\end{document}

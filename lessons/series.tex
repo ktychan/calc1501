@@ -1,8 +1,40 @@
 \documentclass[../main.tex]{subfiles}
 
-\begin{document}
-\section{Series}
+\begin{document} \section{Introduction to series}
+Approximation leads to a major new concept, series! Recall we made sense of \(\int_{1}^{\infty} \frac{1}{x^{2}} \;dx\) by pushing the upper boundary of \(\int_{1}^{t} \frac{1}{x^{2}} \;dx\) to infinity, so that we can extend our intuition for area under the curve to improper integrals.
+Let's see what happens if we apply right-endpoint approximation to \(\int_{1}^{\infty} \frac{1}{x^{2}} \;dx\) using subintervals of length \(1\). 
 
+\begin{center}
+  \includestandalone[page=1]{../standalones/plot-series-intro}
+
+  \includestandalone[page=1]{../standalones/plot-series-intro}
+
+  \includestandalone[page=1]{../standalones/plot-series-intro}
+\end{center}
+
+The above approximation for \(\int_{1}^{t} \frac{1}{x^{2}} \;dx\) gives us a new sum whenever \(t\) is pushed.
+
+\blanklines{5}
+\clearpage
+
+Now observe that we actually get a sequence of numbers.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{l|p{4in}}
+    \(t\) & our approximation \\\midrule\midrule
+    \(t = 2\) & \\[5ex]\midrule
+    \(t = 3\) & \\[5ex]\midrule
+    \(t = 4\) & \\[5ex]\midrule
+    \(\vdots\) & \(\vdots\) \\[5ex]\midrule
+    \(t = n\) & \\[5ex]\midrule
+    \(\vdots\) & \(\vdots\) 
+  \end{tabular}
+\end{table}
+
+We use limits to make sense of this sequence of sums ``at infinity''. This is called a series.
+
+\blanklines{30}
 \end{document}
 
 
