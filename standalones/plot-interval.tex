@@ -1,0 +1,25 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve, 
+    grid=none, 
+    xmin=-3, 
+    xmax=3, 
+    hide y axis, 
+    xtick={-2,0,2},
+    xticklabels={\(c-r\), \(c\), \(c+r\)}, 
+    extra x ticks={0}, 
+    extra x tick label={\(c\)}, 
+    ]
+
+    \addplot[ultra thick] coordinates {(-2,0) (2,0)};
+    \draw[fill=white] (axis cs:-2,0) circle[radius=0.05];
+    \draw[fill=white] (axis cs: 2,0) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Sequences}
+
+This page is mostly information and summary for fundamental properties of sequences. 
+
+\faStar{} The duck test\footnote{Depending who you ask, the duck test is half good,  half bad, and half of a unicorn. It is useful in computer science to the extend the duck typing (\url{https://en.wikipedia.org/wiki/Duck_typing}) is a real concept.} (\url{https://en.wikipedia.org/wiki/Duck_test}) applies here: If something walks like a function and quacks like a function, it probably is a function! Sequences are functions that only take integer inputs. It is fine to think of the notation \(a_{n}\) an another way to write \(a(n)\) where \(a\) is the name of the function. However, remember that the convention is to write a sequence as \(a_{n}\).
+
+\begin{thm}[limit laws for sequences]
+  Suppose \(\{a_{n}\}\) and \(\{b_{n}\}\) are \emph{convergent} sequences and \(c\) is a constant, then
+  \begin{align*}
+    \lim_{n \to \infty} \left( a_{n} + b_{n} \right) &= \left( \lim_{n \to \infty} a_{n} \right) + \left( \lim_{n \to \infty} b_{n} \right), 
+                                                     &&\text{(sum)}\\[2ex]
+    \lim_{n \to \infty} \left( a_{n} - b_{n} \right) &= \left( \lim_{n \to \infty} a_{n} \right) - \left( \lim_{n \to \infty} b_{n} \right), 
+                                                     &&\text{(difference)}\\[2ex]
+    \lim_{n \to \infty} c \cdot a_{n}  &= c \cdot \lim_{n \to \infty} a_{n}, 
+                                 &&\text{(constant multiple)}\\[2ex]
+    \lim_{n \to \infty} \left( a_{n} \cdot b_{n} \right) &= \left( \lim_{n \to \infty} a_{n} \right) \cdot \left( \lim_{n \to \infty} b_{n} \right), 
+                                                         &&\text{(product)}\\[2ex]
+    \lim_{n \to \infty}  a_{n} / b_{n}  &= \left( \lim_{n \to \infty} a_{n} \right) / \left( \lim_{n \to \infty} b_{n} \right). 
+                                        &&\text{(quotient)}
+  \end{align*}
+  In the quotient case, the denominator on the right-hand side must not be \(0\).
+
+  \textbf{Squeeze}. Suppose \(a_{n} \le c_{n} \le b_{n}\) for all \(n\). If \(\lim_{n \to \infty} a_{n} = \lim_{n \to \infty} b_{n} = L\) and \(L\) is a real number, then we 
+  \[
+    \lim_{n \to \infty} c_{n} = L.
+  \]
+
+  \textbf{Continuity}. Suppose \(\lim_{n \to \infty} a_{n} = L\) (must exist!) and a function \(g(x)\) is continuous at \(L\), then
+  \[
+    \lim_{n \to \infty} g(a_{n}) = g(L).
+  \]
+
+  \textbook{Theorems 3.1.8, 3.1.10 and 3.1.12, CLP 2, pages 273 to 275}
+\end{thm}
+
+\bigskip{}
+
+Don't forget the Monotone Convergence Theorem.
+
+\begin{thm}[Monotone Convergence Theorem]
+  Suppose a \(\{ a_{n} \}\) is bounded \emph{eventually} either monotonically increasing or decreasing. Then \(\{ a_{n} \}\) converges. 
+\end{thm}
+
+{\footnotesize The Monotone Convergence Theorem does not appear in CLP.}
+
+\vfill{}
+
+\clearpage
+
+On this page, we discuss a technique to find limits of \hlmain{recursive convergent} sequences. This technique \hlwarn{fails quietly} (as in no \(0 = 1\) kind of obvious warning) unless you already know that the sequence is convergent using other techniques such as the Monotone Convergence Theorem.
+
+\begin{thm}
+  We can find the limit \(s = \lim_{n \to \infty} a_{n}\) of a \hlmain{convergent recursive} sequence \(\{ a_{n} \}\) taking \(\lim_{n \to \infty}\) on both sides and solving for \(s\).
+\end{thm}
+{\footnotesize This method is sometimes called the fixed-point method and has no reference in CLP. \faExclamationTriangle{} A search for ``fixed-point method'' or ``fixed-point iteration'' probably returns semi-relevant but general and complicated statements because there are a lot of fixed-point theorems.}
+
+\begin{example}
+  Suppose a sequence \(\{ a_{n} \}\) is defined by \(a_{n+1} = 1 + \frac{1}{a_{n}}\).  Assume \(a_{1} = 1\) for simplicity\footnote{For mathematical curiosity only. The above result holds for any non-zero initial condition, even negative ones, because \(a_{4}\) will always be less than \(2\) regardless of the value of \(a_{1}\).The subscript \(3\) is not a typo.}.
+
+  Use the Monotone Convergence Theorem to show the sequence converges. Lastly, find its limit.
+  {\footnotesize For those who understand mathematical induction, it works here but is an overkill.}
+
+  \blanklines{34}
+\end{example}
+\clearpage
+
+What happens if we ignore the convergent requirement?
+
+\begin{example}
+  Define \(\{ a_{n} \}\) by the recurrence \(a_{n + 1} = 2 a_{n} + \frac{1}{n}\) starting at \(a_{1} = 1\).
+
+  Ignore the convergent requirement of the technique on the previous page. Take limits on both sides to calculate its limit.
+
+  \blanklines{30}
+\end{example}
+\end{document}

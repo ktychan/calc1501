@@ -1,0 +1,49 @@
+\documentclass[tikz, border=5pt]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\usetikzlibrary{decorations.pathreplacing}
+
+\begin{document}
+\begin{tikzpicture}[x={0.0875in}, y={0.0875in}]
+  \begin{scope}[shift={(0,0)}]
+    \draw[ultra thick, fill=main!10] (0,0) rectangle (10,20);
+    \draw[thick, decorate,decoration={brace, amplitude=8pt, raise=5pt}] (0,0) -- (0,20)
+      node[midway, left=20pt, anchor=center, rotate={pi/2}] {\footnotesize \(1\) unit length};
+
+    \draw[thick, decorate,decoration={brace, amplitude=8pt, raise=5pt}] (0,20) -- (10,20)
+      node[midway, above=20pt, anchor=center] {\footnotesize \(1/2\) unit length};
+    \node at (5,10) {\footnotesize \(\text{area} = 1/2\)};
+  \end{scope}
+
+  \begin{scope}[shift={(12,0)}]
+    \draw[ultra thick, fill=main!10] (0,0) rectangle (10,10);
+    \node at (5,5) {\footnotesize \(1/4\)};
+  \end{scope}
+
+  \begin{scope}[shift={(24,0)}]
+    \draw[ultra thick, fill=main!10] (0,0) rectangle (10,5);
+
+    \node at (5,5/2) {\footnotesize \(1/8\)};
+  \end{scope}
+
+  \begin{scope}[shift={(36,0)}]
+    \draw[ultra thick, fill=main!10] (0,0) rectangle (5,5);
+
+    \node at (5/2,5/2) {\footnotesize \(1/16\)};
+  \end{scope}
+
+  \begin{scope}[shift={(43,0)}]
+    \draw[ultra thick, fill=main!10] (0,0) rectangle (5, 5/2);
+    \node at (5/2,5/4) {\footnotesize \(1/32\)};
+  \end{scope}
+
+  \begin{scope}[shift={(50,0)}]
+    \draw[ultra thick, fill=main!10] (0,0) rectangle (5/2, 5/2);
+    \node[right=10pt] at (5/2, 5/4) {\(\cdots{} \cdots{} \cdots{}\)};
+    \node at (5/4,5/4) {\tiny \(1/64\)};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,184 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Series, examples and fundamental properties}
+
+We continue to expand our ability to define functions. As usual, we look at a concrete example to build some intuition before introducing rigorous definitions.
+
+\begin{example}
+  Start with half of a unit square, so a \((1/2)\)-by-1 rectangle. Recursively add half of the previous rectangle (or square). We are going to try to make sense of this infinite process.
+
+  \begin{center}
+    \includestandalone{../standalones/shape-geometric-series-2}
+  \end{center}
+\end{example}
+
+\blanklines{35}
+\clearpage
+
+We have reached a major concept in \thiscourse.
+\begin{definition}
+  A \hlmain{series} (of constants) is an \emph{infinite} sum \(\sum_{n=0}^{\infty} a_{n}\) (of constants).  The \hlmain{\(n\)-th term} refers to \(a_{n}\).
+  
+  For each integer \(N \ge 0\), the \hlmain{\(N\)-th partial sum} of a series \(\sum_{n=0}^{\infty} a_{n}\) or \(\sum_{n \ge 0} a_{n}\) is 
+  \[
+    s_{{\color{warn}N}} = a_{0} + a_{1} + \cdots + a_{{\color{warn}N}} = \sum_{n=0}^{{\color{warn}N}} a_{n}.
+  \]
+
+  The \hlmain{value of a series} is the limit of its partial sums, i.e, 
+  \[
+    \underbrace{\sum_{n=0}^{\infty} a_{n}}_{\text{\parbox{1in}{\centering a series}}} = \underbrace{\lim_{{\color{warn} N \to \infty}} s_{{\color{warn}N}}}_{\text{\parbox{1.5in}{\centering the definition of its value}}}.
+  \] 
+
+  If the limit exists, then the series \hlmain{converges} (to its value); otherwise, \hlsupp{diverges}.
+\end{definition}
+
+The purpose of the next two carefully chosen examples is (1) to demonstrate calculating the value of a series \hlmain{from definition} and (2) to show you some techniques to deal with partial sums. In general, rewriting a \emph{finite} sum as a summation-free expression\footnote{The mathy lingo for \emph{summation-free expression} is \emph{closed-form expression}.} is not so easy.
+
+\begin{example}[{geometric series with \(r = 1/3\) and \(a = 1\)}] \label{eg:geometric-series-1/3}
+  Calculate \(\sum_{n = 0}^{\infty} \left( \frac{1}{3} \right)^{n}\) from definition.
+
+  {\footnotesize The partial sums happen to have \emph{two} recursive structures
+    \(s_{N+1} = s_{N} + \left( \frac{1}{3} \right)^{N+1}\) and \(s_{N+1} = 1 + \frac{1}{3} s_{N}\).}
+
+  \blanklines{20}
+\end{example}
+\clearpage
+
+\begin{example}[telescoping series, Example~3.2.6, CLP 2, page 282]
+  Calculate \(\sum_{n = 1}^{\infty} \frac{1}{n(n+1)}\).
+
+  {\footnotesize The partial sums of this series exhibit \emph{telescoping} cancellation, called telescoping. Notice that \(\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}\) can be calculated from partial fraction decomposition.}
+
+  \blanklines{35}
+\end{example}
+
+We can do arithmetic with \hlwarn{convergent series} which are just numbers after all.
+
+\begin{thm} 
+  If \(\sum_{n = 0}^{\infty} a_{n} = A\) and \(\sum_{n = 0}^{\infty} b_{n} = B\) are both \hlwarn{convergent series}, and \(c\) is a constant, then 
+
+  \begin{minipage}{0.6\textwidth}
+    \begin{align*}
+      \sum_{n = 0}^{\infty} \left( a_{n} + b_{n} \right) &= \left(\sum_{n = 0}^{\infty} a_{n} \right) + \left( \sum_{n = 0} b_{n} \right) &= A + B \\[2ex]
+      \sum_{n = 0}^{\infty} \left( a_{n} - b_{n} \right) &= \left(\sum_{n = 0}^{\infty} a_{n} \right) - \left( \sum_{n = 0} b_{n} \right) &= A - B
+    \end{align*}
+  \end{minipage}
+  \begin{minipage}{0.4\textwidth}
+    \begin{align*}
+      \sum_{n = 0}^{\infty} c a_{n} = c \sum_{n = 0}^{\infty} a_{n} = c A.
+    \end{align*}
+  \end{minipage}
+
+  \textbook{Theorem~3.2.8, CLP 2, page 284}
+\end{thm}
+
+\clearpage
+
+\begin{thm}[Geometric series] \label{thm:geometric-series}
+  Let \(a,r\) be constants and \(a \ne 0\).  The series
+  \[
+    \sum_{n = 0}^{\infty} ar^{n}
+  \]
+  converges to \(\frac{a}{1 - r}\) if \(|r| < 1\) and diverges if \(|r| \ge 1\).
+
+  This series is called the \hlmain{geometric series}. Its partial sum is
+  \(
+    S_{N} = 
+    \begin{cases}
+      a\frac{1 - r^{N-1}}{1 - r} & \text{if } r \ne 1 \\[2ex]
+      a(N+1) & \text{if } r = 1
+    \end{cases}
+  \).
+
+  \textbook{Example~3.2.4, CLP 2, page 278}
+\end{thm}
+\faExclamationTriangle{} The starting index of a geometric series is \(0\). Forgetting this fact is a common goof.
+
+Denoting an interval using an inequality with absolute value is a common practice in series because inequalities of this form are the results of the ratio and root tests\footnote{We learn the ratio and the root test next week.}. Here is a quick visual. The inequality \hlmain{\(|x - c| < r\)} denote the interval \hlmain{centred at \(c\) with radius \(r\)}, i.e., \((c - r, c + r)\). 
+
+\begin{center}
+  \includestandalone{../standalones/plot-interval}
+\end{center}
+
+\begin{exercise}
+  Prove Theorem~\ref{thm:geometric-series}. \hfill{} {\footnotesize Hint: Example~\ref{eg:geometric-series-1/3}.}
+
+  \blanklines{30}
+\end{exercise}
+\clearpage
+
+We can use the geometric series to evaluate infinite sums. The main technique is to manipulate a series (that looks like a geometric series) to the form of a geometric series, and apply Theorem~\ref{thm:geometric-series}.
+
+\begin{exercise}
+  Evaluate \(\sum_{n=10}^{\infty} \frac{1}{2^{n}}\) or explain why it is divergent. 
+
+  {\footnotesize Notice that the starting index is not \(0\). However, the geometric series requires the starting index to be \(0\).}
+
+  \blanklines{10}
+\end{exercise}
+
+\begin{exercise}
+  Evaluate \(\sum_{n=100}^{\infty} \frac{5}{3^{n-2}}\) or explain why it is divergent. 
+
+  \blanklines{10}
+\end{exercise}
+
+\begin{exercise}
+  Evaluate \(\sum_{n=100}^{\infty} \frac{5}{3^{n-2}}\) or explain why it is divergent. 
+
+  \blanklines{10}
+\end{exercise}
+
+\begin{exercise}[concept check]
+  Evaluate \(\sum_{n=30}^{\infty} \frac{1}{5^{2n + 4}}\) or explain why it is divergent. 
+
+  \blanklines{10}
+\end{exercise}
+\clearpage
+
+On this page, we pull out a common pattern of calculation for geometric series. It is all just factorization and manipulating exponents. 
+
+You may have noticed that we often need to manipulate the index of the series (the symbol \(n\), \(i\), or whatever it is called).  \hlmain{\faStar{} Reindexing a geometric series} refers to quickly manipulating a geometric-looking series so that the starting index is whatever you want. If you do enough practice, you will eventually notice the following pattern.
+
+We use \(x\) instead of \(r\). Let \(a,b,m\) be fixed integers.
+\begin{align*}
+  \sum_{n = m}^{\infty} x^{an+b} 
+  &= x^{a(m)+b} + x^{a(m+1)+b} + x^{a(m+2)+b} + \cdots &&(\text{expand the Sigma notation}) \\[2ex]
+  &= x^{am+b} + x^{am+b+a} + x^{am+b+2a} + \cdots &&(\text{reorganize the exponents}) \\[2ex]
+  &= x^{am+b} \left( x^{0} + x^{a} + x^{2a} + \cdots \right)  &&(\text{factor out the smallest power \(x^{am+b}\)}) \\[2ex]
+  &= x^{am+b}\underbrace{\big( (x^{a})^{0} + (x^{a})^{1} + (x^{a})^{2} + \cdots \big)}_{\text{geometric series with \(r = x^{a}\)}}  &&(\text{recognize a geometric series}) \\[2ex]
+  &= x^{am+b} \sum_{n=0}^{\infty} (x^{a})^{n} && (\text{reintroduce the Sigma notation}).
+\end{align*}
+
+We can do it in one line if we only use Sigma notations.
+\[
+  \sum_{n = m}^{\infty} x^{an+b} = 
+  x^{b} \sum_{n = m}^{\infty} x^{an} = 
+  x^{b} \sum_{n = m}^{\infty} (x^{a})^{n} = 
+  x^{am+b} \sum_{n = 0}^{\infty} (x^{a})^{n}.
+\]
+
+In the last step, we sneaked in a quick factorization using the sigma notation. Write \(r = x^{a}\). Then
+\begin{align*}
+  \sum_{n = m}^{\infty} r^{n} 
+  &= r^{m} + r^{m+1} + r^{m+2} + \cdots &&(\text{expand the Sigma notation}) \\[2ex]
+  &= r^{m} \underbrace{\left( r^{0} + r^{1} + r^{2} + \cdots \right)}_{\text{geometric series}} &&(\text{factor out the smallest power \(r^{m}\)}) \\[2ex]
+  &= r^{m} \sum_{n = 0}^{\infty} r^{n}.
+\end{align*}
+
+We get two useful formulas if we omit the intermediate steps.
+\begin{thm}[Reindexing trick for geometric series]
+  Let \(a,b,m\) be fixed integers.
+  \[
+    \sum_{n=m}^{\infty} r^{n} = r^{m}\sum_{n=0}^{\infty} r^{n}
+    \qquad\text{and}\qquad
+    \sum_{n = m}^{\infty} x^{an+b} = x^{an+b} \sum_{n=0}^{\infty} (x^{a})^{n}.
+  \]
+  This series on the right is convergent if \(|x^{a}| < 1\) and divergent if \(|x^{a}| \ge 1\).
+\end{thm}
+Note that the second formula is the more general form of the first one. 
+
+\vfill{}
+
+\clearpage
+\end{document}
