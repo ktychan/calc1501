@@ -47,7 +47,7 @@ The purpose of the next two carefully chosen examples is (1) to demonstrate calc
 \begin{example}[telescoping series, Example~3.2.6, CLP 2, page 282]
   Calculate \(\sum_{n = 1}^{\infty} \frac{1}{n(n+1)}\).
 
-  {\footnotesize The partial sums of this series exhibit \emph{telescoping} cancellation, called telescoping. Notice that \(\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}\) can be calculated from partial fraction decomposition.}
+  {\footnotesize The partial sums of this series exhibit \emph{telescoping} cancellation.  Notice that \(\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}\) can be calculated from partial fraction decomposition.}
 
   \blanklines{35}
 \end{example}
@@ -150,7 +150,7 @@ We use \(x\) instead of \(r\). Let \(a,b,m\) be fixed integers.
   &= x^{am+b} \sum_{n=0}^{\infty} (x^{a})^{n} && (\text{reintroduce the Sigma notation}).
 \end{align*}
 
-We can do it in one line if we only use Sigma notations.
+We can deduce the above in one line if we only use Sigma notations.
 \[
   \sum_{n = m}^{\infty} x^{an+b} = 
   x^{b} \sum_{n = m}^{\infty} x^{an} = 
@@ -158,7 +158,7 @@ We can do it in one line if we only use Sigma notations.
   x^{am+b} \sum_{n = 0}^{\infty} (x^{a})^{n}.
 \]
 
-In the last step, we sneaked in a quick factorization using the sigma notation. Write \(r = x^{a}\). Then
+In the last step, we sneaked in a quick factorization using the sigma notation. Here is the same factorization without the sigma notation. Write \(r = x^{a}\). Then
 \begin{align*}
   \sum_{n = m}^{\infty} r^{n} 
   &= r^{m} + r^{m+1} + r^{m+2} + \cdots &&(\text{expand the Sigma notation}) \\[2ex]
@@ -181,4 +181,54 @@ Note that the second formula is the more general form of the first one.
 \vfill{}
 
 \clearpage
+
+Here is a summary for all convergence test to be discussed in the upcoming weeks. You are highly recommended to be familiar with their statements well ahead of time.
+
+Fundamental examples.
+\begin{enumerate}
+  \item The \hlmain{geometric series} \(\sum_{n = 0}^{\infty} a r^{n}\) converges to \(\frac{a}{1 - r}\) for all \(|r| < 1\) and diverges for all \(|r| \ge 1\).
+  \item The \hlmain{\(p\)-series} \(\sum_{n = 1}^{\infty} \frac{1}{n^{p}}\) converges for \(p > 1\) and diverges for \(p \le 1\).
+  \item The \hlmain{harmonic series} \(\sum_{n = 1}^{\infty} \frac{1}{n}\) diverges. Note that the harmonic series is the \(p\)-series at \(p=1\).
+\end{enumerate}
+
+\bigskip{}
+
+There are three basic tests for series \(\sum_{n = 0}^{\infty} a_{n}\).
+\begin{enumerate}
+  \item The \hlmain{divergence test} (aka the tail test) is a quick sanity check. If \(\lim_{x \to \infty} a_{n} \ne 0\), then the series \(\sum_{n = 0}^{\infty} a_{n}\) diverges. 
+    \faExclamationTriangle{} Further testing is required when \(\lim_{n \to \infty} a_{n} = 0\).
+
+  \item The \hlmain{integral test}. If there is a decreasing continuous function \(f(x)\) and some index \(N_{0}\) such that \(f(n) = a_{n}\) for all \(n \ge N_{0}\), then \(\int_{N_{0}}^{\infty} f(x) \;dx\) and \(\sum_{n=0}^{\infty} a_{n}\) both converges or both diverges.
+
+  \item The \hlmain{comparison test} (for series) is the analog of the comparison test for integrals.
+    \begin{enumerate}
+      \item If \(|a_{n}| \le b_{n}\) eventually and \(\sum_{n = 0}^{\infty} b_{n}\) converges, then \(\sum_{n = 0}^{\infty} a_{n}\) also converges.
+      \item If \(0 \le a_{n} \le b_{n}\) eventually and \(\sum_{n = 0}^{\infty} a_{n}\) diverges, then \(\sum_{n = 0}^{\infty} b_{n}\) also diverges.
+    \end{enumerate}
+\end{enumerate}
+
+\bigskip{}
+
+There are three more tests specific to series.
+\begin{enumerate}
+  \item The \hlmain{alternating series test}. If a series is alternating and decreasing with \(\lim_{n \to \infty} a_{n} = 0\), then it is convergent.
+  \item The \hlmain{ratio} and \hlmain{root} tests.
+
+    \begin{table}[H]
+      \centering
+      \begin{tabular}{l|c||c|c|c}
+                 & Compute                                                     & \multicolumn{3}{|c}{Decide}                                                                    \\
+                 & \(L\)                                                       & if \(L < 1\) & if \(L > 1\) or \(L = \infty\) & if \(L = 1\)                                   \\\midrule\midrule
+        ratio test   & \(\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_{n}}\right|\) & converges    & diverges                       & \hlwarn{\faExclamationTriangle{} inconclusive} \\[2ex]\midrule
+        root  test   & \(\lim_{n \to \infty} \left| \sqrt[n]{a_{n}} \right|\)      & converges    & diverges                       & \hlwarn{\faExclamationTriangle{} inconclusive} \\[2ex]
+      \end{tabular}
+    \end{table}
+    
+\end{enumerate}
+
+The integral and the alternating series tests give us \hlmain{bounds for the truncation error} \(R_{N} = \sum_{n=N+1}^{\infty} a_{n}\).
+\[
+  \underbrace{0 \le R_{N} \le \int_{N}^{\infty} f(x) \;dx}_{\text{from the integral test, for large enough \(N\)}} \quad\text{and}\quad \underbrace{0 \le R_{N} \le |a_{n+1}|}_{\text{from AST, for all \(N\)}}.
+\]
+
 \end{document}
