@@ -1,5 +1,47 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Series, absolute and conditional convergence}
-\end{document}
 
+Many series behaves like the \emph{alternating} harmonic series. They converge but are very sensitive to the signs in the terms. If the signs were thrown away, then the new series diverges.
+\[
+  \sum_{n = 1}^{\infty} (-1)^{n+1} \frac{1}{n} 
+  \quad\text{versus}\quad
+  \sum_{n = 1}^{\infty} |(-1)^{n+1}| \frac{1}{n}.
+\]
+
+\begin{definition}[absolute and conditional convergence]
+  Let \(S = \sum_{n = 1}^{\infty} a_{n}\) be a series. 
+
+  Calculate \(A = \sum_{n = 1}^{\infty} |a_{n}|\).
+  \begin{itemize}
+    \item \(S\) is is said to \hlmain{converge absolutely} if \(A\) converges.
+    \item \(S\) is is said to \hlmain{converge conditionally} if \(A\) diverges but \(S\) converges.
+  \end{itemize}
+
+  \textbook{Definition 3.4.1, CLP 2, page 325}
+\end{definition}
+\faExclamationTriangle{} A series cannot be both absolute and conditionally convergent. We will explain why such a separation of convergence is meaningful next week.
+
+\begin{example}
+  The alternating harmonic series converges conditionally.
+\end{example}
+
+\begin{example}
+  Show that the series \(\sum_{n=0} (-1)^{n+1} \frac{1}{n!}\) converges absolutely.
+
+  \blanklines{25}
+\end{example}
+
+\begin{thm} \label{thm:series-absolute-convergence}
+  If a series converges absolutely, then it converges.
+
+  \textbook{Theorem 3.4.2, CLP 2, page 325}
+\end{thm}
+\blanklines{15}
+
+\begin{exercise}[concept check]
+  Determine if \(\sum_{n = 1}^{\infty} \frac{(-1)^{n+1}}{n^{2}}\) converges absolutely or conditionally. Does it simply converge?
+
+  \blanklines{30}
+\end{exercise}
+\end{document}

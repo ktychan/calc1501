@@ -1,4 +1,102 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Series, the ratio test}
+
+We introduce a direct test for absolute convergence with a wide range of applications.
+
+\begin{thm}[The raio test] \label{thm:series-ratio-test}
+  Consider \(\sum_{n = 1}^{\infty} a_{n}\).
+  Calculate \(L = \lim_{n \to \infty} \left| \frac{a_{n+1}}{a_{n}} \right|\).
+
+  \begin{enumerate}
+    \item If \(L < 1\), the series \hlmain{converges}.
+      \hfill{} \faStar{} See also Theorem~\ref{thm:series-ratio-test-strong} on page~\pageref{thm:series-ratio-test-strong}.
+
+    \item If \(L > 1\), the series \hlsupp{diverges}.
+    \item If \(L = 1\), the ratio test is \hlwarn{inconclusive}.
+  \end{enumerate}
+
+  \textbook{Theorem~3.3.18, CLP 2, page 306}
+\end{thm}
+
+To develop intuition for the ratio test, recall that the successive ratio of \(\sum_{n = 0}^{\infty} r^{n}\) is a constant \(r\).
+\begin{itemize}[wide]
+  \item Assume \(L < 1\). It follows that starting at some index \(M\), we have \(\left| \frac{a_{n+1}}{a_{n}}\right| < r < 1\) for all \(n \ge M\).
+
+    \blanklines{25}
+
+  \item Assume \(L > 1\). It follows that starting at some index \(M\), we have \(\left| \frac{a_{n+1}}{a_{n}}\right| > 1\) for all \(n \ge M\).
+
+    \blanklines{8}
+\end{itemize}
+
+\clearpage
+
+When \(L < 1\), the ratio test actually tells us more than convergence.
+In Exercise~\ref{ex:series-ratio-test-abs-conv}, you will Theorem~\ref{thm:series-ratio-test} to show Theorem~\ref{thm:series-ratio-test-strong} is also true.
+
+\begin{thm} \label{thm:series-ratio-test-strong}
+  If \(L < 1\) in the ratio test, then the series \hlmain{converges absolutely}!
+
+  \textbook{The \(L < 1\) case of the ratio test is usually stated this way, just not in CLP 2.}
+\end{thm}
+
+The ratio test excels at dealing with series whose terms are increasingly longer products, such as \(r^{n}\) and \(n!\) (or a mix). Remember that the ratio test comes from the geometric series whose terms are longer than longer products.
+\begin{example}
+  Assume \(0 < |r| < 1\). Determine the convergence of \(\sum_{n = 0}^{\infty} \cos(n\pi) n r^{n-2}\).
+
+  \blanklines{10}
+\end{example}
+
+The ratio test also excels at ``find(ing) all values of \ldots{} for which \ldots{} converges'' \hlwarn{but with a major catch} due to the strict inequality.
+\begin{example}
+  Find all values of \(x\) for which \(\sum_{n = 1}^{\infty} \frac{x^{n}}{n}\) converges.
+
+  \blanklines{25}
+\end{example}
+\clearpage
+
+\begin{exercise}[concept check]
+  Find all values of \(x\) for which \(\sum_{n = 0}^{\infty} \frac{x^{n}}{n!}\) converges.
+
+  \blanklines{50}
+\end{exercise}
+
+\clearpage
+
+Lastly, notice that when \(L = 1\), the ratio test is inconclusive. That means two things:
+\begin{enumerate}
+  \item The series can still be absolute convergent.
+  \item We must apply other tests to determine (absolute or conditional) convergence.
+\end{enumerate}
+
+When the terms of a series are not increasingly longer products, then the ratio test doesn't work so well. \faStar{} If a series looks more like a \(p\)-series than a geometric series, the direct or limit comparison test is a better starting point.
+
+\begin{exercise}
+  Try applying the ratio test to \(\sum_{n=0}^{\infty} (-1)^{n} \frac{\sqrt{n-1}}{\sqrt{n^{3}+1}}\). Find another way to determine its convergence.
+
+  \blanklines{25}
+\end{exercise}
+
+\begin{exercise}
+  Does the ratio test work for \(\sum_{n = 1}^{\infty} \frac{1}{n^{n}}\)?
+
+  \blanklines{10}
+\end{exercise}
+\clearpage
+
+Here are two exercises with some abstract information.
+\begin{exercise}
+  Suppose \(\sum_{n = 0}^{\infty} a_{n}\) converges absolutely \emph{by the ratio test}, what can you say about the convergence of \(\sum_{n = 1}^{\infty} a_{n}^{k}\) for any integer \(k \ge 1\)?
+
+  \blanklines{30}
+\end{exercise}
+
+\begin{exercise}  \label{ex:series-ratio-test-abs-conv}
+ Use Theorem~\ref{thm:series-ratio-test} to prove Theorem~\ref{thm:series-ratio-test-strong}.
+  
+ {\footnotesize This is an exercise in understanding the definition of absolute convergence and Theorem~\ref{thm:series-ratio-test}. The proof is short.}
+
+  \blanklines{15}
+\end{exercise}
 \end{document}

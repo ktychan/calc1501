@@ -1,5 +1,43 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Series, the divergence test}
-\end{document}
 
+The divergence test, or the tail test, is a basic ``sanity check'' for series. 
+
+\begin{thm}[divergence/tail test]
+  If \(\underbrace{\lim_{n \to \infty} a_{n} \ne 0}_{\text{lingo: fails to be \(0\)}}\), then \(\sum_{n = 1}^{\infty} a_{n}\) \hlsupp{diverges}.
+\end{thm}
+
+\faExclamationTriangle{} The divergence test is \hlsupp{inconclusive} if \(\lim_{n \to \infty} a_{n} = 0\).  Need more convergence testing if \(\lim_{n \to \infty} a_{n} = 0\).
+
+To make sense of the divergence test, we look at the recursive structure of partial sums \(S_{N}\). 
+
+\begin{proof}
+  Assume we have a \hlmain{convergent} series \(S = \sum_{n = 0}^{\infty} a_{n}\).
+
+  \blanklines{10}
+\end{proof}
+
+Some people say ``pass the divergence test'' to mean \(\lim_{n \to \infty} a_{n} = 0\) and \hlmain{apply other convergence tests} for the series! Similarly, ``fails the divergence test'' means \(\lim_{n \to \infty} a_{n} \ne 0\) and conclude the series diverges.
+
+Pro-tip: Always quickly apply the divergence test before applying any convergence test.  If somehow your convergence test results looks funny, go back to recheck the divergence test.
+
+\begin{exercise}
+  Apply the divergence test to the following series. 
+
+  \begin{multicols}{2}
+    \begin{enumerate}[itemsep={4ex}]
+      \item \(\sum_{n = 1}^{\infty} \frac{1}{n}\)
+      \item \(\sum_{n = 1}^{\infty} (-1)^{n+1} \frac{1}{n}\)
+      \item \(\sum_{n = 1}^{\infty} \frac{n^{2}}{\sqrt{n} + n^{2}}\)
+      \item \(\sum_{n = 1}^{\infty} \sin(n \pi)\)
+      \item \(\sum_{n = 1}^{\infty} \sin(n \pi/2)\)
+      \item \(\sum_{n = 1}^{\infty} \frac{\sin(n)}{\sqrt{n} + n^{2}}\)
+      \item \(\sum_{n = 0}^{\infty} \frac{n!}{n^{n}}\)
+      \item \(\sum_{n = 0}^{\infty} \frac{n^{n}}{n!}\)
+    \end{enumerate}
+  \end{multicols}
+\end{exercise}
+\clearpage
+
+\end{document}

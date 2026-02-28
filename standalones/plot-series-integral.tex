@@ -1,0 +1,86 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\tikzset{
+  declare function={
+    f(\x) = 1/(\x*\x);
+  },
+}
+
+\pgfplotsset{
+  approximation/.style={
+    axis lines = middle, % boxed, middle
+    xlabel={\(x\)}, 
+    ylabel={\(y\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xtick distance={1},
+    % ytick distance={1},
+    % grid=both, grid style={gray!20},
+    xmin=0, xmax=6, 
+    ymin=0, ymax=1.25,
+    enlargelimits, 
+    axis equal image = false,
+    height=2in, width=6in,
+    yticklabels={\empty},
+    axis on top,
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[approximation, title={if we know \(\int_{N_{0}}^{\infty} f(x)\;dx\) converges ...}]
+    \node[above] at (axis cs:1,1/1) {\footnotesize \(a_{1}\)};
+    \draw[fill=main!10] (axis cs:1,1/1) rectangle (axis cs:0,0);
+
+    \node[above] at (axis cs:2,1/2) {\footnotesize \(a_{2}\)};
+    \draw[fill=main!10] (axis cs:2,1/2) rectangle (axis cs:1,0);
+
+    \node[above] at (axis cs:3,1/3) {\footnotesize \(a_{3}\)};
+    \draw[fill=main!10] (axis cs:3,1/3) rectangle (axis cs:2,0);
+
+    \node[above] at (axis cs:4,1/4) {\footnotesize \(a_{4}\)};
+    \draw[fill=main!10] (axis cs:4,1/4) rectangle (axis cs:3,0);
+
+    \node[above] at (axis cs:5,1/5) {\footnotesize \(a_{5}\)};
+    \draw[fill=main!10] (axis cs:5,1/5) rectangle (axis cs:4,0);
+
+    \node[above] at (axis cs:6,1/6) {\footnotesize \(a_{6}\)};
+    \draw[fill=main!10] (axis cs:6,1/6) rectangle (axis cs:5,0);
+
+    \node[above] at (axis cs:6.5,1/7) {\footnotesize \(\cdots\)};
+
+    % \addplot[ultra thick, domain=0.5:7, smooth, samples=100] {1/x};
+    \addplot[only marks, mark=*] coordinates { (1,1) (2,1/2) (3,1/3) (4,1/4) (5,1/5) (6,1/6) };
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[approximation, title={if we know \(\int_{N_{0}}^{\infty} f(x)\;dx\) diverges ...}]
+    \node[above] at (axis cs:1,1/1) {\footnotesize \(a_{1}\)};
+    \draw[fill=supp!10] (axis cs:1,1/1) rectangle (axis cs:2,0);
+
+    \node[above] at (axis cs:2,1/2) {\footnotesize \(a_{2}\)};
+    \draw[fill=supp!10] (axis cs:2,1/2) rectangle (axis cs:3,0);
+
+    \node[above] at (axis cs:3,1/3) {\footnotesize \(a_{3}\)};
+    \draw[fill=supp!10] (axis cs:3,1/3) rectangle (axis cs:4,0);
+
+    \node[above] at (axis cs:4,1/4) {\footnotesize \(a_{4}\)};
+    \draw[fill=supp!10] (axis cs:4,1/4) rectangle (axis cs:5,0);
+
+    \node[above] at (axis cs:5,1/5) {\footnotesize \(a_{5}\)};
+    \draw[fill=supp!10] (axis cs:5,1/5) rectangle (axis cs:6,0);
+
+    \node[above] at (axis cs:6,1/6) {\footnotesize \(a_{6}\)};
+    \draw[fill=supp!10] (axis cs:6,1/6) rectangle (axis cs:7,0);
+
+    \node[above] at (axis cs:6.5,1/7) {\footnotesize \(\cdots\)};
+
+    % \addplot[ultra thick, domain=0.5:7, smooth, samples=100] {1/x};
+    \addplot[only marks, mark=*] coordinates { (1,1) (2,1/2) (3,1/3) (4,1/4) (5,1/5) (6,1/6) };
+  \end{axis}
+\end{tikzpicture}
+\end{document}

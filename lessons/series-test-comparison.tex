@@ -2,6 +2,56 @@
 
 \begin{document} \section{Series, the comparison tests}
 
+The comparison test for series is very similar to the comparison test for integrals.
 
-Make sure to talk about comparing to \(\sum_{n=0}^{\infty} \frac{1}{n!}\).
+\begin{thm}[Comparison test (for series)] \label{thm:series-comparison}
+  Suppose \(\sum_{n = 0}^{\infty} a_{n}\) and \(\sum_{n = 0}^{\infty} a_{n}\) are series.
+  \begin{enumerate}
+    \item If \(|a_{n}| \le b_{n}\) eventually and \(\sum_{n = 0}^{\infty} b_{n}\) converges, then \(\sum_{n = 0}^{\infty} a_{n}\) also converges.
+    \item If \(0 \le a_{n} \le b_{n}\) eventually and \(\sum_{n = 0}^{\infty} a_{n}\) diverges, then \(\sum_{n = 0}^{\infty} b_{n}\) also diverges.
+  \end{enumerate}
+
+  By \emph{eventually},  we mean that there exists some constant integer \(N_{0}\) such that the stated inequality holds for all \(n \ge N_{0}\). 
+
+  \textbook{Theorem~3.3.8, CLP 2, 296}.
+\end{thm}
+
+Apply the comparison test against the known convergence series below uses skills you already learned from applying the comparison test for integrals.
+\[
+  \underbrace{\sum_{n = 0}^{\infty} \frac{1}{n}}_{\text{\emph{the} harmonic series is divergent}},\qquad
+  \underbrace{\sum_{n = 0}^{\infty} \frac{1}{n^{p}}}_{\text{\(p\)-series for \(p > 1\)}}
+  \qquad\text{and}\qquad
+  \underbrace{\sum_{n = 0}^{\infty} r^{n}}_{\text{geometric series for \(|r| < 1\)}}.
+\]
+
+Convergence tests are similar to integration techniques in the sense that they transfer one problem to another. You have the flexibility to use any test to solve the new problem.
+
+\begin{example}
+  Determine the convergence of \(\sum_{n = 1}^{\infty} \frac{\sin(n)}{\sqrt{n} + n^{2}}\).
+
+  \blanklines{25}
+\end{example}
+\clearpage
+
+Similar to the comparison test for integrals, there is a limit comparison test for series.
+\begin{thm}[limit comparison test] \label{thm:series-limit-comparison}
+  Let \(\sum_{n = 1}^{\infty} a_{n}\) and \(\sum_{n = 1}^{\infty} b_{n}\) be two series with \(b_{n} > 0\). Assume that
+  \[
+    L = \lim_{n \to \infty} \frac{a_{n}}{b_{n}} < \infty.
+  \]
+
+  \begin{enumerate}
+    \item If \(\sum_{n = 1}^{\infty} b_{n}\) converges, then \(\sum_{n = 1}^{\infty} a_{n}\) converges as well.
+    \item If \(L \ne 0\) and \(\sum_{n = 1}^{\infty} b_{n}\) diverges, then \(\sum_{n = 1}^{\infty} a_{n}\) diverges as well.
+  \end{enumerate}
+\end{thm}
+
+\begin{example}[{Example 3.3.12 in CLP 2, page 300}]
+  Determine the convergence of \(\sum_{n = 1}^{\infty} \frac{\sqrt{n+1}}{n^{2} - 2n + 3}\).
+
+  \blanklines{35}
+\end{example}
+\vfill{}
+
+Read Example 3.3.13 in CLP 2, page 300.  It tells you how to apply the (direct) comparison test to this series.
 \end{document}

@@ -1,6 +1,68 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Series, the integral test}
+\begin{thm}[the integral test]
+  If there is a decreasing continuous function \(f(x)\) and some index \(N_{0}\) such that \(f(n) = a_{n}\) for all \(n \ge N_{0}\), then \(\int_{N_{0}}^{\infty} f(x) \;dx\) and \(\sum_{n=1}^{\infty} a_{n}\) \hlmain{both converges or both diverges}.
+
+  \textbook{Theorem~3.3.5 (before ``Furthermore...''), CLP 2, page 292}
+\end{thm}
+
+The integral test ``transfers'' our knowledge of convergence for improper integrals to convergence of series. To define \(f(x)\) we throw away the summation and turn \(n\)'s into \(x\)'s.  The bulk of the work in applying the integral test is in evaluating the improper integral.  Don't forget that you can use derivatives to verify the decreasing requirement.
+
+\begin{example}[{the \(p\)-series}] \label{eg:p-series}
+  Find all what values of \(p\) for which \(\sum_{n = 1}^{\infty} \frac{1}{n^{p}}\) converge.
+
+  \blanklines{35}
+\end{example}
+\faStar{} Compare the convergence of \(\sum_{n=1}^{\infty} \frac{1}{n^{p}}\) and \(\int_{1}^{\infty} \frac{1}{x^{p}} \;dx\). Remember these two results.
+
+\clearpage
+
+\begin{exercise}[concept check]
+  Find all values of \(p\) for which \(\sum_{n = 2}^{\infty} \frac{1}{n(\ln(n))^{p}}\) converges.
+
+  \blanklines{50}
+
+  \vfill{}
+  {\footnotesize It converges for \(p > 1\) but diverges for \(p \le 1\).}
+\end{exercise}
+\clearpage
+
+We show why the integral test works.  Suppose we have a series \(\sum_{n = 0}^{\infty} a_{n}\) and have picked out a decreasing continuous function \(f(x)\) and some index \(N_{0}\) such that \(f(n) = a_{n}\) for all integers \(n \ge N_{0}\).
+
+\begin{center}
+  \includestandalone[page=2]{../standalones/plot-series-integral}
+\end{center}
+
+\blanklines{10}
+
+\begin{center}
+  \includestandalone[page=1]{../standalones/plot-series-integral}
+\end{center}
+\blanklines{20}
+
+\clearpage
+
+Approximation \hlmain{with controlled error} is an application of a series.  In many applications (real-life or mathy), approximation is often a desirable or the only thing we can do.
+
+Given any fixed integer \(N\), we can split a series after \(a_{N}\) into two sums.
+\[
+  \underbrace{\sum_{n = 1}^{\infty} a_{n}}_{\text{actual value}} = \underbrace{a_{1} + \cdots + a_{{\color{warn}N}}}_{\text{partial sum \(S_{N}\)}}^{\text{\color{main}approximation}} \quad + \quad \underbrace{a_{{\color{warn}N}+1} + a_{N+2} + a_{N+3} + \cdots}_{\text{remainder \(\displaystyle R_{N} = \sum_{n={\color{warn}N}+1}^{\infty} a_{n}\)}}^{\text{\color{main} (truncation) error}}.
+\]
+
+We can use the integral test to control the error of approximation.
+\begin{thm}[remainder/tail bound using the integral test]
+  If \(\sum_{n = 1}^{\infty} a_{n}\) \hlmain{converges} by an integral test against\footnote{It means \(f(x)\) and \(N_{0}\) satisfy the hypotheses of the integral test.} \(\int_{N_{0}}^{\infty} f(x) \;dx\),
+  \[
+    0 \le R_{N} \le \int_{N}^{\infty} f(x) \;dx \quad\text{for all \(N \ge N_{0}\)}.
+  \]
+
+  \textbook{Theorem~3.3.5 (after ``Furthermore...''), CLP 2, page 292}
+\end{thm}
+
+\begin{example}
+  Approximate \(\sum_{1 = 0}^{\infty} \frac{1}{n^{2}}\) so that the error is at most \(10^{-6}\), i.e., find some index \(N\) \emph{with justification} so that \(R_{N} < 10^{-6}\). 
+
+  \blanklines{25}
+\end{example}
 \end{document}
-
-
