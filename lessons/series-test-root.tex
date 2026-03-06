@@ -1,4 +1,64 @@
 \documentclass[../main.tex]{subfiles}
 
-\begin{document} \section{Series, the root test}
+\begin{document} \section{Series, root test and why two modes of convergence}
+
+The root test is similar to the ratio test, but useful for series of the form \(\sum_{n=0}^{\infty} (b_{n})^{n}\) where \(n\) appears in both the base and the exponent.
+
+\begin{thm}[the root test]
+  Consider \(\sum_{n = 0}^{\infty} a_{n}\). Calculate \(L = \lim_{n \to \infty} \left| \sqrt[n]{a_{n}} \right|\).
+
+  \begin{enumerate}
+    \item If \(L < 1\), the series \hlmain{converges}.
+    \item If \(L > 1\) or \(L = \infty\), the series \hlsupp{diverges}.
+    \item If \(L = 1\), the ratio test is \hlwarn{inconclusive}.
+  \end{enumerate}
+
+  \textbook{Theorem~3.3.24, CLP 2, page 318}
+\end{thm}
+
+\begin{exercise}
+  Consider \(\sum_{n = 1}^{\infty} \left( \frac{n}{n+1} \right)^{n^{2}}\).  Notice that \(n\) shows up in both the base and the exponent. This is our hint for applying the root test. 
+
+  We walk you through a typical process of applying the root test.  First, identify the terms of the series \(a_{n}\) and calculate
+  \[
+    \sqrt[n]{a_{n}} = \hspace{4in}
+  \]
+
+  Notice how the resulting expression looks somewhat familiar.  The root test asks us to calculate
+  \[
+    L = \lim_{n \to \infty} \sqrt[n]{a_{n}} = \hspace{4in}
+  \]
+  Note that \(\lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^{n}\) is a well-known limit from Calc~1000A/1500A.
+
+  Observe that \(L \underline{\hspace{1cm}} 1\). Therefore, we conclude that the series \underline{\hspace{1in}} by the root test.
+\end{exercise}
+\clearpage
+
+We briefly explain why conditional and absolute convergence are necessary.
+
+Conditionally convergent series are rather fragile in the sense that we can rearrange the terms a bit and get a different number. However, this does not happen with absolutely convergent series.
+
+The example below picks out the main points of Example~3.4.7 in CLP 2, page 328.
+\begin{example}
+  Take for granted for now that \(\sum_{n=1}^{\infty} (-1)^{n+1} \frac{1}{n} = \ln(2) \approx 0.6931 \cdots\). 
+
+  We reorder the terms of the alternating harmonic series to get a completely different sum \(1.234\).
+
+  \begin{itemize}
+    \item \(1 + \frac{1}{3} \approx 1.333\cdots > 1.234\).
+    \item \(1 + \frac{1}{3} - \frac{1}{2} \approx 0.8333\cdots < 1.234\).
+    \item \(1 + \frac{1}{3} - \frac{1}{2} + \frac{1}{5} + \frac{1}{7} + \frac{1}{9} \approx 1.2873\cdots > 1.234\).
+    \item \(1 + \frac{1}{3} - \frac{1}{2} + \frac{1}{5} + \frac{1}{7} + \frac{1}{9} - \frac{1}{4} \approx 1.0373\cdots < 1.234\).
+    \item Continue the pattern......
+  \end{itemize}
+
+  The pattern is that we add enough \emph{unused} positive terms in the alternating harmonics series to barely overshoot \(1.234\), then subtract enough \emph{unused} terms to barely undershoot \(1.234\). Repeat this process ``to infinity''. The resulting infinite sum is exactly \(1.234\). 
+\end{example}
+
+In fact, you can reorder the terms of the alternating harmonic series so that the sum is any number you want. SUPER WEIRD!!!
+
+\bigskip
+
+We cannot reorder terms of an absolutely convergent series to get a different sum. The gist is that conditional convergence is a less robust mode of convergence than absolutely convergence.
+
 \end{document}

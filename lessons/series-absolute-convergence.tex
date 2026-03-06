@@ -4,9 +4,9 @@
 
 Many series behaves like the \emph{alternating} harmonic series. They converge but are very sensitive to the signs in the terms. If the signs were thrown away, then the new series diverges.
 \[
-  \sum_{n = 1}^{\infty} (-1)^{n+1} \frac{1}{n} 
+  \sum_{n = 1}^{\infty} \underbrace{(-1)^{n+1} \frac{1}{n}}_{a_{n}}
   \quad\text{versus}\quad
-  \sum_{n = 1}^{\infty} |(-1)^{n+1}| \frac{1}{n}.
+  \sum_{n = 1}^{\infty} \underbrace{\left|(-1)^{n+1} \frac{1}{n}\right|}_{|a_{n}|} = \sum_{n = 1}^{\infty} \frac{1}{n}.
 \]
 
 \begin{definition}[absolute and conditional convergence]
@@ -20,7 +20,7 @@ Many series behaves like the \emph{alternating} harmonic series. They converge b
 
   \textbook{Definition 3.4.1, CLP 2, page 325}
 \end{definition}
-\faExclamationTriangle{} A series cannot be both absolute and conditionally convergent. We will explain why such a separation of convergence is meaningful next week.
+\faExclamationTriangle{} A series cannot be both absolutely and conditionally convergent. We will explain why such a separation of convergence is meaningful next week.
 
 \begin{example}
   The alternating harmonic series converges conditionally.

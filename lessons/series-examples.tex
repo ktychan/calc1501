@@ -1,0 +1,91 @@
+%! TeX program = lualatex
+\documentclass[../main.tex]{subfiles}
+
+\begin{document} \section{Series, examples and strategies}
+
+\faStar{} CLP 2 page 311 offers a summary and a strategy list for convergence tests. \hlmain{Understanding how to work with series requires \emph{repeated} practice, reflection and summary.} Spaced repetition is the best studying strategy for series and its associated concepts.
+
+\begin{example}
+  Determine the convergence of 
+  \[
+    A = \sum_{n=1}^{\infty} \frac{n}{3^{n}}
+    \quad\text{and}\quad
+    B = \sum_{n=1}^{\infty} \frac{3^{n}}{n}.
+  \]
+
+  \blanklines{20}
+\end{example}
+
+\begin{example}
+  Determine the convergence of 
+  \[
+    A = \sum_{n=2}^{\infty} \frac{n}{\ln(n)} 
+    \quad\text{and}\quad
+    B = \sum_{n=2}^{\infty} \frac{1}{n\ln(n)}.
+  \]
+
+  \blanklines{20}
+\end{example}
+\clearpage
+
+\begin{example}
+  Determine the convergence of 
+  \[
+    A = \sum_{n=1}^{\infty} \frac{1}{n + n!} 
+    \quad\text{and}\quad
+    B = \sum_{n=1}^{\infty} \frac{1}{n} + \frac{1}{n!}.
+  \]
+
+  \blanklines{20}
+\end{example}
+
+\begin{example}[Final exam, Winter 2025]
+  Which of the following series is conditionally convergent?
+  \[
+    A = \sum_{n=1}^{\infty} (-1/2)^{n},
+    \quad
+    B = \sum_{n=2}^{\infty} \frac{(-1)^{n}}{n^{2} - 1},
+    \quad\text{or}\quad
+    C = \sum_{n=1}^{\infty} (-1)^{n}\frac{n}{n^{2} - 1}.
+  \]
+
+  \blanklines{20}
+\end{example}
+\clearpage
+
+\begin{example}[Final exam, Winter 2025]
+  The series \(\sum_{n = 1}^{\infty} 2^{-n+(-1)^{n}}\) 
+  \begin{enumerate}[label=(\alph*)]
+    \item converges by the ratio test.
+    \item converges by the alternating series test.
+    \item converges by the root test.
+    \item diverges.
+  \end{enumerate}
+
+  \blanklines{15}
+\end{example}
+
+\begin{example}
+  Suppose \(\{ a_{n} \}\) is a sequence of strictly increasing positive numbers. Suppose that \(a_{1} + a_{2} + \cdots + a_{n} < n\) for all \(n \ge 1\).  Which statement is true for the series \(\sum_{n = 1}^{\infty} \frac{(-1)^{n}}{a_{n}}\)?
+
+  \begin{enumerate}[label=(\alph*)]
+    \item Its convergence cannot be determined.
+    \item The series is alternating but diverges.
+    \item The series converges conditionally.
+    \item The series converges absolutely.
+  \end{enumerate}
+
+  \blanklines{15}
+\end{example}
+\clearpage
+
+\begin{exercise}
+  Determine the convergence of 
+  \[
+    A = \sum_{n=1}^{\infty} \frac{1}{n + 2^{n}}
+    \quad\text{and}\quad
+    B = \sum_{n=1}^{\infty} \frac{n}{2^{n}}.
+  \]
+\end{exercise}
+
+\end{document}

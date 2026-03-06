@@ -1,0 +1,82 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+\section{Finding power series expansion of function}
+
+To \hlmain{find a power series expansion} of a given function \(F(x)\) is to find a power series \(f(x)\) such that \(F(x) = f(x)\) for every \(x\) in the interval of convergence. Sometimes, we only care about finding the radius of convergence.
+
+\faStar{} If a power series \(f(x)\) is centred at \(0\) with radius of convergence \(R\), then we can \hlmain{substitute} \(f(cx^{k})\) to get a new series centred at \(0\) but with a \hlmain{new} radius of convergence \(\sqrt[k]{R/|c|}\).
+
+Theorem~\ref{thm:power-series-manipulations} and the above substitution applied to the geometric series \(\frac{a}{1 - r}\) offer useful methods to find power series representation. We find expansions for three subtly different functions
+\[
+  \frac{1}{1 - (3x)^{2}}, \qquad \frac{1}{1 - 3x^{2}}, \qquad \frac{1}{3 - x^{2}}.
+\]
+The goal is to manipulate them to apply the expansion \(\frac{a}{1 - r} = \sum_{n=0}^{\infty} a r^{n}\) which is valid for all \(|r| < 1\).
+
+\begin{example}
+  Find a power series expansion of \(\frac{1}{1 - (3x)^{2}}\) centred at \(0\).
+
+  \blanklines{20}
+\end{example}
+
+\begin{exercise}[minor variation]
+  Find a power series expansion of \(\frac{x}{1 - (3x)^{2}}\) centred at \(0\).
+
+  \blanklines{10}
+\end{exercise}
+\clearpage
+
+Pay close attention to where the brackets are. The following is not like the above.
+\begin{example}
+  Find a power series expansion of \(\frac{1}{1 - 3x^{2}}\) centred at \(0\).
+
+  \blanklines{20}
+\end{example}
+
+Also pay attention to the constant term in the denominator.
+\begin{example}
+  Find a power series expansion of \(\frac{1}{3-x^{2}}\) centred at \(0\).
+
+  \blanklines{25}
+\end{example}
+\clearpage
+
+Partial fraction decomposition helps to break up a quadratic series into two. Remember that the radius of convergence must be the smaller of the two summands.
+
+\begin{exercise}
+  Find a power series expansion of \(\frac{2}{(1-x)(3-x)}\) centred at \(0\).
+
+  {\footnotesize Hint: \(\frac{2}{(1 - x)(3 - x)} = \frac{1}{1-x} + \frac{-1}{3 - x}\).}
+
+  \blanklines{50}
+\end{exercise}
+
+
+Notice how every single example and exercise in this section starts with the question ``How can this function be manipulated into the geometric series \(\frac{a}{1 - r}\)?'' We now throw differentiation and integration into the mix.
+
+\begin{example}
+  Find power series representation centred at \(c = 0\) for
+  \[
+    f(x) = \frac{1}{1 - x^{2}}
+    \quad\text{and}\quad
+    g(x) = \frac{1}{(1 - x)^{2}},
+  \]
+  and determine their radii of convergence.
+
+  \blanklines{45}
+\end{example}
+\clearpage
+
+\begin{example} \label{eg:series-ln-arctan}
+  Find power series representation centred at \(c = 0\) for
+  \[
+    f(x) = \ln(1 + x)
+    \quad\text{and}\quad
+    g(x) = \arctan(x)
+  \]
+  and determine their radii of convergence.
+
+  \blanklines{50}
+\end{example}
+\clearpage
+\end{document}

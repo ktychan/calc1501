@@ -4,7 +4,7 @@
 
 We introduce a direct test for absolute convergence with a wide range of applications.
 
-\begin{thm}[The raio test] \label{thm:series-ratio-test}
+\begin{thm}[The ratio test] \label{thm:series-ratio-test}
   Consider \(\sum_{n = 1}^{\infty} a_{n}\).
   Calculate \(L = \lim_{n \to \infty} \left| \frac{a_{n+1}}{a_{n}} \right|\).
 
@@ -33,7 +33,7 @@ To develop intuition for the ratio test, recall that the successive ratio of \(\
 \clearpage
 
 When \(L < 1\), the ratio test actually tells us more than convergence.
-In Exercise~\ref{ex:series-ratio-test-abs-conv}, you will Theorem~\ref{thm:series-ratio-test} to show Theorem~\ref{thm:series-ratio-test-strong} is also true.
+In Exercise~\ref{ex:series-ratio-test-abs-conv}, you will use Theorem~\ref{thm:series-ratio-test} to show Theorem~\ref{thm:series-ratio-test-strong} is also true.
 
 \begin{thm} \label{thm:series-ratio-test-strong}
   If \(L < 1\) in the ratio test, then the series \hlmain{converges absolutely}!
@@ -41,14 +41,14 @@ In Exercise~\ref{ex:series-ratio-test-abs-conv}, you will Theorem~\ref{thm:serie
   \textbook{The \(L < 1\) case of the ratio test is usually stated this way, just not in CLP 2.}
 \end{thm}
 
-The ratio test excels at dealing with series whose terms are increasingly longer products, such as \(r^{n}\) and \(n!\) (or a mix). Remember that the ratio test comes from the geometric series whose terms are longer than longer products.
+The ratio test excels at dealing with series whose terms are increasingly longer products, such as \(r^{n}\) and \(n!\) (or a mix). Remember that the ratio test comes from the geometric series whose terms are longer and longer products.
 \begin{example}
   Assume \(0 < |r| < 1\). Determine the convergence of \(\sum_{n = 0}^{\infty} \cos(n\pi) n r^{n-2}\).
 
   \blanklines{10}
 \end{example}
 
-The ratio test also excels at ``find(ing) all values of \ldots{} for which \ldots{} converges'' \hlwarn{but with a major catch} due to the strict inequality.
+The ratio test also excels at ``find(ing) all values of \ldots{} for which \ldots{} converges'' \hlwarn{but with a catch} due to the \hlwarn{strict} inequality.
 \begin{example}
   Find all values of \(x\) for which \(\sum_{n = 1}^{\infty} \frac{x^{n}}{n}\) converges.
 
