@@ -1,5 +1,213 @@
+%! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Taylor series}
-\end{document}
+Manipulating the geometric series to find power series expansion of functions can only do so much. This technique falls short for many transcendental functions. In this section, we look at a much more general technique, called the Taylor series, for a broader class of functions.
 
+\begin{example}
+  Consider \(f(x) = \frac{1}{1 - x}\) and \(F(x) = \sum_{n = 0}^{\infty} x^{n}\). Recall \(f(x) = F(x)\) on \((-1,1)\).
+
+  \blanklines{24}
+\end{example}
+
+\begin{definition}
+  Suppose \(f(x)\) has \emph{all} higher derivatives. Denote the \(n\)-th derivative of \(f(x)\) by \(f^{(n)}(x)\). 
+
+  Fix a constant \(c\), called the \hlmain{centre} of the expansion, typically understood from the context. For every integer \(k \ge 0\), define
+  \[
+    T_{k}(x) = \sum_{n=0}^{k} \frac{{\color{info}f^{(n)}(c)}}{n!} (x - c)^{n}
+    \quad\text{and}\quad
+    R_{k}(x) = f(x) - T_{k}(x).
+  \]
+  The polynomial \(T_{k}(x)\) is called the \hlmain{degree-\(k\) Taylor polynomial for \(f\) centred at \(c\)}, and \(R_{k}(x)\) is the remainder (or the truncation error) for \(T_{k}(x)\). The \hlmain{Taylor series for \(f(x)\) centred at \(c\)} is the power series
+  \[
+    F(x) = \sum_{n=0}^{\infty} \frac{{\color{info}f^{(n)}(c)}}{n!} (x - c)^{n}.
+  \]
+
+  The \hlmain{Maclaurin series for \(f(x)\)} is its Taylor series centred at \(0\).
+
+  \textbook{Section 3.6, CLP 2, page 346}
+\end{definition}
+\faStar{} \(T_{k}(x)\) are approximations of \(f(x)\) near \(c\) with error \(R_{k}(x)\).
+\clearpage
+
+In the definition, \emph{constants} \({\color{info}f^{(0)}(c), f^{(1)}(c), f^{(2)}(c), f^{(3)}(c), f^{(4)}(c), \dots, f^{(n)}(c), \dots}\) \emph{completely determine} the Taylor polynomial/series for a function centred at \(c\). It means that if we change the function \(f(x)\), the only thing we have to recompute is these constants. Consequently, to find a Taylor series for \(f(x)\) centred at \(c\) is basically about finding a pattern for these constants.
+\begin{example}
+  Find the Taylor series for \(e^{x}\) centred at \(0\), and determine its convergence.
+
+  \blanklines{29}
+\end{example}
+
+\begin{center}
+  \includestandalone[page=1]{../standalones/plot-series-exp}
+  \includestandalone[page=2]{../standalones/plot-series-exp}
+  \includestandalone[page=3]{../standalones/plot-series-exp}
+  \includestandalone[page=4]{../standalones/plot-series-exp}
+
+  \includestandalone[page=5]{../standalones/plot-series-exp}
+  \includestandalone[page=6]{../standalones/plot-series-exp}
+  \includestandalone[page=7]{../standalones/plot-series-exp}
+  \includestandalone[page=8]{../standalones/plot-series-exp}
+
+  {\footnotesize Desmos (\url{https://www.desmos.com/calculator/rt2kd4vbfr})}
+\end{center}
+\clearpage
+
+\begin{example}
+  Find a power series expansion of \(\sin(x)\) centred at \(0\), and determine its convergence.
+  
+  \blanklines{30}
+\end{example}
+
+\vfill{}
+\begin{center}
+  \includestandalone[page=1]{../standalones/plot-series-sin}
+  \includestandalone[page=2]{../standalones/plot-series-sin}
+
+  \includestandalone[page=3]{../standalones/plot-series-sin}
+  \includestandalone[page=4]{../standalones/plot-series-sin}
+
+  \includestandalone[page=5]{../standalones/plot-series-sin}
+  \includestandalone[page=6]{../standalones/plot-series-sin}
+
+  {\footnotesize Desmos (\url{https://www.desmos.com/calculator/csa9vopull})}
+\end{center}
+\clearpage
+
+\begin{exercise}
+  Find a power series expansion of \(\cos(x)\) centred at \(0\), and determine its convergence.
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+A quick summary of Maclaurin series of well-known functions and their interval of convergence. \hlmain{You can directly use these results in the final exam.}
+
+\begin{align*}
+  e^{x} &= \sum_{n = 0}^{\infty} \frac{x^{n}}{n!}                   & (-\infty, \infty) \\[2ex]
+  \sin(x) &= \sum_{n = 0}^{\infty} (-1)^{n}\frac{x^{2n+1}}{(2n+1)!} & (-\infty, \infty) \\[2ex]
+  \cos(x) &= \sum_{n = 0}^{\infty} (-1)^{2n}\frac{x^{2n}}{(2n)!}    & (-\infty, \infty) \\[2ex]
+  \frac{1}{1 - x} &= \sum_{n = 0}^{\infty} x^{n}                    & (-1, 1) \\[2ex]
+  \ln(1+x) &= \sum_{n = 1}^{\infty} (-1)^{n+1}\frac{x^{n}}{n}       & (-1, 1] \\[2ex]
+  \arctan(x) &= \sum_{n = 0}^{\infty} (-1)^{n}\frac{x^{2n+1}}{2n+1} & [-1, 1]
+\end{align*}
+
+We can now evaluate series (of constants) by recognizing a well-know Maclaurin series at certain \(x\)-values.  \faStar{} The trick is to match the denominator of your series to one of the above.
+
+\begin{exercise}
+  Evaluate \(\sum_{n = 0}^{\infty} (-1)^{n} \frac{(1/2)^{2n+1}}{2n+1}\).
+
+  \blanklines{5}
+\end{exercise}
+
+\begin{exercise}
+  Evaluate \(\sum_{n = 2}^{\infty} (-1)^{n}\frac{2}{n}\). \hfill{} Hint: Details matter.
+
+  \blanklines{5}
+\end{exercise}
+
+\begin{exercise}
+  Evaluate \(\sum_{n = 1}^{\infty} \frac{(-3)^{n+2}}{n!}\).
+
+  \blanklines{5}
+\end{exercise}
+\clearpage
+
+We can use Taylor series to evaluate limits.
+
+\begin{example}[Example 3.6.21, CLP 2, page 371]
+  Evaluate \(\lim_{x \to 0} \frac{\arctan(x) - x}{\sin(x) - x}\).
+
+  \blanklines{30}
+\end{example}
+
+\begin{exercise}
+  Evaluate \(\lim_{x \to 0} \frac{\arctan(x) - x}{\sin(x) - x}\) using l'Hopital's rule. Does it work?
+
+  \blanklines{20}
+\end{exercise}
+\clearpage
+
+\begin{thm}[{explicit formulas for \(R_{n}\)}] \label{thm:taylor-remainder}
+  For all integers \(n \ge 0\), we have 
+  \[
+    R_{n}(x) = \underbrace{\int_{a}^{x} \frac{1}{n!} f^{(n+1)}(t) (x - t)^{n} \;dt}_{\text{the integral form}}
+    \quad\text{or}\quad
+    R_{n}(x) = \underbrace{ \frac{f^{(n+1)}({\color{warn}a})}{(n+1)!} (x - c)^{n+1}}_{\text{the Lagrange remainder/form}},
+  \]
+  where \({\color{warn}a}\) is some constant strictly between \(x\) and \(c\), meaning \({\color{warn}a}\) is in \((x,c)\) or \((c,x)\) whichever is not empty.  
+  Notice that \({\color{warn}a}\) depends on both \(c\) and \(x\).
+
+  \textbook{Theorem 3.6.9 (slightly rephrased), CLP 2, page 354}
+\end{thm}
+
+\faExclamationTriangle{} Note that, unlike the alternating series tail bound, the Lagrange form of \(R_{n}(x)\) is NOT the \((n+1)\)th term in the Taylor series.
+
+\begin{example}
+  Write down the Lagrange form \(R_{3}(x)\) of \(\sin(x)\) centred at \(0\).
+
+  \blanklines{15}
+\end{example}
+
+\begin{example}
+  Find an upper bound for the Lagrange remainder \(|R_{3}|\) for \(e^{x}\) centred at \(0\) for \(x = 2\).
+
+  \blanklines{15}
+\end{example}
+
+\begin{exercise}[concept check]
+  What is the error bound if we approximate \(\sin(2)\) using \(T_{3}(2)\)?
+
+  \blanklines{5}
+\end{exercise}
+\clearpage
+
+We can now approximate \(\sin(x)\) to arbitrary precision for any \(x\).
+\begin{example}
+  Approximate \(\sin(2)\) so that the truncation error \(R_{n}(2)\) is at most \(10^{-3}\), i.e., find \(n\) so that \(|R_{n}(2)| \le 0.01\) and write down \(T_{n}(2)\) as a sum of rational numbers.
+
+  \blanklines{50}
+\end{example}
+\clearpage
+
+
+\textbf{Summary of approximation using Taylor polynomials satisfying a given error tolerance}.  
+
+Approximating \(f(x)\) at \(x = a\) typically follows the following general steps.
+\begin{enumerate}
+  \item Find a Taylor expansion of \(f(x)\) centred at \(c\) so that \(a\) is inside the interval of convergence.
+    \begin{enumerate}
+      \item Sometimes, we are lucky that the Taylor series converges everywhere. In such a case, we can simply expand (with the centre) at \(c = 0\). There are drawbacks in terms of computational cost. However, such a discussion is outside the scope of \thiscourse{}.
+      \item If the Taylor series has a finite radius of convergence, then we need to expand \(f(x)\) near but \emph{not} at \(a\), so that \(a\) is inside the interval of convergence.  
+      \item We must avoid using the expansion centred at \(a\) because the Taylor series at \(a\) is literally just \(f(a)\) whose value is what we want to approximate.
+    \end{enumerate}
+
+  \item Pick an explicit formula for \(R_{n}\). The Lagrange form is relatively easy to work with. 
+
+  \item Bound \(|R_{n}|\) or \(R_{n}\) as a function of \(n\).  If we use the Lagrange form, we bound \(|f^{(n+1)}|\) or \(f^{(n+1)}(x)\) for \(x\) strictly between \(a\) and \(c\).  The result is an inequality in which \(n\) is the unknown.  In other words, we maximize \(|f^{(n+1)}|\) or \(f^{(n+1)}\) over \((a,c)\) or \((c,a)\).
+
+  \item Solve for \(n\) in 
+    \[
+      \text{(your upper bound for \(|R_{n}|\) or \(R_{n}\))} \;{\color{warn}\le}\; \text{(error tolerance)}.
+    \] 
+    For example, if the requirement is \(|R_{n}| \;{\color{warn}\le}\; 10^{-6}\), then the error tolerance is \(10^{-6}\). Moreover, the inequalities must match, i.e., both \({\color{warn}\le}\) or both \({\color{warn}<}\).
+
+  \item Finally, the approximation is \(T_{n}(a)\).
+\end{enumerate}
+
+
+\begin{exercise}[Example~3.4.36, CLP 1, page 270]
+  Approximate \(e\) so that the truncation error is at most \(10^{-6}\).
+
+  \blanklines{25}
+\end{exercise}
+\clearpage
+
+In terms of ease-of-use, the alternating series tail bound is a whole lot simpler. Try the following exercise using AST tail bound or the Lagrange remainder.
+
+\begin{exercise}[Example~3.6.13, CLP 2, page 263]
+  Approximate \(6 \arctan\left(1/\sqrt{3}\right)\) so that the truncation error is at most \(10^{-6}\). Hint: Choose \(f(x) = 6 \arctan(x)\).
+
+  \blanklines{50}
+\end{exercise}
+\end{document}

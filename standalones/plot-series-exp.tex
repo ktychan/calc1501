@@ -1,0 +1,78 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+
+\pgfplotsset{
+  taylor/.style={
+    basic curve,
+    axis lines = middle, % boxed, middle
+    xlabel={\empty}, 
+    ylabel={\empty}, 
+    xtick distance={1},
+    % ytick distance={1},
+    grid=both, grid style={gray!20},
+    no markers, 
+    samples=200,
+    xmin=-2, xmax=2, 
+    ymin=-1, ymax=2,
+    enlargelimits, 
+    height=2in,
+  }
+}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor]
+    \addplot[very thick] {exp(x)};
+    \addplot[very thick, main] {1 + x};
+    \addplot[very thick, supp] {1 + x + x^2/2};
+    \addplot[very thick, warn] {1 + x + x^2/2 + x^3/2};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(e^{x}\) near \(0\)}]
+    \addplot[ultra thick] {exp(x)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(T_{1}(x) = 1 + x\)}]
+    \addplot[very thick, main] {1 + x};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(R_{1}(x) = e^{x} - T_{1}(x)\)}]
+    \addplot[very thick, main, dotted] {exp(x) - (1 + x)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(T_{2}(x) = 1 + x + \frac{x^{2}}{2!}\)} ]
+    \addplot[very thick, supp] {1 + x + x^2/2};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(R_{2}(x) = e^{x} - T_{2}(x)\)}]
+    \addplot[very thick, supp, dotted] {e^x - (1 + x + x^2/2)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(T_{3}(x) = 1 + x + \frac{x^{2}}{2!} + \frac{x^{3}}{3!}\)} ]
+    \addplot[very thick, warn] {1 + x + x^2/2 + x^3/6};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(R_{3}(x) = e^{x} - T_{3}(x)\)}]
+    \addplot[very thick, warn, dotted] {e^x - (1 + x + x^2/2 + x^3/6)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

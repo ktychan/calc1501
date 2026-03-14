@@ -1,4 +1,42 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Ordinary Differential Equations, separable equations}
+
+Now we delve into solving ODEs.  
+
+\begin{definition}
+  An ODE is \hlmain{hlmain} separable if it can be expressed as a product
+  \[
+    \frac{dy}{dx} = f(x) g(y).
+  \]
+  Sometimes, separable ODEs are just called separable equations.
+\end{definition}
+
+\begin{example}
+  Which of the following are separable equations?
+
+  \begin{enumerate}[wide]
+    \item \(y'+x = xy\)
+    \item \(y+x = xy'\)
+    \item \(y' = \sin(x)y + y\)
+    \item \(y' = \sin(x)y + y^{2}\)
+    \item \(y' = \sin(x+y)\)
+  \end{enumerate}
+\end{example}
+\blanklines{5}
+
+We can solve separable ODEs, by well, separating the \(x\) and \(y\) and 
+\[
+  \int \frac{1}{g(y)} \;dx = \int f(x) \;dx.
+\]
+
+\begin{example}
+  Solve \(y' = x/y\).
+
+  \blanklines{30}
+\end{example}
+
+\begin{example}
+  Solve \(y' = \frac{x}{y + \cos(y)}\) given \(y(0) = 0\).
+\end{example}
 \end{document}

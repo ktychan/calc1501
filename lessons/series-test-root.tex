@@ -5,7 +5,7 @@
 The root test is similar to the ratio test, but useful for series of the form \(\sum_{n=0}^{\infty} (b_{n})^{n}\) where \(n\) appears in both the base and the exponent.
 
 \begin{thm}[the root test]
-  Consider \(\sum_{n = 0}^{\infty} a_{n}\). Calculate \(L = \lim_{n \to \infty} \left| \sqrt[n]{a_{n}} \right|\).
+  Consider \(\sum_{n = 0}^{\infty} a_{n}\). Calculate \(L = \lim_{n \to \infty}  \sqrt[n]{\left|a_{n}\right|}\).
 
   \begin{enumerate}
     \item If \(L < 1\), the series \hlmain{converges}.
@@ -21,12 +21,12 @@ The root test is similar to the ratio test, but useful for series of the form \(
 
   We walk you through a typical process of applying the root test.  First, identify the terms of the series \(a_{n}\) and calculate
   \[
-    \sqrt[n]{a_{n}} = \hspace{4in}
+    \sqrt[n]{|a_{n}|} = \hspace{4in}
   \]
 
   Notice how the resulting expression looks somewhat familiar.  The root test asks us to calculate
   \[
-    L = \lim_{n \to \infty} \sqrt[n]{a_{n}} = \hspace{4in}
+    L = \lim_{n \to \infty} \sqrt[n]{|a_{n}|} = \hspace{4in}
   \]
   Note that \(\lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^{n}\) is a well-known limit from Calc~1000A/1500A.
 

@@ -1,0 +1,66 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+
+\pgfplotsset{
+  taylor/.style={
+    basic curve,
+    axis lines = middle, % boxed, middle
+    xlabel={\empty}, 
+    ylabel={\empty}, 
+    xtick distance={1},
+    % ytick distance={1},
+    grid=both, grid style={gray!20},
+    no markers, 
+    samples=200,
+    xmin=-pi, xmax=pi, 
+    ymin=-1, ymax=1,
+    enlargelimits, 
+    height=3in,
+  }
+}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor]
+    \addplot[very thick] {sin(x)};
+    \addplot[very thick, main] {x - x^3/6};
+    \addplot[very thick, supp] {x - x^3/6 + x^5/120};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(\sin(x)\) near \(0\)}]
+    \addplot[ultra thick] {sin(x)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(T_{3}(x) = x - \frac{x^3}{3!}\)}]
+    \addplot[very thick, main] {x - x^3/6};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(R_{3}(x) = \sin(x) - T_{3}(x)\)}]
+    \addplot[very thick, main, dotted] {sin(x) - (x - x^3/6)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(T_{5}(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!}\)} ]
+    \addplot[very thick, supp] {x - x^3/6 + x^5/120};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[taylor, title={\(R_{5}(x) = \sin(x) - T_{5}(x)\)}]
+    \addplot[very thick, supp, dotted] {sin(x) - (x - x^3/6 + x^5/120)};
+  \end{axis}
+\end{tikzpicture}
+
+\end{document}
