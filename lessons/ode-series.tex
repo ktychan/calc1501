@@ -1,7 +1,7 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Ordinary Differential Equations, series solutions}
-We can solve DEs using power series. To do so, we assume the solution is a power series centred at \(0\), i.e., \(y = \sum_{n=0}^{\infty} \frac{a_{n}}{n!} x^{n}\) or \(y = \sum_{n=0}^{\infty} b_{n} x^{n}\) where \(a_{n}\) or \(b_{n}\) are undetermined coefficients.  Plug the series (pick one and stick with it) into the DE and compare coefficients to get relations among the undetermined coefficients. Finally, we solve for the coefficients.
+We can solve DEs using power series. To do so, we assume the solution is a power series centred at \(0\), i.e., \(y = \sum_{n=0}^{\infty} a_{n} x^{n}\) or \(y = \sum_{n=0}^{\infty} \frac{b_{n}}{n!} x^{n}\) where \(a_{n}\) (or \(b_{n}\)) are \emph{undetermined coefficients}.  Plug the series (pick one and stick with it) into the DE and compare coefficients of like powers to get, typically recursive, relations among the undetermined coefficients. Finally, we solve for the coefficients.
 
 To keep calculations sufficiently tame in \thiscourse{}, all power series solutions for differential equations are centred at \(0\).
 
@@ -15,14 +15,14 @@ To keep calculations sufficiently tame in \thiscourse{}, all power series soluti
 \begin{example}
   Find a power series solution for \(y'' = y\) with \(y(0) = \underline{\hspace{1cm}}\) and \(y'(0) = \underline{\hspace{1cm}}\).
 
-  {\footnotesize Play with these initial conditions and see how the solution changes.}
+  {\footnotesize Play with the initial conditions and see how the solution changes.}
 
   \blanklines{50}
 \end{example}
 \clearpage
 
 \begin{exercise}
-  Let \(f(x) = \sum_{n=0}^{\infty} a_{n} x^{n}\) be a power series solution for \(xy'' - 2y = 0\) with \(y'(0) = 1\).  Find the coefficients \(a_{0}\) and \(a_{2}, a_{3}, \ldots, a_{5}\).
+  Let \(f(x) = \sum_{n=0}^{\infty} a_{n} x^{n}\) be a power series solution for \(xy'' - 2y = 0\) with \(y'(0) = 1\).  Find the coefficients \(a_{0}\) and \(a_{2}, a_{3}, a_{4}, a_{5}\).
 
   \blanklines{50}
 \end{exercise}
@@ -31,14 +31,14 @@ To keep calculations sufficiently tame in \thiscourse{}, all power series soluti
 \begin{exercise}
   Find a power series solution for \(y'' - xy' - y = 0\) with \(y(0) = \underline{\hspace{1cm}}\) and \(y'(0) = \underline{\hspace{1cm}}\).  For this problem, it is enough to list the first few terms of the solution series.
 
-  {\footnotesize Play with these initial conditions and see how the solution changes.}
+  {\footnotesize Play with the initial conditions and see how the solution changes.}
   
   \blanklines{50}
 \end{exercise}
 \clearpage
 
 \begin{exercise}[optional challange]
-  Suppose \(a_{0} = 2\) and \(a_{n + 1} = (n-1) a_{n}\) for all \(n \ge 0\).  Find a differential equation for which \(f(x) = \sum_{n = 0}^{\infty} a_{n} x^{n}\) is a solution. 
+  Suppose \(a_{0} = 1\) and \((n+3) a_{n + 1} = a_{n}\) for all \(n \ge 0\).  Find a differential equation for which \(f(x) = \sum_{n = 0}^{\infty} a_{n} x^{n}\) is a solution. 
 
   \blanklines{50}
 \end{exercise}
