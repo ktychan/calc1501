@@ -1,4 +1,87 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Ordinary Differential Equations, introduction}
+
+What is a (ordinary) differential equation?
+
+\begin{example}
+  Consider the good'ol \(f(x) = e^{x}\).
+
+  \blanklines{15}
+\end{example}
+
+Another way to understand differential equation is to revisit the idea of antiderivatives. Recall that an antiderivative of a function \(f(x)\) is another function \(F(x)\) such that 
+\[
+  F'(x) = f(x).
+\]
+\blanklines{30}
+
+\clearpage
+We introduce some terminologies commonly attached to differential equations.
+
+\begin{definition}
+  Suppose we have an unknown function named \(y\) whose independent variable is \(x\). A \hlmain{differential equation} (DE) is a relation among \(y\) and its derivatives (with respect to \(x\)).
+  \begin{enumerate}
+    \item The \hlmain{order} of a DE is the highest order derivative of \(y\). 
+    \item A DE is called \hlmain{linear} if it can be written in the form
+      \[
+        p_{n}(x) y^{(n)}(x) + p_{n-1}(x) y^{(n-1)}(x) + \cdots + p_{1}(x) y^{(1)}(x) + p_{0}(x) y(x) = 0,
+      \]
+      where \(p_{0}(x), p_{1}(x), \ldots, p_{n}(x)\) are functions of \(x\), i.e., no \(y\)'s.
+    \item A DE is called \hlmain{non-linear} if it is not linear.
+  \end{enumerate}
+
+  A \hlmain{solution} for the DE is a function \(y = f(x)\) that satisfies the DE.
+\end{definition}
+
+\begin{example}
+  Determine the order of the following DEs and whether they are linear or not.
+
+  \begin{itemize}[itemsep={3ex}]
+    \item \(y' = xy\).
+    \item \(y' + xy^{2} = 0\).
+    \item \(y' + x^{2}y = 0\).
+    \item \((x^{4} + 3x) y^{(8)} + (x^{3} - 1) y' + 2y = \cos(x)\).
+    \item \((x^{4} + 3x) y^{(8)} + (x^{3} - 1) y' + 2y = \cos(y)\).
+  \end{itemize}
+\end{example}
+
+
+\begin{example}
+  Verify that \(y = e^{x}\) and \(- e^{x}\) are both solutions of the differential equation \(y' = y\).  Does that surprise you? Is it surprising that \(0\) is also a solution?
+
+  \blanklines{20}
+\end{example}
+
+\faStar{} In general, differential equations have \emph{infinitely many solutions}.  The family of functions that solve a differential equation is called its \hlmain{general solution}.
+
+\begin{definition}
+  An \hlmain{initial-value problem} is a differential equation with a prescribed condition \(f(x_{0}) = y_{0}\).  The requirement \(f(x_{0}) = y_{0}\) is called the \hlmain{initial condition}. 
+
+  To \hlmain{solve an initial-value problem} is to find this function \(f\) that passes through the given point \((x_{0}, y_{0})\) and is a solution of the given DE.
+\end{definition}
+
+\begin{example}
+  Solve the initial-value problem 
+  \[
+    \frac{dy}{dx} = x
+    \quad\text{with}\quad
+    y(0) = 1.
+  \]
+
+  \blanklines{15}
+\end{example}
+
+\begin{example}
+  Suppose \(y_{1}(x)\) and \(y_{2}(x)\) are solutions to the differential equation 
+  \[
+    y'(x) = p(x) y(x) + q(x).
+  \]
+
+  Is \(3y_{1}(x) - 2y_{2}(x)\) also a solution?
+
+  \blanklines{15}
+\end{example}
+\clearpage
+
 \end{document}

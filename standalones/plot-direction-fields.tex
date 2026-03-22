@@ -1,0 +1,34 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\pgfplotsset{
+  slopes/.style={
+    axis equal image,
+    axis lines = middle, % boxed, middle
+    xlabel={\(x\)}, 
+    ylabel={\(y\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xtick distance={2},
+    ytick distance={2},
+    % xticklabels = {\empty},
+    % yticklabels = {\empty},
+    grid=both, grid style={gray!20},
+    minor tick num=1,
+    height=5in,
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[slopes, xmin=-4, xmax=4, ymin=-4, ymax=4]
+    % \foreach \x in {-3,...,3} {
+    %   \foreach \y in {-3,...,3} {
+    %     \addplot[mark=*] coordinates {(\x, \y)};
+    %   }
+    % }
+  \end{axis}
+\end{tikzpicture}
+\end{document}

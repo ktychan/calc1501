@@ -2,10 +2,10 @@
 
 \begin{document} \section{Ordinary Differential Equations, separable equations}
 
-Now we delve into solving ODEs.  
+We look at the low hanging fruits of solving differential equations.
 
 \begin{definition}
-  An ODE is \hlmain{hlmain} separable if it can be expressed as a product
+  A DE is \hlmain{separable} if it can be expressed as a product
   \[
     \frac{dy}{dx} = f(x) g(y).
   \]
@@ -15,28 +15,35 @@ Now we delve into solving ODEs.
 \begin{example}
   Which of the following are separable equations?
 
-  \begin{enumerate}[wide]
-    \item \(y'+x = xy\)
-    \item \(y+x = xy'\)
-    \item \(y' = \sin(x)y + y\)
-    \item \(y' = \sin(x)y + y^{2}\)
-    \item \(y' = \sin(x+y)\)
-  \end{enumerate}
+  \begin{multicols}{2}
+    \begin{itemize}[itemsep={3ex}]
+      \item \(y'+x = xy\)
+      \item \(y+x = xy'\)
+      \item \(y' = \sin(x)y + y\)
+      \item \(y' = \sin(x)y + y^{2}\)
+      \item \(y' = \sin(x+y)\)
+    \end{itemize}
+  \end{multicols}
 \end{example}
-\blanklines{5}
 
-We can solve separable ODEs, by well, separating the \(x\) and \(y\) and 
+We solve separable DEs by separating \(x\)'s and \(y\)'s and integrating both sides \emph{with respect to \(x\) and \(y\) separately}
 \[
-  \int \frac{1}{g(y)} \;dx = \int f(x) \;dx.
+  \int \frac{1}{g(y)} \;dy = \int f(x) \;dx.
 \]
 
-\begin{example}
-  Solve \(y' = x/y\).
-
-  \blanklines{30}
-\end{example}
+Be aware that, sometimes, solutions of DE are \emph{implicit} functions.
 
 \begin{example}
-  Solve \(y' = \frac{x}{y + \cos(y)}\) given \(y(0) = 0\).
+  Solve the initial-value problem \(y' = x/y\) with \(y(1) = -2\).
+
+  \blanklines{25}
 \end{example}
+\clearpage
+
+\begin{exercise}
+  Solve the initial-value problem \(y' = (x^{2} - 4)(2y + 2)\) with \(y(\underline{\hspace{1cm}}) = \underline{\hspace{1cm}}\). Pick your own initial condition to generate new variations.
+
+  \blanklines{50}
+\end{exercise}
+
 \end{document}

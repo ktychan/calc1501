@@ -1,4 +1,54 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Ordinary Differential Equations, linear first-order equations}
+
+Linear, first-order differential equations can be solved by undoing the product rule (not in the sense of IBP) in a clever way.
+
+\begin{thm}
+  An \hlmain{integrating factor} for a linear, first-order equation \hlwarn{in the (standard) form} \[y'(x) + p(x) y(x) = q(x)\] is \(v(x) = e^{P(x)}\) where the \(P(x)\) is \emph{any} antiderivative for \(p(x)\). It is convenient to choose the integrating factor to be
+  \[
+    v(x) = e^{\int p(x) \;dx}
+    \quad\text{and}\quad
+    \text{choose \(C = 0\).}
+  \]
+
+  To solve \(y'(x) + p(x) y(x) = q(x)\), multiply through by an integrating factor and recognize that the left-hand side is 
+  \[
+    \frac{d}{dx} \bigg( y(x) v(x) \bigg) = v(x) q(x).
+  \]
+
+  Lastly, integrate both sides (with respect to \(x\)) and isolate for \(y(x)\) to get
+  \[
+    y(x) = \frac{1}{v(x)} \left( \int v(x) q(x) \;dx {\, \color{gray!30} +\, C}\right).
+  \]
+  
+  {\footnotesize The \(+C\) is technically redundant but reminds you that it should be in the brackets.}
+\end{thm}
+
+\blanklines{25}
+
+\clearpage
+
+\faExclamationTriangle{} Note that \(p(x)\) must be identified when the DE is written in its standard form.
+
+\begin{example}
+  Find the general solution to \(y'(x) = \frac{2}{x} y(x) + x^{2}\).
+
+  \blanklines{50}
+\end{example}
+
+\clearpage
+\begin{exercise}
+  Solve the initial-value problem \(e^{t} u'(t) - u(t) - 1 = 0\) with \(u(0) = 1\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Solve the initial-value problem \(y(x) + u(t) = e^{e^{x}}\) with \(u(1) = 2\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
 \end{document}

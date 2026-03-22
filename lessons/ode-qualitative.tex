@@ -1,4 +1,79 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Ordinary Differential Equations, qualitative features}
+
+\faStar{} The equation \(\frac{dy}{dx} = F(x,y)\) says that the slope of a solution at \((x,y)\) is computed by \(F(x,y)\).  This interpretation give us qualitative features of the solution curves with very little work.
+
+\begin{example}
+  Consider the differential equation \(\frac{dy}{dx} = x + y\).
+
+  \begin{minipage}{2in}
+    \centering
+    \begin{tabular}{c|c|p{1in}}
+      \(x\) & \(y\) & \(dy/dx\) \\\toprule
+      \(0\) & \(0\) &           \\\midrule
+      \(1\) & \(1\) &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\\midrule
+            &       &           \\
+    \end{tabular}
+  \end{minipage}
+  \begin{minipage}{5in}
+    \centering
+    \includestandalone{../standalones/plot-direction-fields}
+  \end{minipage}
+\end{example}
+
+\begin{example}
+  Consider \(y' = 3x + 2y - 4\).  If a solution passes through \((1,1)\), does it increase or decrease at \((1,1)\)?
+  
+  \blanklines{7}
+\end{example}
+
+A \hlmain{direction field} for \(\frac{dy}{dx} = F(x,y)\) is a plot where we draw a small line segment (or an arrow) at \((x,y)\) representing the slope of the solution curve passing through \((x,y)\).
+
+\begin{example}
+  Study the direction fields below. Four of them are differential equations of familiar functions. The other two are
+  \[
+    y' = xy 
+    \quad\text{and}\quad 
+    y' = \sin(x)\sin(y).
+  \]
+
+  What are these functions? Which are the two above?
+\end{example}
+\clearpage
+
+Interactive version: 
+\url{https://colab.research.google.com/drive/1g0zQgrnl_KkDdRQqUQfX-OuZqv9LSEcb}
+
+\begin{center}
+  \includegraphics[width=3.25in]{../standalones/image-direction-field1}
+  \quad
+  \includegraphics[width=3.25in]{../standalones/image-direction-field2}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=3.25in]{../standalones/image-direction-field3}
+  \quad
+  \includegraphics[width=3.25in]{../standalones/image-direction-field6}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=3.25in]{../standalones/image-direction-field5}
+  \quad
+  \includegraphics[width=3.25in]{../standalones/image-direction-field4}
+\end{center}
+
+\clearpage
+
 \end{document}

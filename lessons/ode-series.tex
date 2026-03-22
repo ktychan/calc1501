@@ -1,11 +1,40 @@
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Ordinary Differential Equations, series solutions}
-We can solve ODEs using Taylor series.
+We can solve DEs using power series. To do so, we assume the solution is a power series centred at \(0\), i.e., \(y = \sum_{n=0}^{\infty} a_{n} x^{n}\) and look for the coefficients \(a_{n}\) by plugging the series into the DE.
+
 
 \begin{example}
-  Solve \(y'' = y\).
+  Solve \(y' = y\) using a power series centred at \(0\).
+
+  \blanklines{40}
+\end{example}
+\clearpage
+
+\begin{example}
+  Find a power series solution for \(y'' = y\).
 
   \blanklines{50}
 \end{example}
+\clearpage
+
+\begin{exercise}
+  Find a power series solution for \(y'' - 2xy = 0\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Find a power series solution for \(y'' - xy' - y = 0\).
+  
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\begin{exercise}[optional challange]
+  Suppose \(a_{0} = 2\) and \(a_{n + 1} = (n-1) a_{n}\) for all \(n \ge 0\).  Find a differential equation for which \(f(x) = \sum_{n = 0}^{\infty} a_{n} x^{n}\) is a solution. 
+
+  \blanklines{50}
+\end{exercise}
 \end{document}
