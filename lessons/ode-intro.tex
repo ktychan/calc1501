@@ -5,7 +5,7 @@
 What is a (ordinary) differential equation?
 
 \begin{example}
-  Consider the good'ol \(f(x) = e^{x}\).
+  Consider the good'ol \(f(x) = e^{kx}\) where \(k\) is a constant.
 
   \blanklines{15}
 \end{example}
@@ -27,21 +27,21 @@ We introduce some terminologies commonly attached to differential equations.
       \[
         p_{n}(x) y^{(n)}(x) + p_{n-1}(x) y^{(n-1)}(x) + \cdots + p_{1}(x) y^{(1)}(x) + p_{0}(x) y(x) = 0,
       \]
-      where \(p_{0}(x), p_{1}(x), \ldots, p_{n}(x)\) are functions of \(x\), i.e., no \(y\)'s.
-    \item A DE is called \hlmain{non-linear} if it is not linear.
+      where \(p_{0}(x), p_{1}(x), \ldots, p_{n}(x)\) are functions of \(x\), i.e., no \(y\)'s; otherwise, non-linear.
+    \item A DE is called \hlmain{homogeneous} if the constant term (with respect to \(y\)) is \(0\);  otherwise, \hlmain{inhomogeneous}.
   \end{enumerate}
 
   A \hlmain{solution} for the DE is a function \(y = f(x)\) that satisfies the DE.
 \end{definition}
 
 \begin{example}
-  Determine the order of the following DEs and whether they are linear or not.
+  Classify these DEs, i.e., determine their order, linearity, homogeneity.
 
-  \begin{itemize}[itemsep={3ex}]
+  \begin{itemize}[itemsep={2ex}]
     \item \(y' = xy\).
     \item \(y' + xy^{2} = 0\).
-    \item \(y' + x^{2}y = 0\).
-    \item \((x^{4} + 3x) y^{(8)} + (x^{3} - 1) y' + 2y = \cos(x)\).
+    \item \(y' + x^{2}y = x\).
+    \item \(y' + yy'' = 0\).
     \item \((x^{4} + 3x) y^{(8)} + (x^{3} - 1) y' + 2y = \cos(y)\).
   \end{itemize}
 \end{example}
@@ -78,7 +78,7 @@ We introduce some terminologies commonly attached to differential equations.
     y'(x) = p(x) y(x) + q(x).
   \]
 
-  Is \(3y_{1}(x) - 2y_{2}(x)\) also a solution?
+  Is \(y = 3y_{1}(x) - 2y_{2}(x)\) also a solution?
 
   \blanklines{15}
 \end{example}
