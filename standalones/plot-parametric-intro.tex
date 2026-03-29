@@ -1,0 +1,44 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[basic curve, enlargelimits, xmin=-1, xmax=3, ymin=-1, ymax=3, width=3.5in, minor tick num=1, grid=both]
+    \addplot coordinates {(0,0)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[parametric curve, enlargelimits, domain=0:2*pi, width=3in]
+    \addplot[very thick] ({cos(t)}, {sin(t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[parametric curve, enlargelimits, domain=0:2*pi, width=3in]
+    \addplot[very thick] ({cos(t)}, {sin(2*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[parametric curve, enlargelimits, domain=0:2*pi, width=3in]
+    \addplot[very thick] ({cos(t)}, {sin(3*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[parametric curve, enlargelimits, domain=0:2*pi]
+    \addplot[very thick] ({cos(2*t)}, {sin(t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[parametric curve, enlargelimits, domain=0:2*pi]
+    \addplot[very thick] ({cos(3*t)}, {sin(t)});
+  \end{axis}
+\end{tikzpicture}
+
+\end{document}

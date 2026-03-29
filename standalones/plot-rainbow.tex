@@ -1,0 +1,31 @@
+%! TeX program = lualatex
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    axis equal,
+    hide axis,
+    width=7in,
+]
+
+\addplot[
+    scatter,
+    only marks,
+    mark=*,
+    mark size=1.2pt,
+    samples=1000,
+    domain=0:20*pi,
+    variable=\t,
+    point meta=\t,
+    opacity=0.8
+]
+(
+    { \t*cos(\t r) }, % x-coordinate
+    { \t*sin(\t r) }  % y-coordinate
+);
+\end{axis}
+\end{tikzpicture}
+\end{document}

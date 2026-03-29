@@ -1,0 +1,66 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\pgfplotsset{
+  sprial/.style={
+    trig format=rad,
+    axis equal image,
+    axis lines = middle, % boxed, middle
+    enlargelimits,
+    xlabel={\(x\)}, 
+    ylabel={\(y\)}, 
+    xlabel style = {anchor=south},
+    ylabel style = {anchor=east},
+    xtick distance={1},
+    ytick distance={1},
+    grid=major, grid style={gray!20},
+    no markers, 
+    samples=1000,
+    variable=t,
+    xmin=-1, xmax=1,
+    ymin=-1, ymax=1,
+    width=3in,
+  }
+}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \begin{axis}[sprial, domain=0:1]
+    \addplot[very thick] ({(1-t)*cos(2*pi*t)}, {(1-t)*sin(2*pi*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[sprial, domain=0:2]
+    \addplot[very thick] ({(1-t/2)*cos(2*pi*t)}, {(1-t/2)*sin(2*pi*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[sprial, domain=0:3]
+    \addplot[very thick] ({(1-t/3)*cos(2*pi*t)}, {(1-t/3)*sin(2*pi*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[sprial, domain=0:1]
+    \addplot[very thick] ({(1-t/2)*cos(2*pi*t)}, {(1-t/2)*sin(2*pi*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[sprial, domain=0:2]
+    \addplot[very thick] ({(1-t/4)*cos(2*pi*t)}, {(1-t/4)*sin(2*pi*t)});
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[sprial, domain=0:3]
+    \addplot[very thick] ({(1-t/6)*cos(2*pi*t)}, {(1-t/6)*sin(2*pi*t)});
+  \end{axis}
+\end{tikzpicture}
+\end{document}

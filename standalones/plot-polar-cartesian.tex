@@ -1,0 +1,60 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\usepackage{pgfplots}
+% \input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\pgfplotsset{
+  compat=1.18,
+  axis lines = middle, % boxed, middle
+  every axis/.style = {
+    font = \footnotesize,
+  },
+  domain=0:360,
+  samples=100,
+  no markers,
+  grid=major, grid style={gray!20},
+  xticklabels={},
+  ytick distance={0.2},
+  enlargelimits,
+  ymax=1,
+  samples=100,
+}
+
+\pgfplotsset{
+  cartesian/.style={
+    trig format=rad,
+    axis lines = middle, % boxed, middle
+    xlabel={\(\theta\)}, 
+    ylabel={\(r\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xtick distance={pi/2},
+    ytick distance={1},
+    % grid=major, grid style={gray!20},
+    enlargelimits,
+    no markers, 
+    samples=200,
+    height=3in,
+    width=4in,
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[cartesian, ymin=0, ymax=1, xmin=0, xmax=2*pi, title={\(r = 0.8\) over \([0,2\pi]\)},
+    xticklabels = {, \(0\), \(\frac{\pi}{2}\), \(\frac{2\pi}{2}\), \(\frac{3\pi}{2}\), \(\frac{4\pi}{2}\)}
+    ]
+    \addplot[very thick, domain=0:2*pi] {0.8};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[cartesian, ymin=-1, ymax=1, xmin=0, xmax=2*pi, title={\(r = 0.8\) over \([0,2\pi]\)},
+    xticklabels = {, \(0\), \(\frac{\pi}{2}\), \(\frac{2\pi}{2}\), \(\frac{3\pi}{2}\), \(\frac{4\pi}{2}\)}
+    ]
+    \addplot[very thick, domain=0:2*pi] {cos(x)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

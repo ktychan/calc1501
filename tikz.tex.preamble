@@ -54,3 +54,21 @@
     gaussian(\x) = exp(-\x*\x/2);
   }
 }
+
+\pgfplotsset{
+  parametric curve/.style={
+    trig format=rad,
+    axis equal image,
+    axis lines = middle, % boxed, middle
+    xlabel={\(x\)}, 
+    ylabel={\(y\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xtick distance={1},
+    ytick distance={1},
+    grid=major, grid style={gray!20},
+    no markers, 
+    samples=200,
+    variable=t,
+  }
+}

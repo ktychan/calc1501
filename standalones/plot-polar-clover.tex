@@ -1,0 +1,79 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{polar}
+% \input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\pgfplotsset{
+  compat=1.18,
+  axis lines = middle, % boxed, middle
+  every axis/.style = {
+    font = \footnotesize,
+  },
+  domain=0:360,
+  samples=100,
+  no markers,
+  grid=major, grid style={gray!20},
+  xticklabels={},
+  ytick distance={0.2},
+  enlargelimits,
+  ymax=1,
+  samples=100,
+}
+
+\pgfplotsset{
+  cartesian/.style={
+    trig format=rad,
+    height=3in,
+    width=4in,
+    axis lines = middle, % boxed, middle
+    xlabel={\(\theta\)}, 
+    ylabel={\(r\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xmin= 0, xmax=4*pi,
+    ymin=-1, ymax=1, 
+    enlargelimits,
+    xtick distance={pi/2},
+    ytick distance={0.5},
+    xticklabels = {, \(0\),, \(\frac{2\pi}{2}\), , \(\frac{4\pi}{2}\),, \(\frac{6\pi}{2}\),, \(\frac{8\pi}{2}\)}
+    yticklabels = {\empty},
+    % grid=major, grid style={gray!20},
+    no markers, 
+    samples=200,
+  },
+  polar/.style={
+    height=3in,
+    samples=200,
+    ytick distance={0.5},
+  }
+}
+
+\newcommand{\myplot}[1]{
+  \begin{minipage}{0.25\linewidth}
+    \begin{tikzpicture}[scale=0.6]
+      \draw[->, color=gray] (-1.2,0) -- (1.2,0) node[below] {\tiny $x$};
+      \draw[->, color=gray] (0,-1.2) -- (0,1.2) node[left] {\tiny $y$};
+      \draw[smooth,samples=100] plot[domain=0:#1] ( \x r : {sin(2*\x r)});
+      \draw[color=P, ->,dotted] ({-1.2*cos(#1 r)},{-1.2*sin(#1 r)}) -- ({1.2*cos(#1 r)},{1.2*sin(#1 r});
+    \end{tikzpicture}
+  \end{minipage}
+  \begin{minipage}{0.65\linewidth}
+    \begin{tikzpicture}[scale=0.6]
+      \draw[->, color=gray] (0,0) -- ({2*pi+pi/6},0) node[below] {\tiny $\theta$};
+      \draw[->, color=gray] (0,-1.2) -- (0,1.2) node[right] {\tiny $r$};
+      \foreach \n in {1,...,8} {
+        \draw ({\n*pi/4},0.05) -- ({\n*pi/4},-0.05) node[below] {\tiny $\frac{\n\pi}{4}$};
+      }
+      \draw[smooth,samples=100] plot[domain=0:{#1}] (\x,{sin(2*\x r)});
+      \draw[color=gray] (0.05,1) -- (-0.05,1) node[left] {\tiny $1$};
+      \draw[color=gray] (0.05,-1) -- (-0.05,-1) node[left] {\tiny $-1$};
+      \draw[color=P,->,dotted] (#1,-1.2) -- (#1,1.2);
+    \end{tikzpicture}
+  \end{minipage}
+}
+\begin{document}
+
+\end{document}

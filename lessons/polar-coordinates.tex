@@ -1,4 +1,115 @@
+%! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
 
 \begin{document} \section{Polar coordinates and curves}
+Let's revisit Exercise~\ref{ex:polar-prelude}.  Are parametric equations a natural descriptions for these spirals?
+
+\begin{center}
+  \includestandalone[page=1]{../standalones/plot-parametric-spirals}
+  \quad
+  \includestandalone[page=2]{../standalones/plot-parametric-spirals}
+  \quad
+  \includestandalone[page=3]{../standalones/plot-parametric-spirals}
+\end{center}
+
+\blanklines{5}
+
+Polar coordinates describe points on the \(xy\)-plane by a ``turn-and-walk'' system \hlwarn{starting} at the origin facing the \hlmain{positive} direction of the \(x\)-axis.
+\begin{center}
+  \includestandalone[page=1]{../standalones/plot-polar}
+  \quad
+  \includestandalone[page=2]{../standalones/plot-polar}
+\end{center}
+
+A point in the polar system is typically denoted as \((\text{length}, \text{angle})\), or more succinctly 
+\[
+  (r, \theta)
+  \quad\text{or}\quad
+  (r:\theta).
+\]
+There is no restriction on \(r\) and \(\theta\), which means we can turn negative angles (clockwise) and walk backwards (facing the origin).  The notation \((r, \theta)\) can also be interpreted as ``walk-then-run-in-circles''.
+
+\begin{example}
+  Plot the polar coordinates \((1,\pi/3)\), \((-1, \pi/3)\) \((-1, 3\pi/2)\) and \((2, 7\pi/3)\).
+\end{example}
+
+\vfill{}
+\clearpage
+
+\faStar{} Points have infinitely many representations in the polar coordinates. However, unique representations is possible if we restrict \(r \ge 0\) and \(-\pi < \theta \le \pi\). We typically called such restrictions the \emph{canonical} representation (in polar coordinates).
+
+\begin{example}
+  The Cartesian coordinates \((1,1)\) can be represented by 
+  \[
+    \left(\sqrt{2}, \frac{\pi}{4} + 2k\pi\right)
+    \quad\text{and}\quad
+    \left(-\sqrt{2}, -\frac{\pi}{4} + 2k\pi\right)
+    \quad\text{ for any integer } k.
+  \]
+  % Its canonical polar coordinates are \(\left(\sqrt{2}, \frac{\pi}{4}\right)\).
+\end{example}
+
+\faStar{} The general \emph{relations} between polar and Cartesian are 
+\[
+  r^{2} = x^{2} + y^{2}
+  \quad\text{and}\quad
+  \tan(\theta) = \frac{y}{x}.
+\]
+% These relations are the most general because there are infinitely many solutions for any fixed \(x,y\), one for each pair of polar coordinates.
+
+\begin{definition}
+  A \hlmain{polar equation} is a function \(r = f(\theta)\) over \([a,b]\). Its corresponding polar curve is the set of points \emph{in polar coordinates}
+  \[
+    \big\{ (f(\theta), \theta) : a \le \theta \le b \big\}.
+  \]
+\end{definition}
+
+Plotting \(r = f(\theta)\) in the \((\theta,r)\)-plane help visualize curve in the polar coordinates.
+
+\begin{example}
+  Circles are constant functions in polar curves.
+
+  \includestandalone[page=1]{../standalones/plot-polar-examples}
+  \includestandalone[page=2]{../standalones/plot-polar-examples}
+
+  \includestandalone[page=3]{../standalones/plot-polar-examples}
+  \includestandalone[page=4]{../standalones/plot-polar-examples}
+\end{example}
+\clearpage
+
+\begin{example}
+  Horizontal shifts in the \((\theta,r)\)-plane has a fun effect in the polar coordinate.
+
+  \includestandalone[page=5]{../standalones/plot-polar-examples}
+  \includestandalone[page=6]{../standalones/plot-polar-examples}
+\end{example}
+
+\begin{example}
+  We can draw nice clovers using \(r = \cos(k \theta)\).
+
+  \includestandalone[page=7]{../standalones/plot-polar-examples}
+  \includestandalone[page=8]{../standalones/plot-polar-examples}
+
+  \includestandalone[page=9]{../standalones/plot-polar-examples}
+  \includestandalone[page=10]{../standalones/plot-polar-examples}
+\end{example}
+\clearpage
+
+In polar coordinates, area is still an integral.
+\begin{thm} \label{thm:polar-area}
+  Suppose \(r = f(\theta)\) over \([a,b]\) is polar curve and \(f\) is continuous. To avoid double-counting, we further require \(b-a < 2\pi\). The area of the region enclosed by the polar curve and rays \(\theta = a\) and \(\theta = b\) is
+  \[
+    A = \int_{a}^{b} \frac{1}{2} r^{2} \;d\theta \overset{\text{or}}{=} \int_{a}^{b} \frac{1}{2} \left( f(\theta) \right)^{2} \;d\theta.
+  \]
+\end{thm}
+
+\blanklines{15}
+
+That concludes ALL the topics of the term! {\emojifont{🎉🎉🎉}} 
+
+\bigskip
+\begin{center}
+  \includestandalone{../standalones/plot-rainbow}
+\end{center}
+
 \end{document}

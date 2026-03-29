@@ -1,0 +1,262 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{polar}
+% \input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\pgfplotsset{
+  compat=1.18,
+  axis lines = middle, % boxed, middle
+  every axis/.style = {
+    font = \footnotesize,
+  },
+  domain=0:360,
+  samples=100,
+  no markers,
+  grid=major, grid style={gray!20},
+  xticklabels={},
+  ytick distance={0.2},
+  enlargelimits,
+  ymax=1,
+  samples=100,
+}
+
+\pgfplotsset{
+  cartesian/.style={
+    trig format=rad,
+    height=3in,
+    width=4in,
+    axis lines = middle, % boxed, middle
+    xlabel={\(\theta\)}, 
+    ylabel={\(r\)}, 
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xmin= 0, xmax=4*pi,
+    ymin=-1, ymax=1, 
+    enlargelimits,
+    xtick distance={pi/2},
+    ytick distance={0.5},
+    xticklabels = {, \(0\),, \(\frac{2\pi}{2}\), , \(\frac{4\pi}{2}\),, \(\frac{6\pi}{2}\),, \(\frac{8\pi}{2}\)}
+    yticklabels = {\empty},
+    % grid=major, grid style={gray!20},
+    no markers, 
+    samples=200,
+  },
+  polar/.style={
+    height=3in,
+    samples=200,
+    ytick distance={0.5},
+  }
+}
+
+\begin{document}
+
+%
+% circle
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = 0.8\) over \([0,2\pi]\)}
+    ]
+    \addplot[very thick, domain=0:2*pi] {0.8};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = 0.8\) over \([0,2\pi]\)}]
+    \addplot[very thick] {0.8};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% off centre circle
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(\theta)\) over \([0,2\pi]\)}
+    ]
+    \addplot[very thick, domain=0:2*pi] {cos(x)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = \cos(\theta)\) over \([0,2\pi]\)}]
+    \addplot[very thick] {cos(x)};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% cardoids
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \frac{1}{2}(1 + \cos(\theta))\) over \([0,2\pi]\)}
+    ]
+    \addplot[very thick, domain=0:2*pi] {1/2 + cos(x)/2};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = 1 + \frac{1}{2}\cos(\theta)\) over \([0,2\pi]\)}]
+    \addplot[very thick] {1/2 + cos(x)/2};
+  \end{polaraxis}
+\end{tikzpicture}
+
+
+%
+% 4-leaf clover
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(2\theta)\) over \([0,2\pi]\)}
+    ]
+    \addplot[very thick, domain=0:2*pi] {cos(2*x)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = \cos(2\theta)\) over \([0,2\pi]\)}]
+    \addplot[very thick] {cos(2*x)};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% 3-leaf clover
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(3\theta)\) over \([0,2\pi]\)},
+    ]
+    \addplot[very thick, domain=0:2*pi] {cos(3*x)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = \cos(3\theta)\) over \([0,2\pi]\)}]
+    \addplot[very thick] {cos(3*x)};
+  \end{polaraxis}
+\end{tikzpicture}
+
+
+%
+% outward sprial
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(3\theta)\) over \([0,2\pi]\)},
+    ]
+    \addplot[very thick, domain=0:2*pi] {x/(2*pi)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = \frac{\theta}{2\pi}\) over \([0,2\pi]\)}]
+    \addplot[very thick] {x/360};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% inward sprial up to 2*pi
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(3\theta)\) over \([0,2\pi]\)},
+    ]
+    \addplot[main, very thick, domain=0:2*pi] {1 - x/(2*pi)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = 1 - \frac{\theta}{2\pi}\) over \([0,2\pi]\)}]
+    \addplot[main, very thick, domain=0:360] {1 - x/360};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% inward sprial between 2*pi and 4*pi
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(3\theta)\) over \([0,2\pi]\)},
+    ]
+    \addplot[supp, very thick, domain=2*pi:4*pi] {1 - x/(2*pi)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[title={\(r = 1 - \frac{\theta}{2\pi}\) over \([2\pi,4\pi]\)}]
+    \addplot[supp, very thick, domain=360:720] {1 - x/360};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% inward sprial up to 4*pi
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = \cos(3\theta)\) over \([0,2\pi]\)},
+    ]
+    \addplot[main, very thick, domain=0:2*pi] {1 - x/(2*pi)};
+    \addplot[supp, very thick, domain=2*pi:4*pi] {1 - x/(2*pi)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = 1 - \frac{\theta}{2\pi}\) over \([0,4\pi]\)}]
+    \addplot[main, very thick, domain=0:360] {1 - x/360};
+    \addplot[supp, very thick, domain=360:720] {1 - x/360};
+  \end{polaraxis}
+\end{tikzpicture}
+
+%
+% tighter inward spiral up to 2*pi
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = 1 - \frac{x}{4\pi}\) over \([0,2\pi]\)},
+    ]
+  \addplot[very thick, domain=0:2*pi] {1 - x/(4*pi)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{polaraxis}[polar, title={\(r = 1 - \frac{\theta}{4\pi}\)}]
+  \addplot[very thick] {1 - x/(2*360)};
+\end{polaraxis}
+\end{tikzpicture}
+
+
+%
+% tighter inward spiral up to 4*pi
+%
+\begin{tikzpicture}
+  \begin{axis}[
+    cartesian, 
+    title={\(r = 1 - \frac{x}{4\pi}\) over \([0,2\pi]\)},
+    ]
+  \addplot[main, very thick, domain=0:2*pi] {1 - x/(4*pi)};
+  \addplot[supp, very thick, domain=2*pi:4*pi] {1 - x/(4*pi)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{polaraxis}[polar, title={\(r = 1 - \frac{\theta}{4\pi}\) over \([0,4\pi]\)}]
+    \addplot[main, very thick, domain=0:360] {1 - x/(2*360)};
+    \addplot[supp, very thick, domain=360:2*360] {1 - x/(2*360)};
+  \end{polaraxis}
+\end{tikzpicture}
+
+
+\end{document}

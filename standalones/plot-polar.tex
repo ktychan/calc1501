@@ -1,0 +1,48 @@
+%! TeX program = lualatex
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+\pgfplotsset{
+  polar curve/.style={
+    trig format=rad,
+    axis equal image,
+    axis lines = middle, % boxed, middle
+    width=3.5in,
+    xlabel={}, 
+    ylabel={}, 
+    xmin=-3, xmax=3,
+    ymin=-3, ymax=3,
+    enlargelimits,
+    xlabel style = {anchor=west},
+    ylabel style = {anchor=south},
+    xtick distance={1},
+    ytick distance={1},
+    grid=major, grid style={gray!20},
+    no markers, 
+    samples=200,
+  }
+}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[polar curve, title={Cartesian coordinates}]
+    \addplot coordinates {(0,0)};
+  \end{axis}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+  \begin{axis}[polar curve, title={Polar coordinates}, polar curve, xticklabels={,,,,,1,2,3}, yticklabels={}, grid=none]
+    \addplot coordinates {(0,0)};
+    \addplot[domain=0:2*pi, variable=t, thin, gray!20] ({cos(t)}, {sin(t)});
+    \addplot[domain=0:2*pi, variable=t, thin, gray!20] ({2*cos(t)}, {2*sin(t)});
+    \addplot[domain=0:2*pi, variable=t, thin, gray!20] ({3*cos(t)}, {3*sin(t)});
+
+    \addplot[domain=-3.5:3.5, variable=t, thin, gray!20] ({t*cos(1*pi/6)}, {t*sin(1*pi/6)});
+    \addplot[domain=-3.5:3.5, variable=t, thin, gray!20] ({t*cos(2*pi/6)}, {t*sin(2*pi/6)});
+    \addplot[domain=-3.5:3.5, variable=t, thin, gray!20] ({t*cos(4*pi/6)}, {t*sin(4*pi/6)});
+    \addplot[domain=-3.5:3.5, variable=t, thin, gray!20] ({t*cos(5*pi/6)}, {t*sin(5*pi/6)});
+  \end{axis}
+\end{tikzpicture}
+\end{document}
