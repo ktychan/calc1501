@@ -2,7 +2,7 @@
 
 \begin{document} \section{Parametric equations and their curves}
 
-Graphs of functions must pass the vertical line test.  We introduce more sophisticated called parametric equations to describe curves like these.
+Graphs of functions must pass the vertical line test.  We introduce more sophisticated tools called parametric equations to describe curves like these.
 
 \begin{center}
   \includestandalone[page=2]{./standalones/plot-parametric-intro}
@@ -15,7 +15,7 @@ Graphs of functions must pass the vertical line test.  We introduce more sophist
   \[
     \big\{ (x(t),y(t)) : a \le t \le b \big\}
   \]
-  form a curve in the \(xy\)-plane, called the \hlmain{parametric curve}. Sometimes, we denote parametric curves simply as \((x(t), y(t))\).
+  form a curve in the \(xy\)-plane, called \hlmain{parametric curve}. Sometimes, we denote parametric curves simply as \((x(t), y(t))\).
   \begin{itemize}
     \item If \(-\infty < a\), the point \(( x(a), y(a) )\) is called the \hlmain{initial point} of the curve.
     \item If \(b < \infty\), the point \(( x(b), y(b) )\) is called the \hlmain{terminal point} of the curve.
@@ -28,7 +28,7 @@ Graphs of functions must pass the vertical line test.  We introduce more sophist
   \begin{equation} \label{eq:parametric-intro}
     x = t^{2} - 1
     \quad\text{and}\quad
-    y = t + 1,\text{ for }\quad - 2 \le t \le 2.
+    y = t + 1,\text{ for } - 2 \le t \le 2.
   \end{equation}
 
   \begin{minipage}{3in}
@@ -51,7 +51,7 @@ Graphs of functions must pass the vertical line test.  We introduce more sophist
 \end{example}
 \clearpage
 
-New mathematical objects often appear abstract. It would be nice when we can turn them back into familiar objects to pick up intuition. The process of convert a parametric curve back into a Cartesian equation (\(x,y\) only and no \(t\)) is called \hlmain{eliminate the parameters}.  The basic idea is simply write \(t\) in terms of one of \(x\) or \(y\) and plug the result into another.  The more general idea is to use any identity that makes sense to get rid of the parameter \(t\).
+New mathematical objects often appear abstract. We can try turning them into familiar objects to pick up intuition. The process of converting a parametric curve back into a Cartesian equation (\(x,y\) only and no \(t\)) is called \hlmain{eliminating the parameter \(t\)}.  The basic idea is to write \(t\) in terms of one of \(x\) or \(y\) and plug the result the other.  The more general idea is to use any identity that makes sense to get rid of the parameter \(t\).
 
 \begin{example}
   Eliminate the parameter \(t\) in Equation~\eqref{eq:parametric-intro}, i.e., \((t^{2} - 1, t+1)\), to describe the curve as an Cartesian equation.
@@ -76,12 +76,15 @@ New mathematical objects often appear abstract. It would be nice when we can tur
   \end{enumerate}
 
   \blanklines{25}
+
+  \vfill{}
+  {\footnotesize Desmos \url{https://www.desmos.com/calculator/xseojbaopl}}
 \end{exercise}
 \clearpage
 
 
 \begin{exercise} \label{ex:polar-prelude}
-  Start with the parametric curve \((\cos(t), \sin(t))\) over \([0, 2\pi]\) which traces the unit circle counterclockwise.  Modify the equations so that it draws the following curves, all rotating counterclockwise.
+  Start with the parametric curve \((\cos(t), \sin(t))\) over \([0, 2\pi]\) which traces the unit circle counterclockwise.  Modify the equations to draw the following curves counterclockwise.
   \begin{center}
     \includestandalone[page=1]{../standalones/plot-parametric-spirals}
     \quad
@@ -123,15 +126,15 @@ We can do calculus with parametric curves.
 \blanklines{15}
 
 \begin{example}
-  Find all vertical tangent lines for the parametric curve \((2 \cos(t), \sin(t))\).
+  Find all vertical tangent lines for the parametric curve \((2 \cos(t), \sin(2 t))\).
 
   \blanklines{25}
 \end{example}
 \clearpage
 
-Parametric curves can cross themselves resulting in multiple tangent lines passing through a point. 
+Parametric curves can cross themselves resulting in multiple tangent lines at a point. 
 \begin{exercise}
-  Find all tangent lines of the curve \((\cos(t), \sin(2t))\) over \([0,2\pi]\) at the origin.
+  Find all tangent lines of the curve \((2\cos(t), \sin(2t))\) over \([0,2\pi]\) at the origin.
 
   \blanklines{20}
 \end{exercise}
@@ -149,13 +152,13 @@ Parametric curves can cross themselves resulting in multiple tangent lines passi
 
 \clearpage
 \begin{example}
-  Find the arc length for \(x(t) = \frac{1}{3}t^{3}\) and \(y(t) = \frac{1}{2}t^{2}\) over \([0, 1]\).
+  Find the arc length for \(x(t) = \frac{2}{3}t^{3}\) and \(y(t) = \frac{1}{2}t^{2}\) over \([0, 1]\).
 
   \blanklines{20}
 \end{example}
 
-\begin{example}
-  Consider the curve \(x(t) = \cos(2\pi t)\) and \(y(t) = \sin(2 \pi t)\) defined over \([0, 2]\).  
+\begin{exercise}
+  Consider the curve \(x(t) = \cos(t)\) and \(y(t) = \sin(t)\) defined over \([0, 4\pi]\).  
 
   \begin{enumerate}[wide]
     \item Use Equation~\eqref{eq:arc-length} to find its arc length.
@@ -166,9 +169,9 @@ Parametric curves can cross themselves resulting in multiple tangent lines passi
 
       \blanklines{10}
   \end{enumerate}
-\end{example}
+\end{exercise}
 \clearpage
-Do the exercise on this page if you intend to study more mathematics (such as multi-variable and vector calculus). The thinking process helps you develop abstract reasoning skills and understand mathematical relations.
+Do the exercise on this page if you intend to study more mathematics (such as multivariable and vector calculus). The thinking process helps you develop abstract reasoning skills and understand mathematical relations.
 
 \begin{exercise}
   Suppose \((x(t), y(t))\) over \([a,b]\) traces the curve \hlwarn{exactly once}. Prove that Use Equation~\eqref{eq:arc-length} to prove the other arc length formula

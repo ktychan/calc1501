@@ -33,7 +33,7 @@
 
 
 \begin{tikzpicture}
-  \begin{axis}[polar curve, title={Polar coordinates}, polar curve, xticklabels={,,,,,1,2,3}, yticklabels={}, grid=none]
+  \begin{axis}[polar curve, title={Polar coordinates (with Cartesian overlay)}, polar curve, xticklabels={,,,,,1,2,3}, yticklabels={}, grid=none]
     \addplot coordinates {(0,0)};
     \addplot[domain=0:2*pi, variable=t, thin, gray!20] ({cos(t)}, {sin(t)});
     \addplot[domain=0:2*pi, variable=t, thin, gray!20] ({2*cos(t)}, {2*sin(t)});
