@@ -1,0 +1,134 @@
+%! TeX program = lualatex
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+\section{A \emph{non-exhaustive} checklist}
+
+\textbf{Foundations of Calculus} (derivative, integrals, sequences and series)
+\begin{enumerate}
+  \item The Intermediate Value Theorem.
+  \item The Mean Value Theorem, for derivatives and integrals.
+  \item The Fundamental Theorem of Calculus, parts I and II.
+  \item The Monotone Convergence Theorem.
+  \item Recursive thinking techniques.
+\end{enumerate}
+
+\textbf{Special functions, examples and their properties}
+\begin{enumerate}
+  \item \(\ln(x)\) defined as an integral.
+
+  \item The Gamma function and its properties.
+
+  \item The \(p\)-integrals \(\int_{0}^{1} \frac{1}{x^{p}} \;dx\) and \(\int_{1}^{\infty} \frac{1}{x^{p}} \;dx\) and their convergence criteria.
+
+  \item The \(p\)-series and its convergence criteria.
+
+    \begin{itemize}
+      \item The harmonic series and its alternating variant.
+    \end{itemize}
+
+  \item The geometric series and its closed-form expression.
+    
+  \item The Maclaurin series of \(e^{x}, \sin(x), \cos(x), \frac{1}{1 - x}, \ln(1+x), \arctan(x)\) and their convergence.
+\end{enumerate}
+
+\textbf{Integration techniques} (for indefinite and definite integrals)
+\begin{enumerate}
+  \item Substitution by choosing \(u = g(x)\) or \(x = h(u)\).
+    \begin{itemize}
+      \item Trig integrals.
+      \item Trig substitution.
+      \item Rational functions with one or more quadratic irreducibles in the denominator.
+      \item Weierstrass substitution.
+    \end{itemize}
+
+  \item Integration by parts.
+    \begin{itemize}
+      \item Reduction formulas.
+    \end{itemize}
+
+  \item Partial fraction decomposition and polynomial division.
+    \begin{itemize}
+      \item When do we need to use polynomial division?
+      \item How do we find \emph{integer} roots of cubic polynomials?
+      \item The sneaky method.
+      \item The systematic/linear algebraic method.
+    \end{itemize}
+
+  \item Convergence for improper integrals using
+    \begin{itemize}
+      \item the definition.
+      \item the comparison (and the tail) tests.
+    \end{itemize}
+
+  \item Do you have clear criteria for yourself for when to use which technique?
+\end{enumerate}
+
+\textbf{Convergence for series}
+\begin{enumerate}
+  \item The definition of convergence.
+
+  \item Find formulas for partial sums using the definition
+    \begin{itemize}
+      \item using the recursive structure of the partial sums.
+      \item using telescoping (cancellation) techniques.
+    \end{itemize}
+
+  \item Convergence tests.
+    \begin{itemize}
+      \item The divergence/tail test.
+      \item The comparison test.
+      \item The limit comparison test.
+      \item The alternating series test.
+      \item The ratio test.
+      \item The root test.
+      \item Do you have clear criteria and heuristics for yourself for when to use which technique?
+    \end{itemize}
+
+  \item Absolute and conditional convergence.
+
+  \item Can you recognize when to use the definition and when to use one of the convergence tests?
+\end{enumerate}
+
+\textbf{Series operations and expansion techniques}
+\begin{enumerate}
+  \item Algebraic operations.
+  \item Substitution, differentiation, integration and their effect on convergence.
+  \item Expansion by manipulating well-known series.
+  \item Taylor series/expansion.
+\end{enumerate}
+
+\textbf{Approximation techniques}
+\begin{enumerate}
+  \item The definition of approximation and truncation error.
+  \item Approximate roots of differentiable functions using Newton's method/iteration.
+  \item Approximate a constant by a series to within a specified error bound justified by
+    \begin{itemize}
+      \item the integral test for series.
+      \item the alternating series test.
+      \item the Lagrange remainder for Taylor series.
+    \end{itemize}
+  \item Do you have clear criteria and heuristics for when to use which method?
+\end{enumerate}
+
+\textbf{Ordinary Differential Equations}
+\begin{enumerate}
+  \item Qualitative features.
+  \item Classification.
+  \item Techniques for solving ODEs.
+    \begin{itemize}
+      \item Plug and check.
+      \item Separable (differential) equations.
+      \item Integrating factor for linear, first-order equations.
+      \item Power series solutions by comparing coefficients of like powers.
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Parametric curves}
+\begin{enumerate}
+  \item Sketching and visualization techniques.
+  \item The formula and interpretation for \(\frac{dy}{dx}\).
+  \item The arc length formula.
+\end{enumerate}
+\end{document}
+
