@@ -4,7 +4,34 @@
 \begin{document}
 \section{More series exercises}
 
-Exercises in this section appear in a randomized order by design.
+Exercises in this section appear in a slightly randomized order by design.
+
+\begin{exercise}
+  Identify efficient methods to test for absolute or conditional convergence.
+
+  \begin{multicols}{2}
+    \begin{enumerate}[itemsep={2ex}]
+      \item \(\sum_{n = 1}^{\infty} (-1)^{n+1} \frac{1+4^{n}}{5 + 2^{2n}}\)
+
+      \item \(\sum_{n = 1}^{\infty} \frac{\sqrt{n}\sin(n)}{n^{2} - 1}\)
+
+      \item \(\sum_{n = 1}^{\infty} (-1)^{3n} \frac{n}{\sqrt[5]{n^{10} + n}}\)
+
+      \item \(\sum_{n = 2}^{\infty} (-1)^{n} \frac{n}{\ln(n)}\)
+
+      \item \(\sum_{n = 2}^{\infty} \frac{n}{\ln(n)}\)
+
+      \item \(\sum_{n = 0}^{\infty} (-1)^{n} \frac{2^{4n}}{(2n)!}\)
+
+      \item \(\sum_{n = 2}^{\infty} \ln \left( \frac{n-1}{n+1} \right)\).
+
+      \item \(\sum_{n = 0}^{\infty} \ln \left( \frac{n^{2}-1}{n+1} \right)\).
+    \end{enumerate}
+  \end{multicols}
+
+  \blanklines{35}
+\end{exercise}
+\clearpage
 
 \begin{exercise}
   Find the power series expansions of the following functions and their interval of convergence. Justify your claims.
@@ -16,9 +43,17 @@ Exercises in this section appear in a randomized order by design.
     \end{itemize}
   \end{multicols}
   
+  \blanklines{45}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Find the interval of convergence of \(\sum_{n = 0}^{\infty} \frac{(x-2)^{n}}{n^{4/5}(5^{n} - 4)}\).
+
   \blanklines{50}
 \end{exercise}
 \clearpage
+
 
 \begin{exercise}
   Find the power series expansions of the following functions and their interval of convergence. Justify your claims.
@@ -42,87 +77,101 @@ Exercises in this section appear in a randomized order by design.
     \item Does \(f(5)\) diverge, converge absolutely or conditionally? Justify your claim.
   \end{enumerate}
 
-  \blanklines{30}
+  \blanklines{45}
 \end{exercise}
+\clearpage
 
 \begin{exercise}
-
-\end{exercise}
-
-\begin{exercise}
-  For each series below, determine whether it converges absolutely, conditionally or diverges.
-  \begin{enumerate}[wide]
-    \item \(\sum_{n = 1}^{\infty} (-1)^{n+1} \frac{1+4^{n}}{5 + 2^{2n}}\)
-
-    \item \(\sum_{n = 1}^{\infty} \frac{\sqrt{n}\sin(n)}{n^{2} - 1}\)
-
-    \item \(\sum_{n = 1}^{\infty} (-1)^{3n} \frac{n}{\sqrt[5]{n^{10} + n}}\)
-
-    \item \(\sum_{n = 1}^{\infty} (-1)^{n} \frac{n}{\sqrt[5]{n^{10} - n}}\)
-  \end{enumerate}
-\end{exercise}
-
-\begin{exercise}
-  Suppose \(f(x)\) is a power series centred at \(7\).  Which of the following is impossible?
-  \begin{enumerate}
-    \item \(f(1)\) converges but \(f(10\) diverges.
-    \item \(f(1)\) diverges but \(f(10\) converges.
-  \end{enumerate}
-\end{exercise}
-
-\begin{exercise}
-  Suppose \(f(x)\) is a power series centred at \(0\). If \(f(1)\) converges, does that imply \(f(1)\) must converge absolutely?  If so, prove it. Otherwise, provide a counterexample.
-\end{exercise}
-
-\begin{exercise}
-  Find the power series expansion for \(\frac{1}{3 - x}\) centred at \(c = 2\).
-\end{exercise}
-
-\begin{exercise}
-  Suppose \(f(x)\) is a power series centred at \(c\). Suppose \(f(1)\) converges conditionally. Which statement is false?
+  Consider a series \(\{ a_{n} \}\) whose terms are strictly positive.  Assume there is a fixed constant \(M\) such that \(a_{1} + a_{2} + \cdots + a_{N} < M\) for all \(N > 1\).  Which statement is true for \(\sum_{n = 0}^{\infty} \frac{(-1)^{n}}{a_{n}}\)?
 
   \begin{enumerate}
-    \item \(f(-1)\) must diverge.
-    \item If \(f(10)\) converges, then the \(c\) must be somewhere between \(1\) and \(10\).
+    \item It diverges.
+    \item It converges conditionally.
+    \item It converges absolutely.
+    \item Its convergence cannot be determined.
   \end{enumerate}
-\end{exercise}
-
-\begin{exercise}
-  Define a sequence \(\{ x_{n} \}\) recursively by \(x_{0} > 0\) and \(x_{n+1} = x_{n} - \frac{e^{x_{n}} - 1}{e^{x_{n}}}\). This means \(x_{0}\) is a positive but unknown constant. 
-
-  What is the course concept of which this sequence is a special case?
 
   \blanklines{10}
 \end{exercise}
 
 \begin{exercise}
-  The series \(\sum_{n = 0}^{\infty} (-1)^{n} a_{n}\) converges. Let \(s = \sum_{n = 0}^{\infty} a_{n}\) be another series.
+  Suppose \(f(x) = \sum_{n = 0}^{\infty} \frac{n^{2}}{2^{n}} (x - 3)^{n}\).  Determine the value of \(f^{(99)}(3)\).
 
-  Which statement(s) is/are true?  
-  \begin{enumerate}
-    \item The series \(s\) diverges.
-    \item The series \(s\) converges absolutely.
-    \item The series \(s\) converges conditionally.
-    \item The convergence of the series \(s\) cannot be determined.
-  \end{enumerate}
+  \blanklines{15}
 \end{exercise}
 
 \begin{exercise}
-  The series \(\sum_{n = 0}^{\infty} |(-1)^{n} a_{n}|\) converges. Let \(s = \sum_{n = 0}^{\infty} a_{n}\) be another series.
+  Evaluate \(\sum_{n = 0}^{\infty} \frac{(-1)^{n}2^{n+1}}{n!}\).
 
-  Which statement(s) is/are true?  
+  \blanklines{10}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Determine the interval of convergence for \(\sum_{n = 0}^{\infty} \frac{e^{n}(x-1)^{n}}{2n - 1}\).
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Approximate \(\ln(1.3)\) to within \(10^{-6}\).
+
+  \blanklines{30}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Determine if \(\sum_{n = 1}^{\infty} \frac{1}{n + (\ln(n))^{2}}\) diverge or converge absolutely or conditionally.
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+
+
+\begin{exercise}
+  Define a sequence \(\{ x_{n} \}\) recursively by \(x_{n+1} = \frac{1}{4}(x_{n}+5)\).
+
   \begin{enumerate}
-    \item The series \(s\) diverges.
-    \item The series \(s\) converges absolutely.
-    \item The series \(s\) converges conditionally.
-    \item The convergence of the series \(s\) cannot be determined.
+    \item Assume the sequence has a limit \(L\) and find it.
+    \item Assume \(x_{0} < L\). Justify that the sequence is increasing and bounded from above and below.
+    \item What can you conclude under the assumption that \(x_{0} < L\)?
   \end{enumerate}
+
+  \blanklines{40}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Determine if \(\sum_{n = 1}^{\infty} \frac{\sin(n) \ln(n)}{n^{3} + n^{2}}\) diverge or converge absolutely or conditionally.
+
+  \blanklines{50}
+\end{exercise}
+\clearpage
+
+
+\begin{exercise}
+  Manipulate the series for \(\tan^{-1}(x)\) so that the resulting series has a radius of convergence \(\sqrt{2}\).
+
+  \blanklines{15}
 \end{exercise}
 
 \begin{exercise}
-  The series \(\sum_{n = 0}^{\infty} a_{n}\) converges conditionally. Let \(s = \sum_{n = 0}^{\infty} a_{n}\) be another series.
+  Find the power series expansion for \(\frac{1}{3 - x}\) centred at \(c = 2\).
+  
+  \blanklines{20}
+\end{exercise}
 
-  Which statement(s) is/are true?  
+\begin{exercise}
+  Define a sequence \(\{ x_{n} \}\) recursively by \(x_{0} > 0\) and \(x_{n+1} = x_{n} - \frac{e^{x_{n}} - 1}{e^{x_{n}}}\). What is the concept of which this sequence is a special case?
+
+  \blanklines{10}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  The series \(\sum_{n = 0}^{\infty} (-1)^{n} a_{n}\) converges. Which statement is true for \(s = \sum_{n = 0}^{\infty} a_{n}\). 
 
   \begin{enumerate}
     \item The series \(s\) diverges.
@@ -130,23 +179,45 @@ Exercises in this section appear in a randomized order by design.
     \item The series \(s\) converges conditionally.
     \item The convergence of the series \(s\) cannot be determined.
   \end{enumerate}
+
+  \blanklines{8}
 \end{exercise}
+
+\begin{exercise}
+  The series \(\sum_{n = 0}^{\infty} |(-1)^{n} a_{n}|\) converges. Which statement is true for \(s = \sum_{n = 0}^{\infty} a_{n}\)?
+
+  \begin{enumerate}
+    \item The series \(s\) diverges.
+    \item The series \(s\) converges absolutely.
+    \item The series \(s\) converges conditionally.
+    \item The convergence of the series \(s\) cannot be determined.
+  \end{enumerate}
+
+  \blanklines{8}
+\end{exercise}
+
+\begin{exercise}
+  The series \(\sum_{n = 0}^{\infty} a_{n}\) converges conditionally. Which statement is true for \(s = \sum_{n = 0}^{\infty} |a_{n}|\).
+
+  \begin{enumerate}
+    \item The series \(s\) diverges.
+    \item The series \(s\) converges absolutely.
+    \item The series \(s\) converges conditionally.
+    \item The convergence of the series \(s\) cannot be determined.
+  \end{enumerate}
+
+  \blanklines{8}
+\end{exercise}
+\clearpage
 
 \begin{exercise}
   For what values of \(a\) does the power series \(\sum_{n = 0}^{\infty} e^{an + \frac{1}{n}} (x - 1)^{n}\) have a radius of convergence \(2\)?  Justify your claim.  
 
   {\footnotesize Study tip: Which test is effective for this problem? Why isn't another test more effective?}
 
-  \blanklines{30}
+  \blanklines{50}
 \end{exercise}
+\clearpage
 
-\begin{exercise}
-  Determine the radius of convergence of \(\sum_{n = 0}^{\infty} \frac{x^{n}}{(n^{n}})!\).  Justify your claim.
-
-
-  {\footnotesize Study tip: Which test is effective for this problem? Why isn't another test more effective?}
-
-  \blanklines{30}
-\end{exercise}
 \end{document}
 
