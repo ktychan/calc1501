@@ -59,8 +59,8 @@ We can do arithmetic with \hlwarn{convergent series} which are just numbers afte
 
   \begin{minipage}{0.6\textwidth}
     \begin{align*}
-      \sum_{n = 0}^{\infty} \left( a_{n} + b_{n} \right) &= \left(\sum_{n = 0}^{\infty} a_{n} \right) + \left( \sum_{n = 0} b_{n} \right) &= A + B \\[2ex]
-      \sum_{n = 0}^{\infty} \left( a_{n} - b_{n} \right) &= \left(\sum_{n = 0}^{\infty} a_{n} \right) - \left( \sum_{n = 0} b_{n} \right) &= A - B
+      \sum_{n = 0}^{\infty} \left( a_{n} + b_{n} \right) &= \left(\sum_{n = 0}^{\infty} a_{n} \right) + \left( \sum_{n = 0}^{\infty} b_{n} \right) &= A + B \\[2ex]
+      \sum_{n = 0}^{\infty} \left( a_{n} - b_{n} \right) &= \left(\sum_{n = 0}^{\infty} a_{n} \right) - \left( \sum_{n = 0}^{\infty} b_{n} \right) &= A - B
     \end{align*}
   \end{minipage}
   \begin{minipage}{0.4\textwidth}
@@ -114,20 +114,15 @@ We can use the geometric series to evaluate infinite sums. The main technique is
 
   {\footnotesize Notice that the starting index is not \(0\). However, the geometric series requires the starting index to be \(0\).}
 
-  \blanklines{10}
+  \blanklines{15}
 \end{exercise}
 
 \begin{exercise}
   Evaluate \(\sum_{n=100}^{\infty} \frac{5}{3^{n-2}}\) or explain why it is divergent. 
 
-  \blanklines{10}
+  \blanklines{15}
 \end{exercise}
 
-\begin{exercise}
-  Evaluate \(\sum_{n=100}^{\infty} \frac{5}{3^{n-2}}\) or explain why it is divergent. 
-
-  \blanklines{10}
-\end{exercise}
 
 \begin{exercise}[concept check]
   Evaluate \(\sum_{n=30}^{\infty} \frac{1}{5^{2n + 4}}\) or explain why it is divergent. 
@@ -228,7 +223,7 @@ There are three more tests specific to series.
 
 The integral and the alternating series tests give us \hlmain{bounds for the truncation error} \(R_{N} = \sum_{n=N+1}^{\infty} a_{n}\).
 \[
-  \underbrace{0 \le R_{N} \le \int_{N}^{\infty} f(x) \;dx}_{\text{from the integral test, for large enough \(N\)}} \quad\text{and}\quad \underbrace{0 \le R_{N} \le |a_{n+1}|}_{\text{from AST, for all \(N\)}}.
+  \underbrace{0 \le R_{N} \le \int_{N}^{\infty} f(x) \;dx}_{\text{from the integral test, for large enough \(N\)}} \quad\text{and}\quad \underbrace{0 \le |R_{N}| \le |a_{n+1}|}_{\text{from AST, for all \(N\)}}.
 \]
 
 \end{document}

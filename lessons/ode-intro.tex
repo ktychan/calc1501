@@ -25,13 +25,13 @@ We introduce some terminologies commonly attached to differential equations.
     \item The \hlmain{order} of a DE is the highest order derivative of \(y\). 
     \item A DE is called \hlmain{linear} if it can be written in the form
       \[
-        p_{n}(x) y^{(n)}(x) + p_{n-1}(x) y^{(n-1)}(x) + \cdots + p_{1}(x) y^{(1)}(x) + p_{0}(x) y(x) = 0,
+        p_{n}(x) y^{(n)}(x) + p_{n-1}(x) y^{(n-1)}(x) + \cdots + p_{1}(x) y^{(1)}(x) + p_{0}(x) y(x) = q(x),
       \]
-      where \(p_{0}(x), p_{1}(x), \ldots, p_{n}(x)\) are functions of \(x\), i.e., no \(y\)'s; otherwise, non-linear.
-    \item A DE is called \hlmain{homogeneous} if the constant term (with respect to \(y\)) is \(0\);  otherwise, \hlmain{inhomogeneous}.
+      where \(p_{0}(x), p_{1}(x), \ldots, p_{n}(x), q(x)\) are functions of \(x\); otherwise, non-linear.
+    \item A DE is called \hlmain{homogeneous} if the constant (with respect to \(y\)) term \(q(x)\) is \(0\);  otherwise, \hlmain{inhomogeneous}.
   \end{enumerate}
 
-  A \hlmain{solution} for the DE is a function \(y = f(x)\) that satisfies the DE.
+  A \hlmain{solution} to a DE is a function \(y = f(x)\) that satisfies the DE.
 \end{definition}
 
 \begin{example}
