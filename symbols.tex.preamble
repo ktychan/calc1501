@@ -1,5 +1,0 @@
-% vim: ft=tex
-\renewcommand{\arcsin}{\sin^{-1}}
-\renewcommand{\arccos}{\cos^{-1}}
-\renewcommand{\arctan}{\tan^{-1}}
-
