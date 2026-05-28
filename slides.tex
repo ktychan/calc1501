@@ -1,10 +1,4 @@
 %! Tex Program = lualatex
-
-\directlua{
-  if tex.jobname == "handout" then
-    tex.sprint("\\PassOptionsToClass{handout}{beamer}")
-  end
-}
 \documentclass[aspectratio=1610, 14pt, t]{beamer}  
 \input{./beamer.tex.preamble}
 

@@ -48,7 +48,7 @@
       xshift=-0.5em,
       yshift=0.5em
     ] at (current page.south east) {
-      \includegraphics[height=3ex]{./logos/WesternU_Stacked_CMYK.eps}
+      \includegraphics[height=3ex]{./standalones/WesternU_Stacked_CMYK.eps}
     };
   \end{tikzpicture}
 }
