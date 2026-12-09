@@ -11,23 +11,37 @@ number: 1501B
 title: Calculus II for mathematical and physical sciences
 
 term:
-  name: Winter 2026
-  start: 2026-01-05
-  end: 2026-04-09
-  readingweek: 2026-02-16
-  noclass:
-    - 2026-02-26
-    - 2026-03-27
-  special:
-    - 2026-10-05: Mock test
+  name: Winter 2027
+  start: 2027-01-04
+  end: 2027-04-09
+  readingweek: 2027-02-15
+  noclass: 
+    - 2027-02-11
+    - 2027-02-12
+    - 2027-03-18
+    - 2027-03-19
+    - 2027-03-25 # Good Friday
+    - 2027-03-26 # Good Friday
   assessment:
-    - 2026-02-26: Midterm
+    - 2027-02-11: Test 1
+    - 2027-03-18: Test 2
+  # name: Winter 2026
+  # start: 2026-01-05
+  # end: 2026-04-09
+  # readingweek: 2026-02-16
+  # noclass:
+  #   - 2026-02-26
+  #   - 2026-03-27
+  # special:
+  #   - 2026-10-05: Mock test
+  # assessment:
+  #   - 2026-02-26: Midterm
 
 sections:
   "001":
     calendar: 
       show: true
-      colour: false
+      colour: true
     days:
       - Mon
       - Tue
@@ -37,7 +51,7 @@ sections:
   "002":
     calendar: 
       show: true
-      colour: false
+      colour: true
     days:
       - Mon
       - Tue
