@@ -2,6 +2,7 @@
 \documentclass{./guidednotes/guidednotes}
 
 \loadconfig[./config.yml]
+\usepackage{qrcode}
 
 \standaloneconfig{mode=image}
 \input{./typography.tex.preamble}
@@ -40,7 +41,6 @@
 
 % week 5
 \begin{week}{February 1 to 5}
-  \subfile{./lessons/midterm-progress-check.tex} \clearpage
   \subfile{./lessons/integral-improper-intro.tex} \clearpage
   \subfile{./lessons/integral-improper-type-1.tex} \clearpage
   \subfile{./lessons/integral-improper-type-2.tex} \clearpage
@@ -118,6 +118,9 @@
     \includestandalone{../standalones/plot-rainbow}
   \end{center}
 \end{week}
+
+\appendix
+\subfile{./misc/schedule.tex}
 
 %--------------------
 % 

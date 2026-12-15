@@ -2,145 +2,120 @@
 
 \begin{document}
 
-\section{Functions defined by integrals --- the example of \texorpdfstring{\(\ln(x)\)}{ln(x)}}
+\section{Functions defined by integrals, the example of \texorpdfstring{\(\ln(x)\)}{ln(x)}}
 
-Recall if \(f(x)\) is continuous over \([a,b]\) and \(c\) is a constant in \([a,b]\), then we can define a function 
+The proof of FTC Part 2 teases out a new way to define functions. If \(f(x)\) is continuous over \([a,b]\) and \(c\) is a constant in \([a,b]\), then we can define a new function 
 \[
   F(x) = \int_{c}^{x} f(t) \;dt, \text{ whose domain is } [a,b].
 \]
 
-\faStar{} We demonstrate \emph{how} to work with definite integrals, \hlmain{without ever finding an antiderivative}, using only concepts from Calculus 1000A/1500A.  This \hlmain{change of perspective} is required for investigating sophisticated functions like \(\Gamma(x) = \int_{0}^{\infty} t^{x-1} e^{-t} \;dt\) in about 3 weeks.
+\faStar{} The \hlmain{learning objective} of this section is a thinking pattern. Deduce properties of functions defined by an integral \hlattn{without ever finding an antiderivative, by using abstract properties of definite integrals} from Calc 1000/1500. Evaluating integrals can be difficult. Some integrals cannot even be evaluated, yet they are incredibly useful.  An example is the Gamma function \(\Gamma(x) = \textstyle\int_{0}^{\infty} t^{x-1} e^{-t} \;dt\), which we learn in about 4 weeks.
 
-We do so by retracing familiar properties of \(\ln(x)\), specifically using an integral as a starting point.
+We retrace familiar properties of \(\ln(x)\), specifically using an integral as a starting point.
 
-\begin{definition}
+\begin{definition} \label{def:ln}
   The \hlmain{natural logarithm} \(\ln(x)\) is defined by the integral 
   \[
     \ln(x) = \int_{1}^{x} \frac{1}{t} \;dt, \quad\text{ for } x > 0.
   \]
 \end{definition}
+\faExclamationTriangle{} For the remainder of \thiscourse{}, you must use this definition of \(\ln(x)\).
 
 \begin{example}
-  Approximate \(\ln(2)\) using left-endpoint approximation using \(3\) rectangles.
-
-  \blanks{10}
-\end{example}
-
-\begin{example}
-  Approximate \(\ln(2)\) using right-endpoint approximation using \(3\) rectangles.
-
-  \blanks{10}
-\end{example}
-
-\begin{example}
-  Show that \(R_{3} \le \ln(2) \le L_{3}\).
-
-  \blanks{10}
-\end{example}
-
-\begin{example}
-  Show that 
+  Use Definition~\ref{def:ln} and properties of definite integrals to show that
   \begin{enumerate}
     \item \(\ln(1) = 0\), 
-    \item \(\ln(x) > 0\) for \(x > 1\), and 
     \item \(\ln(x) < 0\) for \(0 < x < 1\).
+    \item \(\ln(x) > 0\) for \(x > 1\), and 
   \end{enumerate}
 
-  \blanks{25}
-\end{example}
-
-\begin{example}
-  Show that \(\ln(x)\) is continuous and differentiable for \(x > 0\), and find its derivative.
-
-  \blanks{20}
+  \blanks*
 \end{example}
 \clearpage
 
-\begin{example}
-  Show that \(\ln(x)\) is strictly increasing on its entire domain. 
+\begin{example} \label{eg:ln-product}
+  Show that \(\ln(ax) = \ln(a) + \ln(x)\) for any \(a > 0\) and any \(x > 0\) using Definition~\ref{def:ln} as the starting point. 
 
-  \blanks{10}
+  \blanks*
 \end{example}
 
-\begin{example}
-  Show that \(\ln(ax) = \ln(a) + \ln(x)\) for any \(a > 0\) and any \(x > 0\), once again, using its integral definition as a starting point.
-
-  {\footnotesize Hint: Apply Theorem~\ref{cor:mvt} and calculate the resulting constant.}
-
-  \blanks{40}
-\end{example}
-\clearpage
+Remember that the only connection among these examples is the application of properties of definite integrals.
 
 \begin{example}
-  Show that \(\ln(x)\) must has an inverse.
+  Show that \(\ln(x)\) is increasing for \(x > 0\).
 
   \blanks{15}
 \end{example}
+\clearpage
 
-Here is familiar property of \(e^{x}\) but from an unfamiliar starting point.
+That \(\ln(x)\) is increasing over its entire domain implies it must have an inverse because it passes the horizontal line test.  Now deduce a property of the inverse of \(\ln(x)\) without ever touching the function \(e^{x}\).
+
 \begin{example}
-  Let \(g(x)\) be the inverse of \(\ln(x)\).  From this definition, deduce \(\frac{d}{dx} g(x) = g(x)\).
+  Let \(g(x)\) be the inverse of \(\ln(x)\).  Deduce \(\frac{d}{dx} g(x) = g(x)\) without attempting to find any antiderivatives.
   
   \blanks{35}
 \end{example}
 \clearpage
 \clearpage
 
-The exercises emphasize the change of perspective: \hlmain{Work with integrals without ever finding an antiderivative}. You only need knowledge from Calc~1000A or 1501A to complete them. Be clear with what you have to show and continue to work on your algebra skills.
+Apply the thinking patterns you learn for \(\ln(x)\) to the following problems. You cannot evaluate any integrals but can use any differentiation techniques and properties of definite integrals.
 
 \begin{exercise}
-  Deduce properties of \(F(x) = \int_{0}^{2x} \sqrt{4 - t^{4}} \;dt\) without ever finding an antiderivative.
+  Deduce properties of \(G(x) = \int_{0}^{2x} \sqrt{4 - t^{4}} \;dt\) without ever finding an antiderivative. 
 
+  In case you really want to evaluate the integral,
+  \[
+    G(x) = \frac{\displaystyle -32x^{5} + 8x + 4\sqrt{8 - 32x^{4}} \displaystyle\int_{0}^{\sin^{-1}\left(\sqrt{2}x\right)} \frac{1}{\sqrt{1 + \sin^{2}(\theta)}} \;d\theta}{3\sqrt{4 - 16x^{4}}}.
+  \]
+  Hopefully you understand why we try to avoid evaluating integrals.
+
+  \bigskip
   \begin{enumerate}[wide]
 
     \item Evaluate \(F(0) = \underline{\hspace{2in}}\).
 
-    \item Find the domain of \(F(x)\).  \hfill {\footnotesize Hint: The domain of \(\int_{0}^{x} \sqrt{4 - t^{4}} \;dt\) is wherever the integrand is continuous.}
+    \item Find the domain of \(F(x)\).
 
-      \blanks{10}
+      \blanks{6}
 
     \item Show that \(F'(x)\) exists and find \(F'(x)\).
 
-      \blanks{5}
+      \blanks{6}
 
     \item Find intervals over which \(F(x)\) is increasing or decreasing.
 
-      \blanks{5}
+      \blanks{6}
 
-    \item Show that \(F(x)\) is an odd function.  \hfill{\footnotesize Hint: The integrand is an even function.}
+    \item Show that \(F(x)\) is an odd function.  
+      {\hfill\footnotesize Hint: Odd functions satisfy \(f(-x) = -f(x)\).}
 
-      \blanks{15}
+      \blanks*
   \end{enumerate}
 \end{exercise}
 \clearpage
 
-Exercises on this page help you learn abstraction.
 \begin{exercise}
   Show that \(F(x) = \int_{0}^{x} \frac{t}{\sqrt{1 - t^{4}}} \;dt\) is an even function.  
-
-  {\footnotesize Notice that the integrand is an odd function.}
   
-  \blanks{15}
+  \blanks*
 \end{exercise}
 
 Now we abstract from the previous concrete example.
 \begin{exercise}
   Show that if \(f(t)\) is continuous and even, then \(F(x) = \int_{0}^{x} f(t) \;dt\) is an odd function.
 
-  {\footnotesize If you find this challenging, replace \(f(t)\) by a concrete odd function. Solve the simpler and more concrete version without integrating. Then try the abstract version again.}
-
-  \blanks{12}
+  \blanks*
 \end{exercise}
 
 \begin{exercise}
   Show that if \(f(t)\) is continuous and odd, then \(F(x) = \int_{0}^{x} f(t) \;dt\) is an even function.
   
-  \blanks{12}
+  \blanks*
 \end{exercise}
 \clearpage
 
 \begin{exercise}
-  Let \(f(x)\) be continuous, and \(g(x), h(x)\) be differentiable everywhere. Find the derivatives for the following functions.
+  Let \(f(x)\) be continuous, and \(g(x), h(x)\) be differentiable everywhere. Find the derivatives of the following functions.
   \begin{enumerate}[wide]
     \item \(F(x) = \int_{a}^{g(x)} f(t) \;dt\).
 
@@ -158,4 +133,3 @@ Now we abstract from the previous concrete example.
 \end{exercise}
 \clearpage
 \end{document}
-

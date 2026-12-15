@@ -23,25 +23,26 @@ term:
     - 2027-03-25 # Good Friday
     - 2027-03-26 # Good Friday
   assessment:
+    - 2027-01-12: WS 1
+    - 2027-01-19: WS 2
+    - 2027-01-26: WS 3
+    - 2027-02-02: WS 4
+    - 2027-02-09: WS 5
     - 2027-02-11: Test 1
+    - 2027-02-23: WS 6
+    - 2027-03-02: WS 7
+    - 2027-03-09: WS 8
+    - 2027-03-16: WS 9
     - 2027-03-18: Test 2
-  # name: Winter 2026
-  # start: 2026-01-05
-  # end: 2026-04-09
-  # readingweek: 2026-02-16
-  # noclass:
-  #   - 2026-02-26
-  #   - 2026-03-27
-  # special:
-  #   - 2026-10-05: Mock test
-  # assessment:
-  #   - 2026-02-26: Midterm
+    - 2027-03-23: WS 10
+    - 2027-03-30: WS 11
+    - 2027-04-06: WS 12
 
 sections:
   "001":
     calendar: 
       show: true
-      colour: true
+      colour: false
     days:
       - Mon
       - Tue
@@ -51,7 +52,7 @@ sections:
   "002":
     calendar: 
       show: true
-      colour: true
+      colour: false
     days:
       - Mon
       - Tue
@@ -59,9 +60,41 @@ sections:
       - Thu
     time: 12:30 pm to 1:20 pm
 
-# The course's WeBWorK problems are the submodule webwork/ (the problems, their
-# handouts and webwork/course.yml, which says which lessons each unit covers).
-# This section is the term's half: when each unit opens and is due (units:
-# setN: open/due, as dates). No problem has been written yet, so there is
-# nothing to date.
 webwork:
+  sets:
+    set1:
+      open: 2027-01-04
+      due: 2027-01-12
+    set2:
+      open: 2027-01-11
+      due: 2027-01-19
+    set3:
+      open: 2027-01-18
+      due: 2027-01-26
+    set4:
+      open: 2027-01-25
+      due: 2027-02-02
+    set5:
+      open: 2027-02-01
+      due: 2027-02-09
+    set6:
+      open: 2027-02-08
+      due: 2027-02-23
+    set7:
+      open: 2027-02-22
+      due: 2027-03-02
+    set8:
+      open: 2027-03-01
+      due: 2027-03-09
+    set9:
+      open: 2027-03-08
+      due: 2027-03-16
+    set10:
+      open: 2027-03-15
+      due: 2027-03-23
+    set11:
+      open: 2027-03-22
+      due: 2027-03-30
+    set12:
+      open: 2027-03-29
+      due: 2027-04-06

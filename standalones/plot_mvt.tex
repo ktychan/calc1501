@@ -3,9 +3,21 @@
 \input{../tikz.tex.preamble}
 \input{../typography.tex.preamble}
 
+% The plots of the matching exercise (pages 1, 3 and 8 to 28) set their own
+% size, so that four fit in a line of the notes, included unscaled
+% (2026-12-14, the author: "dont scale in includestandalone. set width in
+% each plot so that we can fit 4 in a line"). The width is that of the axis
+% alone; axis equal image then fixes its height.
+\pgfplotsset{
+  matching/.style={
+    scale only axis,
+    width=4.5cm,
+  },
+}
+
 \begin{document}
 \begin{tikzpicture}
-  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+  \begin{axis}[abstract curve, matching, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
     % \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) + 1 };
     \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
     \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
@@ -21,7 +33,7 @@
 \end{tikzpicture}
 
 \begin{tikzpicture}
-  \begin{axis}[abstract curve, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+  \begin{axis}[abstract curve, matching, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
     % \addplot[very thick, smooth, domain=1:4] { (-1/4)*(x+0.01)*(x-1)*(x-4) + 1 };
     \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
     \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
@@ -78,6 +90,290 @@
     \addplot[very thick] coordinates { (2,3) (4,2) };
     \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
     \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Pages 8 and 9 (2026-12-14, the author: "extend the plot_mvt file so that we
+% depict the assumptions and conclusions of an applications of MVT for the
+% matching exercise 1.4. the assumption is just two dots. the conclusion is
+% the existence of the tangent lines (draw the tangent lines)."). The
+% assumptions are the two dots of pages 1 and 3; these are the conclusions:
+% the same two dots, and tangent lines whose slope is that of the segment
+% joining them, (f(b) - f(a))/(b - a). No curve: the conclusion says only that
+% such tangent lines exist. Every tangent and secant line on pages 8 to 28 is
+% solid (2026-12-14, the author: "actually, draw solid lines for all of
+% them", after "draw the tangent lines using dashed lines" earlier that day);
+% a tangent line is very thick, a secant line thick.
+
+% Page 8: the conclusion for page 1 (f(a) = f(b)), horizontal tangent lines.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.3,2.2) -- (axis cs:2.3,2.2);
+    \draw[fill=black] (axis cs:1.8,2.2) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.7,0.4) -- (axis cs:3.7,0.4);
+    \draw[fill=black] (axis cs:3.2,0.4) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 9: the conclusion for page 3, tangent lines of slope
+% (2 - 1/2)/(4 - 1) = 1/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.5,2.05) -- (axis cs:2.5,2.55);
+    \draw[fill=black] (axis cs:2,2.3) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.7,0.65) -- (axis cs:3.7,1.15);
+    \draw[fill=black] (axis cs:3.2,0.9) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Pages 10 to 19 (2026-12-14, the author: "now add a bunch more. sometimes
+% with three dots to start with. sometimes with 4 dots."): five more pairs,
+% each an assumption (the dots) followed by its conclusion (the same dots and
+% one tangent line between each pair of neighbouring dots, with the slope of
+% the segment joining them). With three or four dots the MVT is applied on
+% each interval between neighbouring dots.
+
+% Page 10: three dots.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 11: the conclusion for page 10, slopes 4/3 and -1.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.4,1.567) -- (axis cs:2.1,2.5);
+    \draw[fill=black] (axis cs:1.75,2.033) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.9,1.65) -- (axis cs:3.6,0.95);
+    \draw[fill=black] (axis cs:3.25,1.3) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 12: three dots at the same height.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1.5) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 13: the conclusion for page 12, two horizontal tangent lines.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1.5) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.4,2.6) -- (axis cs:2.1,2.6);
+    \draw[fill=black] (axis cs:1.75,2.6) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.9,0.5) -- (axis cs:3.6,0.5);
+    \draw[fill=black] (axis cs:3.25,0.5) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 14: three dots on a line.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,1.25) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 15: the conclusion for page 14, two tangent lines of the same slope 1/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,1.25) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.4,1.425) -- (axis cs:2.1,1.775);
+    \draw[fill=black] (axis cs:1.75,1.6) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.9,0.825) -- (axis cs:3.6,1.175);
+    \draw[fill=black] (axis cs:3.25,1) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 16: four dots.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 17: the conclusion for page 16, slopes 3/2, -2 and 3/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.25,1.725) -- (axis cs:1.75,2.475);
+    \draw[fill=black] (axis cs:1.5,2.1) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.3,2.1) -- (axis cs:2.7,1.3);
+    \draw[fill=black] (axis cs:2.5,1.7) circle[radius=0.05];
+    \draw[very thick] (axis cs:3.25,0.525) -- (axis cs:3.75,1.275);
+    \draw[fill=black] (axis cs:3.5,0.9) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 18: four dots at the same height.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1.5) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 19: the conclusion for page 18, three horizontal tangent lines.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,1.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1.5) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.25,2.5) -- (axis cs:1.75,2.5);
+    \draw[fill=black] (axis cs:1.5,2.5) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.25,0.5) -- (axis cs:2.75,0.5);
+    \draw[fill=black] (axis cs:2.5,0.5) circle[radius=0.05];
+    \draw[very thick] (axis cs:3.25,2.5) -- (axis cs:3.75,2.5);
+    \draw[fill=black] (axis cs:3.5,2.5) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Pages 20 to 22 (2026-12-14, the author: "update exercise 1.4. make some
+% plots the secant lines of a function"): the assumptions of pages 3, 10 and
+% 16, with the secant line joining each pair of neighbouring dots.
+% Their conclusions are still pages 9, 11 and 17, whose tangent lines are
+% parallel to these secant lines. No curve, as on pages 8 to 19.
+
+% Page 20: page 3 with its secant line, slope 1/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,4}, xticklabels={\(a\),\(b\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[thick] (axis cs:1,1/2) -- (axis cs:4,2);
+    \draw[fill=black] (axis cs:1,1/2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 21: page 10 with its secant lines, slopes 4/3 and -1.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[thick] (axis cs:1,0.5) -- (axis cs:2.5,2.5) -- (axis cs:4,1);
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 22: page 16 with its secant lines, slopes 3/2, -2 and 3/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[thick] (axis cs:1,1) -- (axis cs:2,2.5) -- (axis cs:3,0.5) -- (axis cs:4,2);
+    \draw[fill=black] (axis cs:1,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Pages 23 to 26 (2026-12-14, the author: "some secant lines should only be
+% drawn across two dots", then chose new pairs with one tangent line): three
+% or four dots, of which only two are joined by a secant line, so the MVT is
+% applied on that one interval and its conclusion is one tangent line between
+% those two dots, parallel to the secant line. The other dots play no part.
+
+% Page 23: three dots, the secant line across x_1 and x_3 only, slope
+% (2 - 1/2)/(4 - 1) = 1/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[thick] (axis cs:1,0.5) -- (axis cs:4,2);
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,3) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 24: the conclusion for page 23, one tangent line of slope 1/2 between
+% x_1 and x_3. Its slope differs from those of x_1 to x_2 (5/3) and of x_2 to
+% x_3 (-2/3), so it can only come from [x_1, x_3].
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2.5,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2.5,3) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,2) circle[radius=0.05];
+    \draw[very thick] (axis cs:1.55,2.025) -- (axis cs:2.25,2.375);
+    \draw[fill=black] (axis cs:1.9,2.2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 25: four dots, the secant line across x_2 and x_3 only, slope
+% (5/2 - 1/2)/(3 - 2) = 2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[thick] (axis cs:2,0.5) -- (axis cs:3,2.5);
+    \draw[fill=black] (axis cs:1,2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1.5) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 26: the conclusion for page 25, one tangent line of slope 2 between
+% x_2 and x_3, off the secant line so that it is not taken for it.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,2) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,0.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1.5) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.2,1.6) -- (axis cs:2.6,2.4);
+    \draw[fill=black] (axis cs:2.4,2) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Pages 27 and 28 (2026-12-14, the author: "make one more pair", for 20 plots
+% in the exercise): like pages 23 to 26, with the secant line across the two
+% end dots, x_1 and x_4, so the interval spans the other two dots.
+
+% Page 27: four dots, the secant line across x_1 and x_4 only, slope
+% (1 - 5/2)/(4 - 1) = -1/2.
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[thick] (axis cs:1,2.5) -- (axis cs:4,1);
+    \draw[fill=black] (axis cs:1,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,3) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+  \end{axis}
+\end{tikzpicture}
+
+% Page 28: the conclusion for page 27, one tangent line of slope -1/2 between
+% x_1 and x_4. No other two dots give that slope (x_1 to x_2: -3/2, x_2 to
+% x_3: 2, x_3 to x_4: -2, x_1 to x_3: 1/4, x_2 to x_4: 0), so it can only come
+% from [x_1, x_4].
+\begin{tikzpicture}
+  \begin{axis}[abstract curve, matching, xtick={1,2,3,4}, xticklabels={\(x_{1}\),\(x_{2}\),\(x_{3}\),\(x_{4}\)}, xmin=1, xmax=4, enlargelimits, ymin=0, ymax=3.5]
+    \draw[fill=black] (axis cs:1,2.5) circle[radius=0.05];
+    \draw[fill=black] (axis cs:2,1) circle[radius=0.05];
+    \draw[fill=black] (axis cs:3,3) circle[radius=0.05];
+    \draw[fill=black] (axis cs:4,1) circle[radius=0.05];
+    \draw[very thick] (axis cs:2.15,2.775) -- (axis cs:2.85,2.425);
+    \draw[fill=black] (axis cs:2.5,2.6) circle[radius=0.05];
   \end{axis}
 \end{tikzpicture}
 \end{document}
