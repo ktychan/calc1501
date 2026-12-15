@@ -15,13 +15,13 @@ Manipulating the geometric series to find power series expansion of functions ca
 
   Fix a constant \(c\), called the \hlmain{centre} of the expansion, typically understood from the context. For every integer \(k \ge 0\), define
   \[
-    T_{k}(x) = \sum_{n=0}^{k} \frac{{\color{info}f^{(n)}(c)}}{n!} (x - c)^{n}
+    T_{k}(x) = \sum_{n=0}^{k} \frac{{\color{attn}f^{(n)}(c)}}{n!} (x - c)^{n}
     \quad\text{and}\quad
     R_{k}(x) = f(x) - T_{k}(x).
   \]
   The polynomial \(T_{k}(x)\) is called the \hlmain{degree-\(k\) Taylor polynomial for \(f\) centred at \(c\)}, and \(R_{k}(x)\) is the remainder (or the truncation error) for \(T_{k}(x)\). The \hlmain{Taylor series for \(f(x)\) centred at \(c\)} is the power series
   \[
-    F(x) = \sum_{n=0}^{\infty} \frac{{\color{info}f^{(n)}(c)}}{n!} (x - c)^{n}.
+    F(x) = \sum_{n=0}^{\infty} \frac{{\color{attn}f^{(n)}(c)}}{n!} (x - c)^{n}.
   \]
 
   The \hlmain{Maclaurin series for \(f(x)\)} is its Taylor series centred at \(0\).
@@ -31,7 +31,7 @@ Manipulating the geometric series to find power series expansion of functions ca
 \faStar{} \(T_{k}(x)\) are approximations of \(f(x)\) near \(c\) with error \(R_{k}(x)\).
 \clearpage
 
-In the definition, \emph{constants} \({\color{info}f^{(0)}(c), f^{(1)}(c), f^{(2)}(c), f^{(3)}(c), f^{(4)}(c), \dots, f^{(n)}(c), \dots}\) \emph{completely determine} the Taylor polynomial/series for a function centred at \(c\). It means that if we change the function \(f(x)\), the only thing we have to recompute is these constants. Consequently, to find a Taylor series for \(f(x)\) centred at \(c\) is basically about finding a pattern for these constants.
+In the definition, \emph{constants} \({\color{attn}f^{(0)}(c), f^{(1)}(c), f^{(2)}(c), f^{(3)}(c), f^{(4)}(c), \dots, f^{(n)}(c), \dots}\) \emph{completely determine} the Taylor polynomial/series for a function centred at \(c\). It means that if we change the function \(f(x)\), the only thing we have to recompute is these constants. Consequently, to find a Taylor series for \(f(x)\) centred at \(c\) is basically about finding a pattern for these constants.
 \begin{example}
   Find the Taylor series for \(e^{x}\) centred at \(0\), and determine its convergence.
 
