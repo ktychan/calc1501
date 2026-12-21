@@ -8,6 +8,7 @@
 \usepackage{enumitem}
 \usepackage{qrcode}
 \usepackage{multicol}
+\usepackage{fontawesome5} % for the icon of \link and \link* (typography.tex.preamble)
 
 
 \usetheme{metropolis}

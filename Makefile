@@ -1,6 +1,6 @@
 # vim:number
 include ./guidednotes/Makefile
-COURSE="Calc_1501A_$(shell git rev-parse --abbrev-ref HEAD)"
+COURSE="Calc_1501B_$(shell git rev-parse --abbrev-ref HEAD)"
 
 .PHONY: all clean 
 
