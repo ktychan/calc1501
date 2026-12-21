@@ -1,15 +1,14 @@
 # vim:number
 include ./guidednotes/Makefile
-COURSE="Calc_1501B_$(shell git rev-parse --abbrev-ref HEAD)"
 
-.PHONY: all clean 
+.PHONY: all clean
 
-all: build.pdf slides.pdf polls.pdf
-	cp build.pdf ${COURSE}_main.pdf
-	cp slides.pdf ${COURSE}_slides.pdf
-	cp polls.pdf ${COURSE}_polls.pdf
+.DEFAULT_GOAL := all
+all: main-final.pdf slides-final.pdf polls-final.pdf
 
 clean:
-	rm -f {*,**/*}.pdf
-	rm -f {*,**/*}.synctex.gz
-	rm -rf **/.aux build
+	@latexmk -C -silent -rc-report- -jobname=final >/dev/null
+	@latexmk -C -silent -rc-report- -jobname=draft >/dev/null
+	@latexmk -C -silent -rc-report- >/dev/null
+	@cd lessons && latexmk -C -silent -rc-report- >/dev/null
+	rm -rf .aux lessons/.aux build
